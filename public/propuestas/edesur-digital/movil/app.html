@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es-DO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Edesur Móvil 2.0 · app</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Archivo:wdth,wght@62..125,400..900&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="fresh.css">
+<style>
+  html,body{margin:0;padding:0;height:100%;background:transparent;overflow:hidden}
+  body{font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  #stage{position:relative;width:415px;height:874px;--s:1}
+</style>
+</head>
+<body>
+<div id="sprite" aria-hidden="true"></div>
+<div id="stage"><div id="phone"></div></div>
+<script src="../fases.js"></script>
+<script src="data.js"></script>
+<script src="ui.js"></script>
+<script src="screens-auth.js"></script>
+<script src="screens-inicio.js"></script>
+<script src="screens-pagos.js"></script>
+<script src="screens-recargas.js"></script>
+<script src="screens-servicios.js"></script>
+<script src="screens-perfil.js"></script>
+<script>
+/* Solo la app (sin la página de presentación), controlable desde el comparativo con la misma interfaz que la web. */
+(function () {
+  'use strict';
+  const E = window.EDS;
+  fetch('../icons.svg').then(r => r.text()).then(t => { document.getElementById('sprite').innerHTML = t; const app = window.APP; if (app) app.render(null); });
+  const app = window.APP = new E.PhoneApp(document.getElementById('phone'), { logged: true });
+  E.onTheme = t => {
+    if (t === 'system') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', t);
+    app.render(null);
+  };
+  const PUSH = {
+    invoice: { kind: 'invoice', icon: 'file-text', title: 'Factura emitida', body: 'Local Bella Vista · RD$ 3,214.60, vence el 28 de noviembre.', nic: '6100611' },
+    outage: { kind: 'outage', icon: 'zap-off', title: 'Avería en tu sector', body: 'Ya está reportada en el sector de Negocio. Una brigada va en camino.', nic: '6100318' },
+    recharge: { kind: 'recharge', icon: 'zap', title: 'Recarga acreditada', body: 'Tu recarga de RD$ 500.00 al contrato 6100427 fue aplicada al medidor.', nic: '6100427' },
+    maint: { kind: 'maint', icon: 'calendar-clock', title: 'Mantenimiento en tu zona', body: 'Mañana de 9:00 a. m. a 1:00 p. m. en Casa de campo. Es un trabajo programado.', nic: '6100245' }
+  };
+  window.PROTO = {
+    refresh() { app.closeSheet(true); app.closeModal(); app.render(null); },
+    goto(t) {
+      app.closeSheet(true); app.closeModal();
+      const m = app.s.maint; m.global = false; m.notice = false; m.module = t.maint || null;
+      if (t.auth) {
+        app.logout();
+        if (t.scr && t.scr !== 'welcome') app.go(t.scr, t.p);
+        return;
+      }
+      if (!app.s.logged) app.login();
+      if (t.act && E.actions[t.act]) { E.actions[t.act](app, {}); return; }
+      app.goTab(t.tab || 'inicio', t.scr, Object.assign({}, t.p || {}));
+    },
+    /* Igual que el panel de la presentación (page.js): aviso, global, por módulo y vuelta a la normalidad. */
+    maint(kind) {
+      const m = app.s.maint; app.closeSheet(true); app.closeModal();
+      if (kind === 'notice') { m.notice = true; m.global = false; m.module = null; if (!app.s.logged) app.login(); else app.render(null); E.showNotice(app); return; }
+      if (kind === 'global') { m.global = true; m.module = null; m.notice = false; app.logout(); E.showGlobalMaint(app); return; }
+      if (kind === 'pagos' || kind === 'recargas') { m.module = kind; m.global = false; m.notice = false; if (!app.s.logged) app.login(); app.goTab(kind); return; }
+      const was = m.global || m.module || m.notice; m.notice = false; m.global = false; m.module = null;
+      if (!app.s.logged) app.login(); else app.render(null);
+      if (was) app.toast('Servicio restablecido');
+    },
+    push(kind) {
+      const n = PUSH[kind]; if (!n) return;
+      app.data.notifications.unshift({ id: 'p' + Date.now(), kind: n.kind, title: n.title, body: n.body, ago: 'Ahora', nic: n.nic, unread: true });
+      app.push({ kind: n.kind, icon: n.icon, title: n.title, body: n.body, nic: n.nic, onTap: a => a.goTab('inicio', 'notifications') });
+    },
+    theme(t) { app.s.prefs.theme = t; E.onTheme(t); },
+    /* Cuenta con un solo contrato o con varios (igual que la web) */
+    contracts(mode) { E.contractsMode = mode === 'uno' ? 'uno' : 'varios'; app.data = E.applyContracts(E.clone(window.EDS_DATA)); app.closeSheet(true); app.closeModal(); if (!app.s.logged) app.login(); app.goTab('inicio'); }
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es-DO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Oficina Virtual Edesur</title>
+<meta name="description" content="Prototipo de la Oficina Virtual 2.0 de Edesur Dominicana: misma experiencia y marca que la app móvil. Datos ficticios.">
+<link rel="icon" href="img/app-icon.png">
+<link rel="apple-touch-icon" href="img/app-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#041E42">
+<meta name="color-scheme" content="light dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="web.css">
+<link rel="stylesheet" href="fresh.css">
+<link rel="stylesheet" href="composicion.css">
+</head>
+<body>
+<div id="sprite" aria-hidden="true"></div>
+<div id="app"></div>
+<div id="layer" class="layer"></div>
+<div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+<script src="../fases.js"></script>
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script src="mod-acceso.js"></script>
+<script src="mod-inicio.js"></script>
+<script src="mod-pagos.js"></script>
+<script src="mod-recargas.js"></script>
+<script src="mod-servicios.js"></script>
+<script src="mod-perfil.js"></script>
+<script>W.start(); window.PROTO = W.PROTO;</script>
+</body>
+</html>

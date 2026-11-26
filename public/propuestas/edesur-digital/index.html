@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es-DO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Edesur Digital 2.0 · App y Web por fases</title>
+<meta name="description" content="Prototipo funcional: la app móvil y la Oficina Virtual web, lado a lado, con las mismas funciones organizadas por fases. Datos ficticios.">
+<link rel="icon" href="web/img/app-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="comparativo.css">
+<!-- fases.js va en el head: así existe antes de que los iframes de la app y la web lo busquen en la página padre -->
+<script src="fases.js"></script>
+</head>
+<body>
+<div id="sprite" aria-hidden="true"></div>
+<header class="c-top">
+  <div class="brand">
+    <img class="logo-light" src="web/img/logo-edesur.png" alt="Edesur Dominicana">
+    <img class="logo-dark" src="web/img/logo-edesur-blanco.png" alt="Edesur Dominicana">
+    <div><h1>Edesur Digital 2.0</h1><p>Por fases · datos ficticios</p></div>
+  </div>
+  <nav class="c-steps" id="phases" aria-label="Fases"></nav>
+  <div class="acts">
+    <button class="c-btn" id="bigBtn" aria-haspopup="dialog" aria-label="Pantalla grande" title="Ver la app o la web en pantalla grande, desde la fase que elijas"><svg class="ic"><use href="#i-maximize"/></svg><span>Pantalla grande</span></button>
+    <button class="c-btn icon" id="themeBtn" aria-label="Cambiar tema" title="Cambiar tema"><svg class="ic"><use href="#i-moon"/></svg></button>
+    <button class="c-btn" id="resetBtn" aria-label="Restablecer fases" title="Volver a la propuesta original de fases"><svg class="ic"><use href="#i-refresh"/></svg><span>Restablecer</span></button>
+  </div>
+</header>
+<header class="c-fbar" id="fbar" aria-label="Pantalla grande">
+  <img class="logo-light" src="web/img/logo-edesur.png" alt="Edesur Dominicana">
+  <img class="logo-dark" src="web/img/logo-edesur-blanco.png" alt="Edesur Dominicana">
+  <div class="c-seg" id="fbDev" role="group" aria-label="Prototipo"></div>
+  <nav class="c-steps" id="fbPh" aria-label="Fase"></nav>
+  <div id="fbWs"></div>
+  <div class="c-seg" id="fbCts" role="group" aria-label="Contratos de la cuenta"></div>
+  <button class="c-btn icon" id="fbTheme" aria-label="Cambiar tema" title="Cambiar tema"></button>
+  <button class="c-btn" id="fbExit" title="Volver al comparativo (Esc)"><svg class="ic"><use href="#i-minimize"/></svg><span>Salir</span></button>
+</header>
+<div class="c-main">
+  <aside class="c-side" aria-label="Fase y funciones">
+    <section class="c-card c-phinfo" id="phinfo" aria-live="polite"></section>
+    <section class="c-card c-detail" id="detail" aria-live="polite"></section>
+    <section class="c-card c-cat">
+      <div class="hd">
+        <label class="c-search"><svg class="ic"><use href="#i-search"/></svg><input id="q" placeholder="Buscar una función" aria-label="Buscar una función"></label>
+        <div class="c-filter" id="filter"></div>
+      </div>
+      <div class="c-list" id="list"></div>
+    </section>
+  </aside>
+  <section class="c-stage" id="stage">
+    <div class="c-tools" id="tools"></div>
+    <div class="c-devices" id="devices">
+      <figure class="c-dev" id="devMovil"><div class="c-scale" id="phoneBox"><iframe id="fMovil" title="App móvil" src="movil/app.html" width="415" height="874"></iframe></div><figcaption><svg class="ic"><use href="#i-smartphone"/></svg>App móvil<button class="c-cap" data-big="app" aria-label="Ver la app en pantalla grande" title="Pantalla grande"><svg class="ic"><use href="#i-maximize"/></svg></button></figcaption></figure>
+      <figure class="c-dev" id="devWeb"><div class="c-browser"><div class="c-bar"><i></i><i></i><i></i><span class="c-url"><svg class="ic"><use href="#i-lock"/></svg><span id="url">oficinavirtual.edesur.com.do</span></span><span class="c-wsz" id="wsz" aria-live="polite"></span></div><div class="c-scale" id="webBox"><iframe id="fWeb" title="Oficina Virtual web" src="web/index.html" width="1280" height="800"></iframe></div></div><figcaption><svg class="ic"><use href="#i-monitor"/></svg>Oficina Virtual (web)<button class="c-cap" data-big="web" aria-label="Ver la web en pantalla grande" title="Pantalla grande"><svg class="ic"><use href="#i-maximize"/></svg></button></figcaption></figure>
+    </div>
+  </section>
+</div>
+<div class="c-small" id="small" role="dialog" aria-modal="true" aria-labelledby="smallT" hidden>
+  <div class="box">
+    <span class="mi"><svg class="ic"><use href="#i-monitor"/></svg></span>
+    <h2 id="smallT">Este comparativo está hecho para verse en la web</h2>
+    <p>Muestra la app y la Oficina Virtual lado a lado, así que necesita una pantalla de computadora. Para verlo apropiadamente, ábrelo en una computadora o en una ventana más ancha.</p>
+    <p class="t">En este dispositivo puedes verlo de una pantalla a la vez.</p>
+    <div class="acts2"><button class="c-btn pri" id="smallBig"><svg class="ic"><use href="#i-maximize"/></svg>Ver la app en pantalla grande</button><button class="c-btn" id="smallGo">Ver de una pantalla a la vez</button></div>
+  </div>
+</div>
+<div class="c-modal" id="big" role="dialog" aria-modal="true" aria-labelledby="bigT" hidden>
+  <div class="box">
+    <div class="hd"><h2 id="bigT">Ver en pantalla grande</h2><button class="c-btn icon" id="bigX" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+    <p class="sub">Elige el prototipo y desde qué fase quieres verlo. Ya en pantalla grande puedes cambiar los dos sin salir.</p>
+    <div class="lbl" id="bigDevL">Prototipo</div>
+    <div class="c-opts two" id="bigDev" role="group" aria-labelledby="bigDevL"></div>
+    <div class="lbl" id="bigPhL">Desde qué fase</div>
+    <div class="c-opts" id="bigPh" role="group" aria-labelledby="bigPhL"></div>
+    <label class="c-chk"><input type="checkbox" id="bigFs" checked><span>Usar toda la pantalla del equipo <small>(Esc para salir)</small></span></label>
+    <div class="c-link"><svg class="ic"><use href="#i-share"/></svg><span id="bigUrl"></span><button class="c-btn sm" id="bigCopy">Copiar enlace</button></div>
+    <div class="ft"><button class="c-btn" id="bigCancel">Cancelar</button><button class="c-btn pri" id="bigGo"><svg class="ic"><use href="#i-maximize"/></svg>Abrir en pantalla grande</button></div>
+  </div>
+</div>
+<script src="comparativo.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+/* Estilo renovado de la app: misma marca Edesur con superficies más aireadas, esquinas más redondas,
+   vidrio en las barras y barra de pestañas flotante. Se carga después de styles.css. Es el mismo lenguaje de web/fresh.css. */
+/* Los tokens de color viven en styles.css (bloque "Tokens de la app"): aquí solo forma y estilo. */
+.dev{ --f-app:"Plus Jakarta Sans","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; }
+.dev .scr{background:radial-gradient(420px 300px at 110% -6%,color-mix(in srgb,var(--a-brand) 10%,transparent),transparent 62%),radial-gradient(380px 280px at -20% 30%,color-mix(in srgb,var(--a-blue) 8%,transparent),transparent 60%),var(--a-bg)}
+.dev,.dev button,.dev input,.dev textarea{font-family:var(--f-app)}
+.dev .m-amount,.dev .m-total b,.dev .num{font-variant-numeric:tabular-nums}
+
+/* Barras con efecto vidrio */
+.dev .m-top{background:color-mix(in srgb,var(--a-surface) 78%,transparent);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3)}
+.dev .m-tabbar{left:12px;right:12px;bottom:16px;height:70px;padding:6px;border-radius:26px;background:color-mix(in srgb,var(--a-surface) 84%,transparent);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:var(--a-sh-float),0 0 0 1px color-mix(in srgb,var(--a-border) 70%,transparent)}
+.dev .m-tab .tp{width:54px;height:32px;border-radius:12px}
+.dev .m-tab.on .tp{background:linear-gradient(135deg,var(--a-brand-soft),color-mix(in srgb,var(--a-brand-soft) 60%,var(--a-surface)))}
+
+/* Superficies más redondas y suaves */
+.dev .m-card,.dev .m-menu,.dev .m-row,.dev .m-cchip{border-radius:22px!important}
+.dev .m-card,.dev .m-menu,.dev .m-row,.dev .m-cchip,.dev .m-qrow{box-shadow:var(--a-sh-card)}
+.dev .m-qrow{background:var(--a-surface);border-radius:20px}
+.dev .m-menu .mi{background:var(--a-grad-action);box-shadow:var(--a-glow-brand)}
+.dev .m-menu.danger .mi{background:var(--a-on);box-shadow:none}
+.dev .m-hero{border-radius:26px;background:radial-gradient(260px 160px at 100% 0%,color-mix(in srgb,var(--a-brand) 45%,transparent),transparent 62%),radial-gradient(240px 160px at 0% 100%,color-mix(in srgb,var(--a-blue) 55%,transparent),transparent 60%),linear-gradient(150deg,var(--a-hero-1),var(--a-hero-2))}
+.dev .m-sheet{border-radius:30px 30px 0 0}
+.dev .m-banner{border-radius:18px!important}
+
+/* Botones y campos */
+.dev .m-btn{border-radius:16px}
+.dev .m-btn.pri{background:var(--a-grad-action)!important;box-shadow:var(--a-glow-brand)}
+.dev .m-btn.sec{background:var(--a-muted)!important}
+.dev .m-inp{border-radius:16px;background:var(--a-muted)!important;border-color:transparent!important}
+.dev .m-inp:focus-within{background:var(--a-surface)!important;border-color:var(--a-accent)!important;box-shadow:0 0 0 3px var(--a-brand-soft)}
+.dev .m-pill{height:26px;padding:0 11px}
+
+/* Inicio con un solo contrato */
+.dev .m-one{background:linear-gradient(150deg,var(--a-hero-1),var(--a-hero-2));color:var(--a-on);border-radius:26px;padding:16px;display:flex;flex-direction:column;gap:14px;box-shadow:var(--a-glow-navy);position:relative;overflow:hidden;flex:none}
+.dev .m-one::after{content:"";position:absolute;right:-70px;top:-80px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--a-brand) 45%,transparent),transparent 70%);pointer-events:none}
+.dev .m-one>*{position:relative;z-index:1}
+.dev .m-one-top{display:flex;align-items:center;gap:12px;text-align:left;color:inherit}
+.dev .m-one-top b{font-size:18px;font-weight:700;letter-spacing:-.01em}
+.dev .m-one-top small{display:block;font-size:13px;color:var(--a-on-2)}
+.dev .m-one-top .chev{color:var(--a-on-2)}
+.dev .m-one .bolt.on{background:var(--a-on-tint);color:var(--a-toast-ok);box-shadow:none}
+.dev .m-one .bolt.off{background:var(--a-on-tint);color:var(--a-on-2)}
+.dev .m-one-amt span,.dev .m-one-amt small{display:block;font-size:13px;color:var(--a-on-2)}
+.dev .m-one-amt b{display:block;font-size:34px;font-weight:700;letter-spacing:-.03em;margin:2px 0;font-variant-numeric:tabular-nums}
+.dev .m-one .m-btn.pri{background:var(--a-on)!important;color:var(--a-brand-deep);box-shadow:none}
+.dev .m-one .m-btn.sec{background:var(--a-on-tint)!important;color:var(--a-on);border:1px solid var(--a-on-line)}
+
+@media (prefers-reduced-motion: reduce){ .dev *{transition-duration:.01ms!important;animation-duration:.01ms!important} }

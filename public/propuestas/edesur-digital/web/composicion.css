@@ -1,0 +1,298 @@
+/* Estructura 2.0 de la Oficina Virtual: la misma organización que la app móvil.
+   Menú lateral con todas las pantallas (riel de íconos entre 900 y 1279 px), barra inferior como la app por debajo de 900 px,
+   Inicio de uno y de varios contratos, detalle del contrato con "Cambiar contrato", y pantallas de una sola tarea.
+   Reglas visuales: un solo bloque azul por pantalla, el naranja solo para actuar, verde/ámbar/rojo solo para estados,
+   una sola forma de tarjeta y nunca una tarjeta dentro de otra. Solo usa tokens (claro y oscuro). Se carga después de fresh.css. */
+
+/* ───────── Menos ruido: se apagan los brillos y degradados decorativos de fresh.css ───────── */
+body{background:var(--a-bg)}
+.hero{background:linear-gradient(135deg,var(--a-hero-1),var(--a-hero-2))}
+.ct::before{display:none}
+.btn.pri{background:var(--a-brand-action);box-shadow:none}
+.btn.pri:hover{background:var(--a-brand-action-hover);filter:none}
+.btn.pri:disabled{opacity:.45}
+.qb.pri,.qa.pri{box-shadow:var(--a-sh-card)}
+:root{--r-card:18px}
+
+/* ───────── Menú lateral ───────── */
+.w-app{grid-template-columns:272px minmax(0,1fr);transition:grid-template-columns .2s ease}
+/* El contenido siempre en la última columna: si el menú se abre flotando, el contenido no se corre a su lugar */
+.w-app>.w-main{grid-column:-2/-1;grid-row:1}
+.w-side{scrollbar-width:thin;padding:20px 12px 14px}
+.w-side-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 4px 14px 10px}
+.w-side-h .logo{margin:0;height:36px}
+.w-sidebtn{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--a-side-t);background:color-mix(in srgb,var(--a-on) 8%,transparent);flex:none}
+.w-sidebtn:hover{color:var(--a-on);background:color-mix(in srgb,var(--a-on) 14%,transparent)}
+.w-nav{gap:10px}
+.w-nav .grp{display:flex;flex-direction:column;gap:1px}
+.w-nav .g{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--a-side-t);opacity:.8;padding:0 12px 3px;width:100%}
+.w-nav .gbtn:hover{opacity:1;color:var(--a-on)}
+.w-nav .it{display:flex;align-items:center;gap:11px;min-height:38px;padding:8px 12px;border-radius:11px;font-size:14px;font-weight:600;color:var(--a-side-t1);text-align:left;position:relative;transition:background .15s;width:100%}
+.w-nav .it .ic{width:18px;height:18px}
+.w-nav .it:hover{background:color-mix(in srgb,var(--a-on) 7%,transparent)}
+.w-nav .it.on{background:var(--a-side-active);color:var(--a-on);box-shadow:inset 3px 0 0 var(--a-brand)}
+.w-nav .it.on .ic{color:var(--a-brand)}
+.w-nav .it .lbl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w-nav .it .mt{height:20px;padding:0 6px;margin-left:auto}
+.w-nav .it.gh .n{min-width:22px;height:20px;border-radius:999px;display:grid;place-items:center;font-size:11px;background:color-mix(in srgb,var(--a-on) 12%,transparent);color:var(--a-on)}
+.w-nav .it.gh .ic.sm{opacity:.7}
+.w-side .foot{gap:8px;padding:12px 10px 0}
+.w-side .foot .lbl{white-space:nowrap}
+.w-side .foot .fz{color:var(--a-side-t);font-weight:600}
+
+/* Riel: un ícono por grupo. Aparece al retraer el menú y siempre entre 900 y 1279 px. */
+.w-rail{display:none;flex-direction:column;align-items:center;gap:4px}
+.w-rail .ri{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;color:var(--a-side-t1);transition:background .15s}
+.w-rail .ri:hover{background:color-mix(in srgb,var(--a-on) 8%,transparent)}
+.w-rail .ri.on{background:var(--a-side-active);color:var(--a-brand)}
+.w-rail .rsep{width:30px;height:1px;background:var(--a-on-line);margin:6px 0}
+.w-app.side-min{grid-template-columns:96px minmax(0,1fr)}
+.side-min .w-side{padding:18px 10px 14px;align-items:center}
+.side-min .w-side-h{flex-direction:column;margin:0 0 14px;gap:12px}
+.side-min .w-side-h .logo{height:auto;width:58px}
+.side-min .w-nav{display:none}
+.side-min .w-rail{display:flex}
+.side-min .w-side .foot{align-items:center;padding:12px 0 0;width:100%}
+.side-min .w-side .foot button{justify-content:center;width:44px;height:40px;border-radius:12px}
+.side-min .w-side .foot button:hover{background:color-mix(in srgb,var(--a-on) 8%,transparent)}
+.side-min .w-side .foot .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* Menú completo abierto por encima del contenido (desde el riel) */
+.w-side.open{position:fixed;z-index:65;left:0;top:0;margin:0;width:288px;height:100vh;border-radius:0 26px 26px 0;align-items:stretch;padding:20px 12px 14px}
+.side-min .w-side.open .w-side-h{flex-direction:row;margin:0 4px 14px 10px}
+.side-min .w-side.open .w-side-h .logo{height:36px;width:auto}
+.side-min .w-side.open .w-nav{display:flex}
+.side-min .w-side.open .w-rail{display:none}
+.side-min .w-side.open .foot{align-items:stretch;padding:12px 10px 0}
+.side-min .w-side.open .foot button{width:auto;height:auto;justify-content:flex-start}
+.side-min .w-side.open .foot .lbl{position:static;width:auto;height:auto;clip:auto}
+.sidetip{position:fixed;z-index:90;transform:translateY(-50%);padding:7px 11px;border-radius:10px;background:var(--a-toast);color:var(--a-on);font-size:13px;font-weight:600;white-space:nowrap;box-shadow:var(--a-sh-up);pointer-events:none;opacity:0;transition:opacity .12s}
+.sidetip.in{opacity:1}
+
+/* ───────── Cabecera ───────── */
+.w-top{gap:12px}
+.w-top .m-back,.w-top .m-logo,.w-top .m-title{display:none}
+.w-search kbd{font:600 11px var(--f-app);color:var(--a-t3);border:1px solid var(--a-border-strong);border-radius:6px;padding:2px 6px;white-space:nowrap}
+.w-sbox{position:relative;margin-left:auto}.w-sbox .w-search{margin-left:0}
+.spop{left:0;right:auto;top:50px;width:max(100%,420px)}
+.spop .pick button{padding:9px 10px}
+.w-top .crumbs{min-width:0;white-space:nowrap;overflow:hidden}.w-top .crumbs b{overflow:hidden;text-overflow:ellipsis}
+.w-user .nm{white-space:nowrap}
+.w-content.wide{max-width:1440px}
+
+/* ───────── Piezas comunes ───────── */
+.card{border-radius:var(--r-card)}
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.filters{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:20px}
+.filters>.field{width:min(100%,380px)}
+.field.fmonth{min-width:200px}
+.narrow{max-width:760px}
+.back-l{display:inline-flex;align-items:center;gap:4px;color:var(--a-brand-text);font-weight:600;font-size:13px;margin:-6px 0 10px}
+.back-l:hover{text-decoration:underline}
+.lnk{display:inline-flex;align-items:center;gap:6px;color:var(--a-brand-text);font-weight:600;font-size:13px}
+.lnk:hover{text-decoration:underline}
+.tabs .cnt{display:inline-grid;place-items:center;min-width:22px;height:20px;padding:0 6px;margin-left:6px;border-radius:999px;background:var(--a-muted);font-size:12px;color:var(--a-t2)}
+.spin.sm{width:16px;height:16px;border-width:2px}
+.bal{font:700 40px/1 var(--f-app);letter-spacing:-.03em}.bal small{font-size:18px;color:var(--a-t2)}
+
+/* Encabezado de Inicio */
+.hello{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.hello h1{margin:2px 0 0;font:700 26px/1.15 var(--f-app);letter-spacing:-.02em}
+
+/* Resumen de todos los contratos: el único bloque azul de Inicio */
+.sumband{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));border-radius:20px;background:linear-gradient(135deg,var(--a-hero-1),var(--a-hero-2));color:var(--a-on);box-shadow:var(--a-sh-card);overflow:hidden;margin-bottom:18px}
+.sumband>div{padding:20px 24px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.sumband>div+div{border-left:1px solid var(--a-on-line)}
+.sumband span{font-size:12.5px;color:var(--a-on-2)}
+.sumband b{font:700 22px/1.2 var(--f-app);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sumband b.xl{font-size:30px}
+.sumband small{font-size:12.5px;color:var(--a-on-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Accesos rápidos: cuatro, como en la app. El primero lleva el ícono naranja relleno. */
+.qa4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.qa{display:flex;align-items:center;gap:14px;min-height:78px;padding:14px 16px;border-radius:var(--r-card);background:var(--a-surface);border:1px solid var(--a-border);box-shadow:var(--a-sh-card);text-align:left;transition:border-color .15s,transform .15s}
+.qa:hover{border-color:var(--a-border-strong);transform:translateY(-1px)}
+.qa .qi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--a-brand-soft);color:var(--a-accent)}
+.qa.pri .qi{background:var(--a-brand-action);color:var(--a-on)}
+.qa b{display:block;font-size:15px;line-height:1.25}
+.qa small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;font-size:13px;line-height:1.3;color:var(--a-t2)}
+.qa .chev{color:var(--a-t3)}
+.qa small{-webkit-line-clamp:1}
+/* Hasta 1599 px los accesos van con el ícono arriba: el texto cabe en una línea y los cuatro quedan iguales */
+@media (max-width:1599px){ .qa{flex-direction:column;align-items:flex-start;gap:10px;padding:14px 16px} .qa .chev{display:none} }
+
+/* Rejilla de Inicio: contenido y columna lateral del mismo alto (nada queda flotando) */
+.home-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:stretch;margin-bottom:20px}
+.home-grid>.col{min-width:0}
+.home-grid>.col>.card{flex:1}
+.side-col{display:flex;flex-direction:column;gap:16px}
+.side-col .avisos{flex:1}
+.avisos .card-h{margin-bottom:4px}
+.avisos .av:last-child{border-bottom:0}
+.addct{display:flex;align-items:center;gap:14px;padding:16px 18px}
+.addct .qi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--a-brand-soft);color:var(--a-accent)}
+.addct .t-sm{display:block}
+
+/* Contratos en Inicio: rayito, NIC y alias como en la app, más lo que deben. Sin botones: la tarjeta abre el contrato. */
+.ccards{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:14px}
+.cmini{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:var(--r-card);background:var(--a-surface);border:1px solid var(--a-border);box-shadow:var(--a-sh-card);text-align:left;min-width:0;transition:border-color .15s,transform .15s}
+.cmini:hover{border-color:var(--a-border-strong);transform:translateY(-1px)}
+.cmini .top{display:flex;align-items:center;gap:12px;min-width:0}
+.cmini .top b{font-size:16px;font-weight:700}
+.cmini .al{font-size:13px;color:var(--a-t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmini .bot{display:flex;flex-direction:column;align-items:flex-start;gap:3px;border-top:1px solid var(--a-subtle);padding-top:11px;white-space:nowrap;min-height:52px;justify-content:center}
+.cmini .bot b{font-size:15px;font-variant-numeric:tabular-nums}
+.cmini .bot small{font-size:12px;color:var(--a-t3);overflow:hidden;text-overflow:ellipsis}
+
+.cmini.add{align-items:center;justify-content:center;text-align:center;gap:6px;border:1.5px dashed var(--a-border-strong);background:transparent;box-shadow:none;color:var(--a-t2)}
+.cmini.add .qi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--a-brand-soft);color:var(--a-accent)}
+.cmini.add b{color:var(--a-t1);font-size:15px}.cmini.add small{font-size:12px;color:var(--a-t3)}
+.cmini.add:hover{border-color:var(--a-accent)}
+.pg-h{margin:0 0 16px;font:700 26px/1.15 var(--f-app);letter-spacing:-.02em}
+/* Panel del contrato: tres zonas de la misma altura en una sola pieza */
+.ctp{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,.9fr);border-radius:20px;background:var(--a-surface);border:1px solid var(--a-border);box-shadow:var(--a-sh-card);overflow:hidden;margin-bottom:16px}
+.ctp>div{padding:22px 24px;display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0}
+.ctp-id{background:linear-gradient(135deg,var(--a-hero-1),var(--a-hero-2));color:var(--a-on)}
+.ctp .ey{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--a-on-2)}
+.ctp .nm{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.ctp .nm b{font-size:26px;font-weight:800;letter-spacing:-.01em}
+.ctp .nm span{font-size:17px;font-weight:600}
+.ctp .nm .pill{align-self:center}
+.ctp dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 14px;margin:6px 0 0;font-size:13px}
+.ctp dt{color:var(--a-on-2)}.ctp dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.ctp .lbl{font-size:13px;color:var(--a-t2);font-weight:500}
+.ctp .big{font:800 32px/1.1 var(--f-app);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ctp .big small{font-size:17px;font-weight:600;color:var(--a-t2)}
+.ctp-circ{border-left:1px solid var(--a-border)}
+.ctp-circ .lbl{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--a-t3)}
+.ctp-circ b{font-size:19px}
+.ctp-circ .st-on{color:var(--a-ok)}.ctp-circ .st-off{color:var(--a-t2)}.ctp-circ .st-maint{color:var(--a-brand-text)}
+
+/* Consumo y teleconsumo */
+.use .segs{gap:8px}
+.chart{color:var(--a-t2);fill:var(--a-t2)}
+.use-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-top:1px solid var(--a-subtle);margin-top:12px;padding-top:12px}
+.use-kpis span{display:block;font-size:12px;color:var(--a-t3)}
+.use-kpis b{font:700 17px var(--f-app);font-variant-numeric:tabular-nums}
+.tele-bar{display:flex;align-items:center;flex-wrap:wrap;gap:14px 16px;padding:16px 20px;margin-top:20px}
+.tele-bar .qi,.tele .qi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--a-navy-soft);color:var(--a-navy)}
+.tele{margin-top:20px}
+.tele-bar .btn .spin{margin-right:2px}
+
+/* Detalle del contrato: título y "Cambiar contrato" */
+.ct-bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.ct-bar h1{margin:0;font:700 26px/1.15 var(--f-app);letter-spacing:-.02em}
+.ctsel{position:relative}
+.ctsel-b{display:flex;align-items:center;gap:10px;min-height:50px;padding:6px 14px 6px 8px;border-radius:14px;background:var(--a-surface);border:1px solid var(--a-border-strong);text-align:left}
+.ctsel-b:hover{border-color:var(--a-t3)}
+.ctsel-b b{font-size:14px}
+.ctsel-b .ch{display:flex;align-items:center;gap:4px;margin-left:6px;padding-left:12px;border-left:1px solid var(--a-border);color:var(--a-brand-text);font-weight:600;font-size:13px;white-space:nowrap}
+.pop.ctdd{left:0;right:auto;top:calc(100% + 8px);width:min(420px,calc(100vw - 32px));max-height:none;padding:8px;display:flex;flex-direction:column;gap:4px;z-index:40}
+.ctdd .inp{margin-bottom:4px}
+.ctdd-l{display:flex;flex-direction:column;gap:2px;max-height:min(360px,55vh);overflow-y:auto}
+.ctdd-l button{display:flex;align-items:center;gap:12px;padding:9px 10px;border-radius:12px;text-align:left;width:100%;white-space:nowrap}
+.ctdd-l button:hover{background:var(--a-muted)}
+.ctdd-l button.on{background:var(--a-brand-soft)}
+.ctdd-l b{font-size:14px;font-variant-numeric:tabular-nums}
+.ctdd-l mark{background:var(--a-brand-soft);color:var(--a-brand-text);border-radius:3px}
+.ctdd-add{display:flex;align-items:center;gap:8px;border-top:1px solid var(--a-border);margin-top:4px;padding:12px 10px 6px;color:var(--a-brand-text);font-weight:600;font-size:14px}
+
+/* Menú de cada grupo y Mi cuenta: filas que llevan a una pantalla */
+.hub{padding:6px}
+.hub-r{display:flex;align-items:center;gap:14px;width:100%;padding:13px 12px;border-radius:12px;text-align:left}
+.hub-r+.hub-r{border-top:1px solid var(--a-subtle)}
+.hub-r:hover{background:var(--a-muted)}
+.hub-r .qi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--a-brand-soft);color:var(--a-accent)}
+.hub-r b{display:block;font-size:15px}
+.hub-r small{display:block;font-size:13px;color:var(--a-t2);line-height:1.3}
+.hub-r .chev{color:var(--a-t3)}
+.hub-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(320px,42%)),1fr));gap:20px;align-items:start;max-width:1100px}
+.hub-g h2{margin:0 0 10px}
+.acct-head{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+.acct-head .w-avatar{width:58px;height:58px;font-size:20px}
+.acct-head h1{margin:0;font:700 22px/1.2 var(--f-app)}
+
+/* Mis datos: dato y acción en columnas separadas; el dato se parte en líneas */
+.kvlist{padding:2px 20px}
+.kvrow{display:grid;grid-template-columns:170px minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--a-subtle)}
+.kvrow:last-child{border-bottom:0}
+.kvrow .k{font-size:13px;color:var(--a-t2)}
+.kvrow .v{font-weight:600;overflow-wrap:anywhere;min-width:0}
+.kvrow .v small{display:block;font-weight:400;font-size:12px;color:var(--a-t3);margin-top:2px}
+
+/* Tarjetas registradas */
+.cards-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-bottom:16px}
+.cards-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px}
+.tcard{display:flex;flex-direction:column;gap:14px}
+.tcard-f{display:flex;align-items:center;justify-content:space-between;gap:10px}
+
+/* Campo fijo (con un solo contrato no hay nada que elegir) */
+.inp.static{background:var(--a-muted);border-color:transparent;cursor:default;font-weight:600}
+
+/* ───────── Tamaños de pantalla ───────── */
+@media (max-width:1439px){ .ctp{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.95fr)} .ctp .big{font-size:28px} }
+/* Entre 900 y 1279 px (iPad horizontal, laptop pequeña): el menú siempre en riel */
+@media (min-width:900px) and (max-width:1279px){
+  .home-grid{grid-template-columns:minmax(0,1fr) 300px}
+  .qa4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sumband{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sumband>div:nth-child(3){border-left:0}
+  .sumband>div:nth-child(n+3){border-top:1px solid var(--a-on-line)}
+  .ctp{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ctp-id{grid-column:1/-1}
+  .ctp-circ{border-left:1px solid var(--a-border)}
+}
+@media (max-width:1100px){ .w-search kbd{display:none} }
+/* Menos de 900 px: como la app */
+@media (max-width:899px){
+  .w-app,.w-app.side-min{grid-template-columns:minmax(0,1fr)}
+  .w-side{display:none}
+  .w-top{position:sticky;min-height:56px;padding:8px 12px;justify-content:space-between}
+  .w-top .crumbs,.w-top .w-sbox,.w-top .w-user{display:none}
+  .w-top .m-back{display:grid;background:none;border:0;box-shadow:none}
+  .w-top .m-title{display:block;position:absolute;left:56px;right:56px;text-align:center;font:700 16px/1.2 var(--f-app);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+  .w-top.is-root .m-title{display:none}
+  .w-top.is-root .m-logo.lt{display:block;position:absolute;left:50%;transform:translateX(-50%);height:30px}
+  .w-top .m-bell{margin-left:auto;background:none;border:0;box-shadow:none}
+  .w-ph h1{display:none}
+  .w-ph{margin-bottom:16px}
+  .back-l{display:none}
+  .hello h1{font-size:22px}
+  .sumband{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sumband>div{padding:14px 16px}
+  .sumband>div:first-child{grid-column:1/-1}
+  .sumband>div:nth-child(4){display:none}
+  .qa small{-webkit-line-clamp:2}
+  .pg-h{font-size:22px}
+  .sumband>div:nth-child(2){border-left:0}
+  .sumband>div:nth-child(n+2){border-top:1px solid var(--a-on-line)}
+  .sumband b{font-size:18px}.sumband b.xl{font-size:26px}
+  .qa4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .qa{flex-direction:column;align-items:flex-start;gap:10px;padding:14px;min-height:0}
+  .qa .chev{display:none}
+  .home-grid{grid-template-columns:minmax(0,1fr)}
+  .ccards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none}
+  .ccards .cmini{flex:0 0 78%;scroll-snap-align:start}
+  .ctp{grid-template-columns:minmax(0,1fr)}
+  .ctp>div{padding:18px}
+  .ctp-circ{border-left:0;border-top:1px solid var(--a-border)}
+  .ctp-amt .big{font-size:28px}
+  .ct-bar h1{display:none}
+  .ctsel,.ctsel-b{width:100%}
+  .ctsel-b .ch{margin-left:auto}
+  .use-kpis b{font-size:15px}
+  .kvrow{grid-template-columns:minmax(0,1fr) auto}
+  .kvrow .k{grid-column:1/-1}
+  .filters>.field{width:100%}
+  .tele-bar .btn{width:100%}
+}
+/* iPad vertical y celulares grandes: monto y circuito lado a lado */
+@media (min-width:600px) and (max-width:899px){
+  .ctp{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ctp-id{grid-column:1/-1}
+  .ctp-circ{border-top:0;border-left:1px solid var(--a-border)}
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .w-top.is-root .m-logo.lt{display:none} :root:not([data-theme="light"]) .w-top.is-root .m-logo.dk{display:block;position:absolute;left:50%;transform:translateX(-50%);height:30px} }
+@media (max-width:899px){ :root[data-theme="dark"] .w-top.is-root .m-logo.lt{display:none} :root[data-theme="dark"] .w-top.is-root .m-logo.dk{display:block;position:absolute;left:50%;transform:translateX(-50%);height:30px} }
+@media (min-width:900px){ .w-top .m-logo{display:none!important} }
+@media print{ .qa4,.w-tabbar,.ctsel{display:none!important} }
+@media (forced-colors: active){ .qa,.cmini,.ctp,.hub-r{border:1px solid CanvasText} }

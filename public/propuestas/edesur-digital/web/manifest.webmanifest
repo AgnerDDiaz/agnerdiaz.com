@@ -1,0 +1,12 @@
+{
+  "name": "Oficina Virtual Edesur",
+  "short_name": "Edesur",
+  "description": "Paga, recarga, reporta averías y da seguimiento a tus solicitudes.",
+  "lang": "es-DO",
+  "start_url": "./#/inicio",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#041E42",
+  "theme_color": "#041E42",
+  "icons": [{ "src": "img/app-icon.png", "sizes": "160x160", "type": "image/png", "purpose": "any" }]
+}

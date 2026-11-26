@@ -1,0 +1,99 @@
+/* Tokens de marca COMPARTIDOS con la app móvil: mismos nombres y valores que el bloque "Tokens de la app" de movil/styles.css.
+   Fuente de cada color de marca: docs/AUDITORIA-Colores-Movil.md. En producción se generan desde un solo tokens.json para CSS (web) y Dart (móvil). */
+:root{
+  /* Marca Edesur (fuente de cada valor: docs/AUDITORIA-Colores-Movil.md) */
+  --a-brand:#FD6B0D;          /* naranja de marca: logo oficial y edesur.com.do */
+  --a-brand-action:#CA5002;   /* naranja de acción: edesur.com.do; 4.51:1 con texto blanco */
+  --a-brand-deep:#A24002;     /* derivado de #CA5002: mismo tono, más oscuro */
+  --a-inst:#041E42;           /* azul institucional: app actual y OV_v2 (Pantone 282 C) */
+  --a-blue:#2B52B6;           /* azul secundario: app actual (highlightblue) */
+  /* Usos de la marca */
+  --a-accent:var(--a-brand-action);        /* íconos, bordes e indicadores sobre superficies */
+  --a-brand-action-hover:var(--a-brand-deep);
+  --a-brand-text:var(--a-brand-deep);      /* texto naranja: 6.42:1 sobre blanco */
+  --a-brand-soft:#FFF0E7;                  /* tinte 10 % del naranja de marca */
+  --a-navy:var(--a-inst); --a-navy-fill:var(--a-inst); --a-navy-soft:#EAEEF8; /* tinte 10 % del azul secundario */
+  --a-hero-1:#0E2B5F;                      /* 75 % azul institucional + 25 % azul secundario */
+  --a-hero-2:var(--a-inst); --a-modal-bg:var(--a-inst);
+  --a-grad-action:linear-gradient(135deg,var(--a-brand-action) 0%,var(--a-brand-deep) 100%);
+  /* Neutros */
+  --a-bg:#F3F6FA; --a-surface:#FFFFFF; --a-muted:#EEF2F7; --a-secondary:#E6ECF5; --a-disabled:#E3E6EB;
+  --a-t1:#16181D; --a-t2:#5B6270; --a-t3:#666C77;
+  --a-on:#FFFFFF; --a-on-ink:#16181D; --a-on-2:rgba(255,255,255,.80); --a-on-line:rgba(255,255,255,.18); --a-on-tint:rgba(255,255,255,.14);
+  --a-border:#E2E7EF; --a-border-strong:#CDD2DA; --a-subtle:#EDF1F6; --a-bar-prev:#758FD0; /* 65 % azul secundario: 3.18:1 sobre blanco (gráficos) */
+  /* Estados (semánticos, no son de marca) */
+  --a-ok:#187F44; --a-ok-soft:#E3F7EA; --a-warn:#9A6700; --a-warn-soft:#FFF6DB; --a-bad:#CB333D; --a-bad-soft:#FDECEE; --a-bad-fill:#CB333D;
+  /* Sombras y capas */
+  --a-shadow:15,30,60;
+  --a-sh-card:0 1px 1px rgba(var(--a-shadow),.04),0 10px 28px -14px rgba(var(--a-shadow),.22);
+  --a-sh-up:0 2px 4px rgba(var(--a-shadow),.06),0 12px 28px rgba(var(--a-shadow),.14);
+  --a-sh-nav:0 1px 0 rgba(var(--a-shadow),.06); --a-sh-tab:0 -4px 16px rgba(var(--a-shadow),.08); --a-sh-sheet:0 -8px 32px rgba(var(--a-shadow),.16);
+  --a-sh-float:0 14px 34px -12px rgba(var(--a-shadow),.38); --a-sh-seg:0 1px 3px rgba(var(--a-shadow),.12); --a-sh-knob:0 2px 4px rgba(0,0,0,.2);
+  --a-sh-modal:0 30px 60px -20px rgba(0,0,0,.5); --a-sh-push:0 14px 34px -10px rgba(0,0,0,.4); --a-sh-toast:0 14px 30px -10px rgba(0,0,0,.45);
+  --a-glow-brand:0 8px 18px -8px color-mix(in srgb,var(--a-brand-action) 60%,transparent);
+  --a-glow-ok:0 0 14px 2px color-mix(in srgb,var(--a-ok) 30%,transparent);
+  --a-glow-bad:0 6px 16px color-mix(in srgb,var(--a-bad) 30%,transparent);
+  --a-glow-navy:0 12px 24px color-mix(in srgb,var(--a-inst) 30%,transparent);
+  --a-scrim:rgba(22,24,29,.42); --a-push:rgba(250,250,252,.88);
+  --a-toast:rgba(5,17,33,.94); --a-toast-ok:#4ADE80;
+  /* Sistema del teléfono (no son de la app) */
+  --a-device:#000000; --a-sys-scrim:rgba(0,0,0,.35); --a-sys-hud:rgba(30,30,34,.86); --a-sys-ok:#4ADE80; --a-icon-tile:#FFFFFF; --a-icon-ring:rgba(0,0,0,.06);
+  /* Redes de tarjetas (colores de cada marca) */
+  --a-card-visa:#1A1F71; --a-card-mc:#16181D; --a-card-mc-1:#EB001B; --a-card-mc-2:#F79E1B; --a-card-amex:#2E77BC;
+  /* Ilustración de la factura (ayuda para encontrar la referencia) */
+  --a-doc-bg:#D6E2FB; --a-doc-line:#374D6C; --a-doc-ink:#1B2440;
+
+  /* Solo de la web */
+  --a-side:var(--a-inst); --a-side-2:#0E2B5F; --a-side-t:#C9D3E3; --a-side-t1:#E8EEF8; --a-side-active:color-mix(in srgb,var(--a-brand) 16%,transparent);
+  --a-sh-float:0 14px 34px -12px rgba(var(--a-shadow),.38);
+  --a-bank-pending:linear-gradient(135deg,#6B7280,#374151);
+  --r-sm:10px; --r-md:14px; --r-lg:18px; --r-xl:24px;
+  --f-app:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;
+  --f-display:"Archivo","Inter","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --a-inst:#75A9F0;           /* azul institucional aclarado: mismo tono (215°), 6.75:1 sobre la superficie */
+    --a-accent:var(--a-brand);  /* el naranja de marca cumple sobre fondo oscuro (5.8:1) */
+    --a-brand-text:var(--a-brand);
+    --a-brand-soft:color-mix(in srgb,var(--a-brand) 17%,var(--a-surface)); /* opaco: no se acumula al anidarse */
+    --a-navy-fill:#173763; --a-navy-soft:color-mix(in srgb,var(--a-inst) 15%,var(--a-surface));
+    --a-hero-1:#173763; --a-hero-2:#091D39; --a-modal-bg:#112034;
+    /* Neutros oscuros derivados del azul institucional (tono 215°) */
+    --a-bg:#051121; --a-surface:#112034; --a-muted:#18283E; --a-secondary:#20324B; --a-disabled:#20324B;
+    --a-t1:#F5F7FB; --a-t2:#A9B4CC; --a-t3:#8C98B4;
+    --a-border:#293C57; --a-border-strong:#374D6C; --a-subtle:#172538; --a-bar-prev:#4D72A5;
+    --a-ok:#4ADE80; --a-ok-soft:color-mix(in srgb,#4ADE80 14%,transparent); --a-warn:#FBC94A; --a-warn-soft:color-mix(in srgb,#FBC94A 14%,transparent); --a-bad:#FF6B6B; --a-bad-soft:color-mix(in srgb,#FF6B6B 15%,transparent);
+    --a-shadow:0,0,0;
+    --a-sh-card:0 1px 1px rgba(0,0,0,.3),0 12px 30px -14px rgba(0,0,0,.6); --a-sh-up:0 12px 28px rgba(0,0,0,.4);
+    --a-sh-nav:0 4px 14px rgba(0,0,0,.35); --a-sh-tab:0 -4px 18px rgba(0,0,0,.35); --a-sh-sheet:0 -8px 32px rgba(0,0,0,.5);
+    --a-glow-navy:0 12px 24px rgba(0,0,0,.4);
+    --a-scrim:rgba(0,0,0,.55); --a-push:rgba(24,40,62,.92);
+
+    --a-side:#091D39; --a-side-2:#173763; --a-side-t:#A9B4CC; --a-side-active:color-mix(in srgb,var(--a-brand) 18%,transparent);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --a-inst:#75A9F0;           /* azul institucional aclarado: mismo tono (215°), 6.75:1 sobre la superficie */
+  --a-accent:var(--a-brand);  /* el naranja de marca cumple sobre fondo oscuro (5.8:1) */
+  --a-brand-text:var(--a-brand);
+  --a-brand-soft:color-mix(in srgb,var(--a-brand) 17%,var(--a-surface)); /* opaco: no se acumula al anidarse */
+  --a-navy-fill:#173763; --a-navy-soft:color-mix(in srgb,var(--a-inst) 15%,var(--a-surface));
+  --a-hero-1:#173763; --a-hero-2:#091D39; --a-modal-bg:#112034;
+  /* Neutros oscuros derivados del azul institucional (tono 215°) */
+  --a-bg:#051121; --a-surface:#112034; --a-muted:#18283E; --a-secondary:#20324B; --a-disabled:#20324B;
+  --a-t1:#F5F7FB; --a-t2:#A9B4CC; --a-t3:#8C98B4;
+  --a-border:#293C57; --a-border-strong:#374D6C; --a-subtle:#172538; --a-bar-prev:#4D72A5;
+  --a-ok:#4ADE80; --a-ok-soft:color-mix(in srgb,#4ADE80 14%,transparent); --a-warn:#FBC94A; --a-warn-soft:color-mix(in srgb,#FBC94A 14%,transparent); --a-bad:#FF6B6B; --a-bad-soft:color-mix(in srgb,#FF6B6B 15%,transparent);
+  --a-shadow:0,0,0;
+  --a-sh-card:0 1px 1px rgba(0,0,0,.3),0 12px 30px -14px rgba(0,0,0,.6); --a-sh-up:0 12px 28px rgba(0,0,0,.4);
+  --a-sh-nav:0 4px 14px rgba(0,0,0,.35); --a-sh-tab:0 -4px 18px rgba(0,0,0,.35); --a-sh-sheet:0 -8px 32px rgba(0,0,0,.5);
+  --a-glow-navy:0 12px 24px rgba(0,0,0,.4);
+  --a-scrim:rgba(0,0,0,.55); --a-push:rgba(24,40,62,.92);
+
+  --a-side:#091D39; --a-side-2:#173763; --a-side-t:#A9B4CC; --a-side-active:color-mix(in srgb,var(--a-brand) 18%,transparent);
+  color-scheme:dark;
+}

@@ -1,0 +1,414 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Edesur Móvil 2.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sb" viewBox="0 0 72 13"><rect x="0" y="8" width="3" height="4.5" rx="1"/><rect x="4.5" y="6" width="3" height="6.5" rx="1"/><rect x="9" y="3.5" width="3" height="9" rx="1"/><rect x="13.5" y="1" width="3" height="11.5" rx="1"/><path d="M30 12.2l-2.3-2.6a3.4 3.4 0 0 1 4.6 0Z M24.6 6a8.5 8.5 0 0 1 10.8 0l-1.6 1.9a6 6 0 0 0-7.6 0Z M21.4 2.6a13.4 13.4 0 0 1 17.2 0L37 4.5a10.9 10.9 0 0 0-14 0Z"/><rect x="44" y="1" width="24" height="11.5" rx="3.5" fill="none" stroke="currentColor" stroke-opacity=".45"/><rect x="46" y="3" width="20" height="7.5" rx="2"/><rect x="69" y="4.5" width="1.6" height="4.5" rx=".8" opacity=".45"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+  <symbol id="i-zap-off" viewBox="0 0 24 24"><path d="M12.41 6.75 13 2l-2.43 2.92"/><path d="M18.57 12.91 21 10h-5.34"/><path d="M8 8 3 14h9l-1 8 5-6"/><path d="m2 2 20 20"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8M16 13H8M16 17H8"/></symbol>
+  <symbol id="i-file-plus" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M9 15h6M12 18v-6"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></symbol>
+  <symbol id="i-credit-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-calendar-clock" viewBox="0 0 24 24"><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4M8 2v4M3 10h5"/><path d="M17.5 17.5 16 16.3V14"/><circle cx="16" cy="16" r="6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3 3Z"/><path d="M9 9.2c.2 2.9 2.6 5.4 5.6 5.7l1.1-1.4-1.9-1-1 .8a4 4 0 0 1-2-2l.8-1-1-1.9Z"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="i-x-logo" viewBox="0 0 24 24"><path d="M4 4h4.5L20 20h-4.5Z"/><path d="M20 4l-6.5 7.4M10.5 12.6 4 20"/></symbol>
+  <symbol id="i-scan-face" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01M15 9h.01"/></symbol>
+  <symbol id="i-fingerprint" viewBox="0 0 24 24"><path d="M2 12C2 6.5 6.5 2 12 2a10 10 0 0 1 8 4"/><path d="M5 19.5C5.5 18 6 15 6 12c0-.7.12-1.37.34-2"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M9 6.8a6 6 0 0 1 9 5.2c0 .47 0 1.17-.02 2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></symbol>
+  <symbol id="i-log-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+  <symbol id="i-help-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-alert-triangle" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-alert-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></symbol>
+  <symbol id="i-pause-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 15V9M14 15V9"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+  <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></symbol>
+  <symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></symbol>
+  <symbol id="i-user-x" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 8 5 5M22 8l-5 5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+  <symbol id="i-battery-low" viewBox="0 0 24 24"><rect width="16" height="10" x="2" y="7" rx="2"/><path d="M22 11v2M6 11v2"/></symbol>
+  <symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/></symbol>
+  <symbol id="i-siren" viewBox="0 0 24 24"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2z"/><path d="M21 12h1M18.5 4.5 18 5M2 12h1M12 2v1M4.93 4.93l.71.71M12 12v6"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></symbol>
+  <symbol id="i-bar-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17v-4M13 17V9M18 17V5"/></symbol>
+  <symbol id="i-line-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12.83 2.18 8.58 3.9a1 1 0 0 1 0 1.83l-8.58 3.9a2 2 0 0 1-1.66 0L2.6 7.91a1 1 0 0 1 0-1.83l8.58-3.9a2 2 0 0 1 1.65 0Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+  <symbol id="i-more-horizontal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/><circle cx="5" cy="12" r="1.2"/></symbol>
+  <symbol id="i-external-link" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
+  <symbol id="i-navigation" viewBox="0 0 24 24"><path d="m3 11 19-9-9 19-2-8-8-2z"/></symbol>
+  <symbol id="i-archive" viewBox="0 0 24 24"><rect width="20" height="5" x="2" y="3" rx="1"/><path d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol>
+  <symbol id="i-loader" viewBox="0 0 24 24"><g><path d="M21 12a9 9 0 1 1-6.22-8.56"/><animateTransform attributeName="transform" type="rotate" from="0 12 12" to="360 12 12" dur=".9s" repeatCount="indefinite"/></g></symbol>
+  <symbol id="i-wand" viewBox="0 0 24 24"><path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8 19 13M15 9h.01M17.8 6.2 19 5M3 21l9-9M12.2 6.2 11 5"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18M7 6h1v4M16.71 13.88l.7.71-2.82 2.82"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 3 14 9-14 9V3z"/></symbol>
+  <symbol id="i-maximize" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-minimize" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3M21 8h-3a2 2 0 0 1-2-2V3M3 16h3a2 2 0 0 1 2 2v3M16 21v-3a2 2 0 0 1 2-2h3"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
+  <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14M5 2h14M17 22v-4.17a2 2 0 0 0-.59-1.42L12 12l-4.41 4.41A2 2 0 0 0 7 17.83V22M7 2v4.17a2 2 0 0 0 .59 1.42L12 12l4.41-4.41A2 2 0 0 0 17 6.17V2"/></symbol>
+  <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-4 0"/><path d="M14 10V9a2 2 0 0 0-4 0v1"/><path d="M10 9.5V4a2 2 0 0 0-4 0v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-6-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
+  <symbol id="i-trending-down" viewBox="0 0 24 24"><path d="m22 17-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+</svg>
+
+<div class="topbar"><div class="topbar-in">
+  <a class="tb-brand" href="#portada"><img class="b-light" src="img/logo-edesur.png" alt="Edesur"><img class="b-dark" src="img/logo-edesur-blanco.png" alt="Edesur"><span>App Móvil 2.0</span></a>
+  <nav aria-label="Capítulos">
+    <a href="#por-que">Por qué</a><a href="#antes-ahora">Antes y ahora</a><a href="#recorrido">Recorrido</a><a href="#avisos">Avisos</a><a href="#modo-oscuro">Modo oscuro</a><a href="#impacto">Impacto</a><a href="#ruta">Ruta</a>
+  </nav>
+  <button class="tb-btn" id="themeBtn" type="button" aria-label="Cambiar tema"><svg class="ic"><use href="#i-moon"/></svg><span>Modo oscuro</span></button>
+</div></div>
+
+<div class="wrap">
+
+<!-- ═════════ Portada ═════════ -->
+<section id="portada" class="hero">
+  <div class="hero-copy">
+    <div class="badge-row"><span class="badge"><i></i>Propuesta interna · DTI</span><span class="badge">Prototipo con datos ficticios</span></div>
+    <h1>La oficina de Edesur, en el <em>bolsillo</em> de cada cliente.</h1>
+    <p class="lede">Una app nueva sobre el diseño que ya está en Figma: cinco apartados claros, pagos y recargas en menos pasos, avisos que llegan antes de que el cliente tenga que llamar, y modo oscuro. Todo lo que ve en esta página se puede tocar.</p>
+    <div class="stats" aria-label="Punto de partida, octubre de 2026">
+      <div class="stat alert"><b>1.4<small> / 5</small></b><span>App Store, 67 calificaciones</span></div>
+      <div class="stat"><b>2.8<small> / 5</small></b><span>Google Play, 1.58 mil reseñas</span></div>
+      <div class="stat"><b>100 mil+</b><span>descargas en Android</span></div>
+    </div>
+    <div class="cta"><a class="btn pri" href="#recorrido"><svg class="ic"><use href="#i-play"/></svg>Probar el prototipo</a><button class="btn" type="button" data-full><svg class="ic"><use href="#i-maximize"/></svg>Pantalla completa</button><a class="btn" href="#antes-ahora">Ver antes y ahora<svg class="ic"><use href="#i-arrow-right"/></svg></a></div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="ribbon"></div>
+    <div class="phone ph-a" style="--s:.6"><div class="dev" id="heroA"></div></div>
+    <div class="phone ph-b" style="--s:.68"><div class="dev" id="heroB"></div></div>
+    <div class="phone ph-c" style="--s:.6"><div class="dev" id="heroC"></div></div>
+  </div>
+</section>
+
+<!-- ═════════ Por qué ahora ═════════ -->
+<section id="por-que" class="chapter">
+  <div class="chap-head">
+    <span class="kicker">01 · Por qué ahora</span>
+    <h2>Los clientes ya nos dijeron qué falla</h2>
+    <p class="lede">La app es la oficina abierta las 24 horas. Hoy se comporta distinto en Android y en iPhone, repite opciones en varias secciones y no avisa cuando algo pasa. Las reseñas públicas lo resumen en cuatro temas.</p>
+  </div>
+  <div class="grid-2 why-grid">
+    <div class="card">
+      <h3>La misma app, dos experiencias</h3>
+      <p>Calificación promedio en cada tienda (de 5), octubre de 2026.</p>
+      <div class="ratings" role="img" aria-label="App Store 1.4 de 5; Google Play 2.8 de 5">
+        <div class="rate-row"><span>App Store (iOS)</span><div class="rate-track"><div class="rate-fill ios" style="width:28%"></div></div><b>1.4</b></div>
+        <div class="rate-row"><span>Google Play</span><div class="rate-track"><div class="rate-fill" style="width:56%"></div></div><b>2.8</b></div>
+      </div>
+      <p class="fine">Fuente: App Store y Google Play. La nueva app usa una sola base en Flutter para que ambas plataformas se comporten igual.</p>
+    </div>
+    <div class="grid-2s">
+      <div class="card"><span class="ico"><svg class="ic"><use href="#i-pointer"/></svg></span><h3>Controles que fallan en iPhone</h3><p>Botones y casillas que no se pueden marcar. <b>Ahora:</b> una sola base para ambas plataformas.</p></div>
+      <div class="card"><span class="ico"><svg class="ic"><use href="#i-user"/></svg></span><h3>Recordar la cuenta</h3><p>La opción queda tapada y obliga a escribir todo cada vez. <b>Ahora:</b> usuario recordado y Face ID.</p></div>
+      <div class="card"><span class="ico"><svg class="ic"><use href="#i-zap"/></svg></span><h3>Recargas y balance</h3><p>Recargas que tardan en verse y fechas que no cargan. <b>Ahora:</b> energía en tránsito e historial completo.</p></div>
+      <div class="card"><span class="ico"><svg class="ic"><use href="#i-alert-triangle"/></svg></span><h3>Fallas sin aviso</h3><p>Interrupciones sin mensaje de mantenimiento. <b>Ahora:</b> aviso programado y bloqueo controlado.</p></div>
+    </div>
+  </div>
+  <div class="grid-4" style="margin-top:14px">
+    <div class="card"><span class="ico navy"><svg class="ic"><use href="#i-menu"/></svg></span><h3>Más de 20 opciones en un menú lateral</h3><p>Pasan a cinco apartados fijos: Inicio, Pagos, Recargas, Servicios y Perfil. Ninguna función se pierde.</p></div>
+    <div class="card"><span class="ico navy"><svg class="ic"><use href="#i-smartphone"/></svg></span><h3>Estándares de 2026</h3><p>iOS 26 y Android 16 cambiaron las reglas: barra inferior, paneles deslizables, biometría, modo oscuro y accesibilidad WCAG 2.2.</p></div>
+    <div class="card"><span class="ico navy"><svg class="ic"><use href="#i-users"/></svg></span><h3>Lo que el cliente ya conoce</h3><p>Banco Popular, Banreservas, Qik y Mi Claro usan navegación inferior. El cliente espera que nuestra app funcione igual.</p></div>
+    <div class="card"><span class="ico navy"><svg class="ic"><use href="#i-key"/></svg></span><h3>Control total del código</h3><p>La app la construyó un tercero y hoy la mantiene el equipo interno. Rehacerla nos da el conocimiento completo.</p></div>
+  </div>
+</section>
+
+<!-- ═════════ Antes y ahora ═════════ -->
+<section id="antes-ahora" class="chapter">
+  <div class="chap-head">
+    <span class="kicker">02 · Antes y ahora</span>
+    <h2>Arrastre el divisor y compare</h2>
+    <p class="lede">A la izquierda, capturas reales de la app actual (con los datos personales ocultos). A la derecha, la misma gestión en la propuesta.</p>
+  </div>
+  <div class="compare-tabs" id="cmpTabs" role="group" aria-label="Pantalla a comparar"></div>
+  <div class="compare">
+    <div>
+      <div class="cmp-stage" id="cmpStage">
+        <div class="cmp-before"><div class="shot-frame"><img id="cmpImg" src="img/antes-login.jpg" alt="Captura de la app actual"></div></div>
+        <div class="cmp-after"><div class="phone" style="--s:.74;position:absolute;inset:0"><div class="dev" id="cmpDev"></div></div></div>
+        <div class="cmp-handle"></div>
+        <input class="cmp-range" id="cmpRange" type="range" min="0" max="100" value="50" aria-label="Mover el divisor entre la versión actual y la propuesta">
+      </div>
+      <div class="cmp-labels"><span>App actual</span><span>Propuesta</span></div>
+    </div>
+    <div class="cmp-copy" id="cmpCopy"></div>
+  </div>
+</section>
+
+<!-- ═════════ Recorrido ═════════ -->
+<section id="recorrido" class="chapter">
+  <div class="chap-head">
+    <span class="kicker">03 · Recorrido interactivo</span>
+    <h2>Pruébelo como lo haría un cliente</h2>
+    <p class="lede">El teléfono funciona: toque, deslice y complete los flujos. Cada paso de la izquierda lo lleva a una pantalla clave; también puede navegar libremente con la barra inferior.</p>
+  </div>
+  <div class="tour">
+    <div class="tour-steps" id="tourSteps"></div>
+    <div class="tour-phone">
+      <div class="phone" id="tourPhone" style="--s:.8"><div class="dev" id="tourDev"></div></div>
+      <div class="tour-tools">
+        <button class="btn small pri" type="button" data-full><svg class="ic"><use href="#i-maximize"/></svg>Pantalla completa</button>
+        <button class="btn small" type="button" id="tourReset"><svg class="ic"><use href="#i-refresh"/></svg>Reiniciar</button>
+        <button class="btn small" type="button" id="tourTheme"><svg class="ic"><use href="#i-moon"/></svg>Claro / oscuro</button>
+      </div>
+      <span class="phone-note">Prototipo · datos ficticios</span>
+      <p class="tour-tip">En un teléfono, «Pantalla completa» abre la app sin marco, como si estuviera instalada. Para entrar directo, agregue <b>#app</b> al final del enlace.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ Avisos y mantenimiento ═════════ -->
+<section id="avisos" class="chapter">
+  <div class="chap-head">
+    <span class="kicker">04 · Avisos y mantenimiento</span>
+    <h2>Informar antes de que el cliente tenga que llamar</h2>
+    <p class="lede">Este panel simula lo que haría el área responsable. Envíe una notificación, cambie el estado del circuito o active un mantenimiento, y vea en el teléfono cómo lo recibe el cliente.</p>
+  </div>
+  <div class="control">
+    <div class="panel" id="ctlPanel">
+      <div class="pgroup">
+        <h3>Enviar una notificación</h3>
+        <p>Toque la notificación en el teléfono para ir al contrato o la factura. Por seguridad, el aviso no muestra montos ni el NIC completo.</p>
+        <div class="pbtns">
+          <button class="pbtn" type="button" data-push="maint"><svg class="ic"><use href="#i-calendar-clock"/></svg>Mantenimiento en la zona</button>
+          <button class="pbtn" type="button" data-push="outage"><svg class="ic"><use href="#i-zap-off"/></svg>Avería en el sector</button>
+          <button class="pbtn" type="button" data-push="resolved"><svg class="ic"><use href="#i-zap"/></svg>Avería resuelta</button>
+          <button class="pbtn" type="button" data-push="invoice"><svg class="ic"><use href="#i-file-text"/></svg>Factura disponible</button>
+          <button class="pbtn" type="button" data-push="cut"><svg class="ic"><use href="#i-alert-triangle"/></svg>Riesgo de corte</button>
+          <button class="pbtn" type="button" data-push="low"><svg class="ic"><use href="#i-battery-low"/></svg>Balance prepago bajo</button>
+        </div>
+      </div>
+      <div class="pgroup">
+        <h3>Estado del circuito · Casa de campo</h3>
+        <p>Un tercer estado, «En mantenimiento», permite al cliente distinguir un trabajo programado de una avería.</p>
+        <div class="pbtns" id="circBtns">
+          <button class="pbtn" type="button" data-circ="on"><span class="dot" style="background:#1E9E55"></span>Energizado</button>
+          <button class="pbtn" type="button" data-circ="off"><span class="dot" style="background:#8A92A0"></span>No energizado</button>
+          <button class="pbtn" type="button" data-circ="maint"><span class="dot" style="background:#FD6B0D"></span>En mantenimiento</button>
+        </div>
+      </div>
+      <div class="pgroup">
+        <h3>Mantenimiento de la aplicación</h3>
+        <p>Avisar antes y bloquear durante las actualizaciones evita transacciones fallidas. Se reabre sin publicar una nueva versión.</p>
+        <div class="pbtns" id="maintBtns">
+          <button class="pbtn" type="button" data-maint="notice"><svg class="ic"><use href="#i-calendar-clock"/></svg>Aviso programado</button>
+          <button class="pbtn" type="button" data-maint="global"><svg class="ic"><use href="#i-lock"/></svg>Mantenimiento global</button>
+          <button class="pbtn" type="button" data-maint="module"><svg class="ic"><use href="#i-wallet"/></svg>Solo el módulo de Pagos</button>
+          <button class="pbtn" type="button" data-maint="open"><svg class="ic"><use href="#i-check-circle"/></svg>Reabrir el servicio</button>
+        </div>
+        <p class="req">RF-MNT-001 aviso programado · RF-MNT-002 global · RF-MNT-003 por módulo · RF-MNT-005 reapertura</p>
+      </div>
+      <button class="btn small" type="button" id="ctlReset" style="justify-self:start"><svg class="ic"><use href="#i-refresh"/></svg>Reiniciar este teléfono</button>
+    </div>
+    <div class="ctl-phone" style="display:grid;justify-items:center;gap:10px">
+      <div class="phone" id="ctlPhone" style="--s:.74"><div class="dev" id="ctlDev"></div></div>
+      <span class="phone-note">Prototipo · datos ficticios</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ Modo oscuro ═════════ -->
+<section id="modo-oscuro" class="chapter">
+  <div class="chap-head">
+    <span class="kicker">05 · Modo oscuro</span>
+    <h2>Un estándar que hoy no ofrecemos</h2>
+    <p class="lede">Cada color tiene su equivalente ajustado al fondo, no una inversión: azul profundo en lugar de negro puro, textos claros y el naranja Edesur intacto en las acciones. Sigue la preferencia del teléfono.</p>
+  </div>
+  <div class="grid-2" style="align-items:center">
+    <div class="duo">
+      <figure><div class="phone" style="--s:.56"><div class="dev" id="duoL"></div></div><figcaption>Claro</figcaption></figure>
+      <figure><div class="phone" style="--s:.56"><div class="dev" id="duoD"></div></div><figcaption>Oscuro</figcaption></figure>
+    </div>
+    <div class="card" style="gap:16px">
+      <h3>Tokens de color del sistema de diseño</h3>
+      <div class="swatches">
+        <span class="h">Rol</span><span class="h">Claro</span><span class="h">Oscuro</span>
+        <span>Fondo de la app</span><i style="background:#F5F6F8"></i><i style="background:#0B132B"></i>
+        <span>Superficie</span><i style="background:#FFFFFF"></i><i style="background:#1C2541"></i>
+        <span>Azul Edesur · Pantone 282C</span><i style="background:#041E42"></i><i style="background:#75A9F0"></i>
+        <span>Naranja Edesur · logo oficial</span><i style="background:#FD6B0D"></i><i style="background:#FD6B0D"></i>
+        <span>Éxito</span><i style="background:#1E9E55"></i><i style="background:#4ADE80"></i>
+        <span>Error</span><i style="background:#D0343F"></i><i style="background:#FF6B6B"></i>
+      </div>
+      <p class="fine">Use el botón «Modo oscuro» de la barra superior o Perfil › Apariencia en el teléfono del recorrido.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ Impacto ═════════ -->
+<section id="impacto" class="chapter">
+  <div class="chap-head">
+    <span class="kicker">06 · Impacto</span>
+    <h2>Cada gestión en la app es una fila menos en la oficina</h2>
+    <p class="lede">Cuando el cliente paga, recarga o se informa desde el teléfono, deja de ir a una oficina, a un punto de pago o de llamar al centro de atención. Así se ve el cambio por necesidad.</p>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Necesidad del cliente</th><th>Canal que usa hoy</th><th>Cómo lo resuelve la app</th></tr></thead>
+      <tbody>
+        <tr><td><b>Pagar la factura</b></td><td>Oficinas comerciales y puntos de pago de terceros</td><td>Pago rápido de todas las facturas pendientes, varios contratos en un solo pago y pagos recurrentes</td></tr>
+        <tr><td><b>Recargar prepago</b></td><td>Puntos de recarga en farmacias y comercios</td><td>Recarga desde el contrato guardado, en menos pasos, y alerta de balance bajo</td></tr>
+        <tr><td><b>Saber si hay avería o mantenimiento</b></td><td>Llamada al centro de atención</td><td>Notificación y estado del circuito con tres estados</td></tr>
+        <tr><td><b>Reportar una avería</b></td><td>Llamada al centro de atención</td><td>Reporte en la app con aviso si ya existe uno en su sector</td></tr>
+        <tr><td><b>Información y trámites</b></td><td>Oficina comercial</td><td>Más información sin iniciar sesión y nuevo contrato con documentos adjuntos</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="calc">
+    <div class="card calc-in">
+      <h3>Estime el ahorro con sus propios supuestos</h3>
+      <div class="field"><label for="c1">Gestiones presenciales al mes <output id="o1"></output></label><input id="c1" type="range" min="20000" max="300000" step="5000" value="120000"><small>Pagos, consultas y reclamos en oficinas.</small></div>
+      <div class="field"><label for="c2">Parte que pasaría a la app <output id="o2"></output></label><input id="c2" type="range" min="5" max="50" step="1" value="15"></div>
+      <div class="field"><label for="c3">Costo por atención en oficina <output id="o3"></output></label><input id="c3" type="range" min="50" max="500" step="10" value="180"></div>
+      <div class="field"><label for="c4">Llamadas al mes por averías y mantenimientos <output id="o4"></output></label><input id="c4" type="range" min="10000" max="200000" step="5000" value="60000"></div>
+      <div class="field"><label for="c5">Llamadas evitadas con avisos y estado del circuito <output id="o5"></output></label><input id="c5" type="range" min="5" max="50" step="1" value="20"></div>
+      <div class="field"><label for="c6">Costo por llamada atendida <output id="o6"></output></label><input id="c6" type="range" min="30" max="300" step="5" value="90"></div>
+      <div class="field"><label for="c7">Tiempo que ahorra el cliente por gestión <output id="o7"></output></label><input id="c7" type="range" min="15" max="120" step="5" value="45"></div>
+    </div>
+    <div class="calc-out">
+      <div class="tiles">
+        <div class="tile"><span>Visitas a oficina evitadas</span><b id="r1">—</b><small>por mes</small></div>
+        <div class="tile"><span>Llamadas evitadas</span><b id="r2">—</b><small>por mes</small></div>
+        <div class="tile hl"><span>Ahorro operativo estimado</span><b id="r3">—</b><small>por año</small></div>
+        <div class="tile"><span>Tiempo devuelto a los clientes</span><b id="r4">—</b><small>horas por año</small></div>
+      </div>
+      <div class="loadbar" role="img" id="loadbar" aria-label="Carga mensual en oficinas">
+        <b style="font-size:.95rem">Gestiones presenciales al mes</b>
+        <div class="lb-row"><span>Hoy</span><div class="lb-track"><div class="lb-fill" id="lbA" style="width:100%"></div></div><b id="lbAv">—</b></div>
+        <div class="lb-row"><span>Con la app</span><div class="lb-track"><div class="lb-fill now" id="lbB" style="width:85%"></div></div><b id="lbBv">—</b></div>
+      </div>
+      <div class="disclaimer"><svg class="ic"><use href="#i-info"/></svg><span>Valores iniciales de ejemplo, no son cifras oficiales. Reemplácelos con la línea base de Comercial y del centro de atención; el informe propone medir estos indicadores al iniciar el proyecto.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ Ruta ═════════ -->
+<section id="ruta" class="chapter">
+  <div class="chap-head">
+    <span class="kicker">07 · Hoja de ruta</span>
+    <h2>Se aprueba por partes y se entrega por fases</h2>
+    <p class="lede">El rediseño se apoya en servicios existentes con ajustes ligeros. Las mejoras que necesitan nuevos sistemas se integran a medida que estén listas, sin esperar a que todas terminen.</p>
+  </div>
+  <div class="phases">
+    <div class="phase now"><span class="kicker">Fase 0 · Ahora</span><h3>Aprobación</h3><p class="muted">Revisión con jefatura y gerencia, alcance y estimación.</p></div>
+    <div class="phase"><span class="kicker">Fase 1</span><h3>Rediseño en Flutter</h3><p class="muted">Cinco apartados, sistema de diseño, modo oscuro, Face ID, pagar todas las facturas, contratos prepago guardados e historial completo.</p></div>
+    <div class="phase"><span class="kicker">Fase 2</span><h3>Capacidades nuevas</h3><p class="muted">Notificaciones, mantenimientos por circuito, verificación por código, mantenimiento controlado y consumo prepago.</p></div>
+  </div>
+  <div class="table-wrap" style="margin-top:22px">
+    <table>
+      <thead><tr><th>Componente</th><th>Tipo</th><th>Complejidad técnica</th><th>Complejidad económica</th><th>Aprobación</th></tr></thead>
+      <tbody>
+        <tr><td><b>Rediseño y app en Flutter</b></td><td>Rediseño</td><td><span class="lvl m">Media</span></td><td><span class="lvl m">Media</span></td><td>Jefatura y Gerencia de Tecnología</td></tr>
+        <tr><td><b>Pagar todas las facturas y abono identificado</b></td><td>Ajuste ligero</td><td><span class="lvl b">Baja</span></td><td><span class="lvl b">Baja</span></td><td>Tecnología y Comercial</td></tr>
+        <tr><td><b>Guardar contratos prepago e historial completo</b></td><td>Ajuste ligero</td><td><span class="lvl b">Baja</span></td><td><span class="lvl b">Baja</span></td><td>Tecnología</td></tr>
+        <tr><td><b>Acceso biométrico</b></td><td>Ajuste ligero</td><td><span class="lvl m">Media</span></td><td><span class="lvl b">Baja</span></td><td>Seguridad de la Información</td></tr>
+        <tr><td><b>Notificaciones dentro de la app</b></td><td>Ampliación backend</td><td><span class="lvl m">Media</span></td><td><span class="lvl m">Media</span></td><td>Tecnología</td></tr>
+        <tr><td><b>Notificaciones por SMS y correo</b></td><td>Servicio externo</td><td><span class="lvl m">Media</span></td><td><span class="lvl a">Alta</span></td><td>Gerencia (costo por mensaje)</td></tr>
+        <tr><td><b>Mantenimientos programados por circuito</b></td><td>Nuevo sistema</td><td><span class="lvl a">Alta</span></td><td><span class="lvl m">Media</span></td><td>Operaciones y Tecnología</td></tr>
+        <tr><td><b>Verificación por código y registro guiado</b></td><td>Requiere Seguridad</td><td><span class="lvl a">Alta</span></td><td><span class="lvl m">Media</span></td><td>Seguridad de la Información y Tecnología</td></tr>
+        <tr><td><b>Mantenimiento controlado de la app</b></td><td>Ampliación backend</td><td><span class="lvl m">Media</span></td><td><span class="lvl b">Baja</span></td><td>Tecnología</td></tr>
+        <tr><td><b>Consumo prepago</b></td><td>En desarrollo</td><td><span class="lvl m">Media</span></td><td><span class="lvl m">Media</span></td><td>Tecnología y Comercial</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ol class="decisions">
+    <li><span><b>Aprobar la dirección del rediseño:</b> cinco apartados, identidad visual renovada y base en Flutter.</span></li>
+    <li><span><b>Priorizar el programa de mantenimientos por circuito,</b> la capacidad de mayor valor para el cliente y para Operaciones.</span></li>
+    <li><span><b>Revisar con Seguridad de la Información</b> la verificación por código y el plan de migración de usuarios.</span></li>
+    <li><span><b>Evaluar el costo de SMS y correo</b> como canales complementarios a las notificaciones en la app.</span></li>
+    <li><span><b>Asignar responsables por capacidad</b> para estimar el esfuerzo y los plazos de cada propuesta.</span></li>
+  </ol>
+</section>
+
+<section id="cierre" class="closing">
+  <div class="ribbon2" aria-hidden="true"></div>
+  <div style="display:grid;gap:16px;position:relative">
+    <span class="kicker">Edesur Móvil 2.0</span>
+    <h2>Una app que el cliente quiera abrir</h2>
+    <p>Moderna, igual en Android y en iPhone, y útil antes de que algo falle. Es la forma más directa de llevar a los clientes de vuelta a los canales digitales y de presentar a Edesur como una empresa tecnológica y cercana.</p>
+    <div class="cta"><a class="btn pri" href="#recorrido"><svg class="ic"><use href="#i-play"/></svg>Volver al prototipo</a><button class="btn" type="button" data-full><svg class="ic"><use href="#i-maximize"/></svg>Pantalla completa</button></div>
+  </div>
+  <div style="position:relative;display:grid;justify-items:start;gap:10px"><img src="img/logo-edesur-blanco.png" alt="Edesur"><p style="font-size:.95rem">Ing. Agner Diaz · Dirección de Tecnología de la Información<br>Propuesta de rediseño y mejoras · octubre de 2026</p></div>
+</section>
+
+<footer class="fin">
+  <span>Prototipo conceptual para evaluación interna. Los nombres, contratos, montos y ubicaciones son ficticios; las capturas de la app actual muestran los datos personales ocultos.</span>
+  <span>Diseño base: «Diseño renovado APP EDESUR» en Figma · Informe DTI-GDI-(002-2026) v2.0.</span>
+</footer>
+</div>
+
+<div class="appmode" id="appMode" hidden role="dialog" aria-modal="true" aria-label="Prototipo en pantalla completa">
+  <div class="am-stage" id="amStage"></div>
+  <div class="am-fab" id="amFab">
+    <button class="am-dot" id="amDot" type="button" aria-label="Opciones del prototipo" aria-expanded="false" aria-controls="amMenu"></button>
+    <div class="am-menu" id="amMenu" hidden>
+      <button type="button" data-am="push"><svg class="ic"><use href="#i-bell"/></svg><span>Simular una notificación<small id="amPushName">Mantenimiento en la zona</small></span></button>
+      <button type="button" data-am="theme"><svg class="ic"><use href="#i-moon"/></svg><span>Modo claro / oscuro</span></button>
+      <button type="button" data-am="reset"><svg class="ic"><use href="#i-refresh"/></svg><span>Reiniciar el prototipo</span></button>
+      <button type="button" data-am="exit" class="exit"><svg class="ic"><use href="#i-minimize"/></svg><span>Salir de pantalla completa</span></button>
+    </div>
+  </div>
+  <div class="am-hint" id="amHint" hidden>Toca el botón flotante para opciones o para salir. Puedes moverlo arrastrándolo.</div>
+</div>
+
+<script src="data.js"></script>
+<script src="ui.js"></script>
+<script src="screens-auth.js"></script>
+<script src="screens-inicio.js"></script>
+<script src="screens-pagos.js"></script>
+<script src="screens-recargas.js"></script>
+<script src="screens-servicios.js"></script>
+<script src="screens-perfil.js"></script>
+<script src="page.js"></script>
+
+</body></html>
