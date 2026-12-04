@@ -43,6 +43,24 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# Prototipo Atlas BioME (export estático de Next.js): los chunks llevan hash y
+# se cachean para siempre; el service worker se revalida siempre para que cada
+# nueva versión publicada llegue a los teléfonos de inmediato.
+[[headers]]
+  for = "/propuestas/atlas-biome/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/propuestas/atlas-biome/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/propuestas/atlas-biome/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
 [[headers]]
   for = "/assets/css/*"
   [headers.values]

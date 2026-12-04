@@ -1,0 +1,8 @@
+:HL["/propuestas/atlas-biome/_next/static/chunks/0q1c_ibd60o4f.css","style"]
+:HC["/",""]
+5:[["children",{"s":"__PAGE__","h":160}]]
+4:[["children",{"s":{"n":"dominio","t":"d","k":"hidratacion","s":[]},"h":131168,"c":"$Q5"}]]
+3:[["children",{"s":"habitos","h":262240,"c":"$Q4"}]]
+2:[["children",{"s":"registrar","h":262240,"c":"$Q3"}]]
+1:[["children",{"s":"(app)","h":262240,"c":"$Q2"}]]
+0:{"b":"q4JJntgI6uRtFKgx-0Rwv","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
