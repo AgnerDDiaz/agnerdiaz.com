@@ -61,6 +61,22 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
 
+# Beta del prototipo (mejoras en prueba): mismas reglas que la versión publicada.
+[[headers]]
+  for = "/propuestas/atlas-biome-beta/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/propuestas/atlas-biome-beta/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/propuestas/atlas-biome-beta/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
 [[headers]]
   for = "/assets/css/*"
   [headers.values]
