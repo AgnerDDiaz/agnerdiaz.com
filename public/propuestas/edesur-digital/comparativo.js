@@ -225,8 +225,11 @@
     if (n && n !== FA.phase) setPhase(n);
     document.body.classList.add('big'); drawBar(); fit();
     S.fs = !!full;
+    /* En iPhone Safari no siempre expone Fullscreen API: la presentación visual se activa igual,
+       para que desaparezcan fases/marcos y la app ocupe el viewport. */
+    if (full) { document.body.classList.add('immersive'); fit(); }
     const requestFull = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
-    if (full && requestFull && !document.fullscreenElement) Promise.resolve(requestFull.call(document.documentElement)).then(() => { document.body.classList.add('immersive'); fit(); }).catch(() => { S.fs = false; document.body.classList.remove('immersive'); });
+    if (full && requestFull && !document.fullscreenElement) Promise.resolve(requestFull.call(document.documentElement)).then(() => { document.body.classList.add('immersive'); fit(); }).catch(() => { S.fs = false; /* Safari/iOS mantiene el modo inmersivo simulado */ });
     if (full && document.fullscreenElement) { document.body.classList.add('immersive'); fit(); }
     $('#pilot').hidden = false; drawPilot();
     (full ? $('#pilotToggle') : $('#fbExit')).focus();
