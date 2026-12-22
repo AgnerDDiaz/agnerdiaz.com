@@ -216,13 +216,13 @@
   /* En modo presentación los controles viven en una burbuja discreta para que el prototipo se vea como una app real. */
   const drawPilot = () => {
     if (!$('#pilotDev')) return;
-    $('#pilotDev').innerHTML = DEVS.map(d => `<button class="${S.big === d[0] ? 'on' : ''}" data-pdev="${d[0]}">${d[3]}</button>`).join('');
+    $('#pilotDev').innerHTML = '<button class="on" data-pdev="app">App móvil</button>';
     $('#pilotPh').innerHTML = FA.PHASES.map(p => `<button class="${FA.phase === p.n ? 'on' : ''}" style="--ph:${p.color}" data-pph="${p.n}">${p.n} · ${esc(p.name)}</button>`).join('');
     $('#pilotCts').innerHTML = [['uno', 'Uno'], ['varios', 'Varios']].map(x => `<button class="${S.cts === x[0] ? 'on' : ''}" data-pcts="${x[0]}">${x[1]}</button>`).join('');
     const push = [['invoice', 'Factura'], ['outage', 'Avería'], ['recharge', 'Recarga'], ['maint', 'Mantenimiento']];
     $('#pilotPush').innerHTML = push.map(x => `<button data-ppush="${x[0]}" ${x[0] !== 'invoice' && !FA.on('av-push') ? 'disabled title="Disponible en la fase de avisos"' : ''}>${x[1]}</button>`).join('');
     $('#pilotAlerts').innerHTML = '<button data-alerta="usage">1 · Me llegó un consumo alto</button><button data-alerta="tariff">1 · Me llegó cambio de tarifa</button><button data-alerta="bajo">2 · Después de 7 días: bajó</button><button data-alerta="estable">2 · Después de 7 días: se mantuvo</button><button data-alerta="aumento">2 · Después de 7 días: aumentó</button><button data-alert-open>3 · Abrir caso para reportarlo</button><button data-alerta="reset">Reiniciar flujo</button>';
-    $('#pilotTheme').innerHTML = ic(S.theme === 'dark' ? 'sun' : 'moon') + `<span>${S.theme === 'dark' ? 'Modo claro' : 'Modo oscuro'}</span>`;
+    $('#pilotTheme').innerHTML = ic(S.theme === 'dark' ? 'sun' : 'moon'); $('#pilotTheme').title = S.theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
   };
   const openBig = (d, n, full) => {
     S.big = d; closeLauncher(true);
@@ -276,7 +276,7 @@
   $('#installDone').addEventListener('click', closeInstall);
   $('#installHelp').addEventListener('click', e => { if (e.target === $('#installHelp')) closeInstall(); });
   $('#pilot').addEventListener('click', e => {
-    const d = e.target.closest('[data-pdev]'); if (d) { S.big = d.dataset.pdev; drawBar(); fit(); return; }
+    const d = e.target.closest('[data-pdev]'); if (d) { S.big = 'app'; drawBar(); fit(); return; }
     const p = e.target.closest('[data-pph]'); if (p) { setPhase(+p.dataset.pph); drawBar(); return; }
     const c = e.target.closest('[data-pcts]'); if (c) { S.cts = c.dataset.pcts; store.set('cts', S.cts); each(x => x.contracts && x.contracts(S.cts)); drawBar(); drawTools(); goto(); return; }
     const n = e.target.closest('[data-ppush]'); if (n && !n.disabled) { if (S.maint === 'global') { S.maint = 'open'; each(x => x.maint('open')); } each(x => x.push(n.dataset.ppush)); return; }
@@ -348,5 +348,7 @@
 
   applyTheme(); drawAll(); fit(); smallNotice();
   new ResizeObserver(fit).observe($('#devices'));
-  if (QS.get('ver') === 'app' || QS.get('ver') === 'web') openBig(QS.get('ver'), null, false);
+  const mobileViewport = () => window.innerWidth < 700 || (window.innerWidth < 900 && window.innerHeight > window.innerWidth);
+  if (mobileViewport()) openBig('app', null, true);
+  else if (QS.get('ver') === 'app' || QS.get('ver') === 'web') openBig(QS.get('ver'), null, false);
 })();
