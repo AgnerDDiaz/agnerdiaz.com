@@ -32,6 +32,7 @@
   const proto = k => { try { return frames[k].contentWindow.PROTO; } catch (e) { return null; } };
   const each = fn => ['movil', 'web'].forEach(k => { const p = proto(k); if (p && ready[k]) fn(p, k); });
   Object.keys(frames).forEach(k => frames[k].addEventListener('load', () => {
+    if (k === 'movil') fit();
     const wait = () => {
       if (!proto(k)) { setTimeout(wait, 60); return; }
       ready[k] = true; proto(k).theme(S.theme); if (proto(k).contracts && S.cts === 'uno') proto(k).contracts('uno'); goto(k);
@@ -43,6 +44,9 @@
 
   /* Escala los dispositivos para que quepan completos en el espacio disponible, sin cortes. */
   const fit = () => {
+    const native = S.big === 'app' && document.body.classList.contains('immersive');
+    frames.movil.toggleAttribute('data-presentation', native);
+    frames.movil.contentDocument?.documentElement?.classList.toggle('presentation', native);
     const small = isSmall(); document.body.classList.toggle('small', small);
     const dev = $('#devices'), cap = 30, gap = 22;
     const W = dev.clientWidth;
@@ -69,7 +73,6 @@
     $('#devMovil').hidden = S.big !== 'app'; $('#devWeb').hidden = S.big !== 'web';
     if (S.big === 'app') {
       const native = document.body.classList.contains('immersive');
-      try { frames.movil.contentDocument.documentElement.classList.toggle('presentation', native); } catch (e) { /* iframe aún no listo */ }
       const s = native ? 1 : Math.min(1.5, H / 874, W / 415);
       $('#phoneBox').style.width = Math.floor((native ? W : 415 * s)) + 'px'; $('#phoneBox').style.height = Math.floor((native ? H : 874 * s)) + 'px';
       frames.movil.style.width = native ? W + 'px' : '415px'; frames.movil.style.height = native ? H + 'px' : '874px'; frames.movil.style.transform = native ? 'none' : `scale(${s})`;
@@ -215,8 +218,6 @@
   };
   /* En modo presentación los controles viven en una burbuja discreta para que el prototipo se vea como una app real. */
   const drawPilot = () => {
-    if (!$('#pilotDev')) return;
-    $('#pilotDev').innerHTML = '<button class="on" data-pdev="app">App móvil</button>';
     $('#pilotPh').innerHTML = FA.PHASES.map(p => `<button class="${FA.phase === p.n ? 'on' : ''}" style="--ph:${p.color}" data-pph="${p.n}">${p.n} · ${esc(p.name)}</button>`).join('');
     $('#pilotCts').innerHTML = [['uno', 'Uno'], ['varios', 'Varios']].map(x => `<button class="${S.cts === x[0] ? 'on' : ''}" data-pcts="${x[0]}">${x[1]}</button>`).join('');
     const push = [['invoice', 'Factura'], ['outage', 'Avería'], ['recharge', 'Recarga'], ['maint', 'Mantenimiento']];
@@ -224,19 +225,24 @@
     $('#pilotAlerts').innerHTML = '<button data-alerta="usage">1 · Me llegó un consumo alto</button><button data-alerta="tariff">1 · Me llegó cambio de tarifa</button><button data-alerta="bajo">2 · Después de 7 días: bajó</button><button data-alerta="estable">2 · Después de 7 días: se mantuvo</button><button data-alerta="aumento">2 · Después de 7 días: aumentó</button><button data-alert-open>3 · Abrir caso para reportarlo</button><button data-alerta="reset">Reiniciar flujo</button>';
     $('#pilotTheme').innerHTML = ic(S.theme === 'dark' ? 'sun' : 'moon'); $('#pilotTheme').title = S.theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
   };
-  const openBig = (d, n, full) => {
+  const openBig = (d, n, full, automatic = false) => {
     S.big = d; closeLauncher(true);
     if (n && n !== FA.phase) setPhase(n);
-    document.body.classList.add('big'); drawBar(); fit();
-    S.fs = !!full;
+    document.body.classList.add('big');
+    document.body.classList.toggle('immersive', full);
+    $('#small').hidden = true;
+    drawBar(); fit();
+    S.fs = full && !automatic;
     /* En iPhone Safari no siempre expone Fullscreen API: la presentación visual se activa igual,
        para que desaparezcan fases/marcos y la app ocupe el viewport. */
-    if (full) { document.body.classList.add('immersive'); lockPresentationHistory(); fit(); }
+    if (full) lockPresentationHistory();
     const requestFull = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
-    if (full && requestFull && !document.fullscreenElement) Promise.resolve(requestFull.call(document.documentElement)).then(() => { document.body.classList.add('immersive'); fit(); }).catch(() => { S.fs = false; /* Safari/iOS mantiene el modo inmersivo simulado */ });
-    if (full && document.fullscreenElement) { document.body.classList.add('immersive'); fit(); }
+    if (S.fs && requestFull && !document.fullscreenElement) {
+      try { Promise.resolve(requestFull.call(document.documentElement)).then(fit).catch(() => { S.fs = false; }); }
+      catch { S.fs = false; }
+    }
     $('#pilot').hidden = false; drawPilot();
-    (full ? $('#pilotToggle') : $('#fbExit')).focus();
+    if (!automatic) (full ? $('#pilotToggle') : $('#fbExit')).focus({ preventScroll: true });
   };
   const closeBig = () => {
     if (!S.big) return;
@@ -268,6 +274,13 @@
   $('#pilotToggle').addEventListener('pointerdown', e => { pilotDrag.on = true; pilotDrag.moved = false; pilotDrag.x = e.clientX; pilotDrag.y = e.clientY; const r = $('#pilot').getBoundingClientRect(); pilotDrag.left = r.left; pilotDrag.top = r.top; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ } });
   $('#pilotToggle').addEventListener('pointermove', e => { if (!pilotDrag.on) return; if (Math.abs(e.clientX - pilotDrag.x) + Math.abs(e.clientY - pilotDrag.y) > 8) pilotDrag.moved = true; if (!pilotDrag.moved) return; const x = Math.max(8, Math.min(window.innerWidth - 62, pilotDrag.left + e.clientX - pilotDrag.x)); const y = Math.max(8, Math.min(window.innerHeight - 62, pilotDrag.top + e.clientY - pilotDrag.y)); $('#pilot').style.left = x + 'px'; $('#pilot').style.top = y + 'px'; $('#pilot').style.right = 'auto'; $('#pilot').style.bottom = 'auto'; $('#pilot').classList.toggle('left', x < window.innerWidth / 2); });
   $('#pilotToggle').addEventListener('pointerup', () => { pilotDrag.on = false; });
+  $('#pilotToggle').addEventListener('pointercancel', () => { pilotDrag.on = pilotDrag.moved = false; });
+  window.addEventListener('resize', () => {
+    const pilot = $('#pilot');
+    if (!pilot.style.left || pilot.hidden) return;
+    pilot.style.left = Math.min(pilot.offsetLeft, innerWidth - 62) + 'px';
+    pilot.style.top = Math.min(pilot.offsetTop, document.body.clientHeight - 62) + 'px';
+  });
   $('#pilotToggle').addEventListener('click', () => { if (pilotDrag.moved) { pilotDrag.moved = false; return; } const open = $('#pilotPanel').hidden; $('#pilot').classList.toggle('left', $('#pilotToggle').getBoundingClientRect().left < window.innerWidth / 2); $('#pilotPanel').hidden = !open; $('#pilotToggle').setAttribute('aria-expanded', String(open)); });
   $('#pilotClose').addEventListener('click', () => { $('#pilotPanel').hidden = true; $('#pilotToggle').setAttribute('aria-expanded', 'false'); $('#pilotToggle').focus(); });
   const closeInstall = () => { $('#installHelp').hidden = true; };
@@ -276,7 +289,7 @@
   $('#installDone').addEventListener('click', closeInstall);
   $('#installHelp').addEventListener('click', e => { if (e.target === $('#installHelp')) closeInstall(); });
   $('#pilot').addEventListener('click', e => {
-    const d = e.target.closest('[data-pdev]'); if (d) { S.big = 'app'; drawBar(); fit(); return; }
+    if (e.target.closest('[data-alerta],[data-alert-open],[data-ppush]')) $('#pilotClose').click();
     const p = e.target.closest('[data-pph]'); if (p) { setPhase(+p.dataset.pph); drawBar(); return; }
     const c = e.target.closest('[data-pcts]'); if (c) { S.cts = c.dataset.pcts; store.set('cts', S.cts); each(x => x.contracts && x.contracts(S.cts)); drawBar(); drawTools(); goto(); return; }
     const n = e.target.closest('[data-ppush]'); if (n && !n.disabled) { if (S.maint === 'global') { S.maint = 'open'; each(x => x.maint('open')); } each(x => x.push(n.dataset.ppush)); return; }
@@ -346,9 +359,12 @@
     if (/^[1-4]$/.test(e.key)) setPhase(+e.key);
   });
 
-  applyTheme(); drawAll(); fit(); smallNotice();
-  new ResizeObserver(fit).observe($('#devices'));
-  const mobileViewport = () => window.innerWidth < 700 || (window.innerWidth < 900 && window.innerHeight > window.innerWidth);
-  if (mobileViewport()) openBig('app', null, true);
+  const mobileViewport = matchMedia('(max-width:699px), (max-width:899px) and (orientation:portrait), (max-height:500px) and (max-width:980px)').matches;
+  if (mobileViewport) S.sel = 'ini-resumen';
+  applyTheme(); drawAll();
+  if (mobileViewport) openBig('app', null, true, true);
   else if (QS.get('ver') === 'app' || QS.get('ver') === 'web') openBig(QS.get('ver'), null, false);
+  else { fit(); smallNotice(); }
+  new ResizeObserver(fit).observe($('#devices'));
+  window.addEventListener('pageshow', fit);
 })();

@@ -279,6 +279,17 @@ body.big.immersive .c-browser .c-bar{display:none}
 body.big.immersive .c-devices{gap:0}
 body.big.immersive #devWeb,body.big.immersive #devMovil{width:100%;height:100%}
 body.big.immersive #webBox,body.big.immersive #phoneBox{margin:0}
+body.big.immersive .c-main{grid-template-rows:minmax(0,1fr)}
+body.big.immersive #phoneBox,body.big.immersive #fMovil{width:100%!important;height:100%!important;transform:none!important}
+.c-pilot-bubble{touch-action:none;user-select:none;-webkit-user-select:none;opacity:.65}
+.c-pilot-bubble[aria-expanded=true]{opacity:1}
+/* Independiente de la posición de arrastre, incluso en horizontal. */
+.c-pilot #pilotPanel{position:fixed;inset:0;margin:auto;height:fit-content;max-height:calc(100dvh - 32px);overscroll-behavior:contain;background:var(--surface)}
+#pilotPanel button{min-height:40px;font-size:13px;font-weight:600}
+#pilotPanel button:disabled{background:var(--disabled);color:var(--disabled-text)}
+#pilotPanel .c-pilot-actions{grid-template-columns:42px 1fr auto}
+#pilotPanel #pilotInstall{grid-column:auto}
+#pilotPanel .c-pilot-close{width:40px;font-size:24px}
 
 @media(max-width:1330px){
   .c-fbar{gap:7px;padding-inline:8px}

@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="comparativo.css">
+<link rel="stylesheet" href="comparativo.css?v=mobile2">
 <!-- fases.js va en el head: así existe antes de que los iframes de la app y la web lo busquen en la página padre -->
 <script src="fases.js"></script>
 <script src="alertas.js"></script>
@@ -53,7 +53,6 @@
   </button>
   <div class="c-pilot-panel" id="pilotPanel" hidden>
     <div class="c-pilot-head"><strong>Presentación</strong><button class="c-pilot-close" id="pilotClose" aria-label="Cerrar controles">×</button></div>
-    <div class="c-pilot-section"><span>Prototipo</span><div id="pilotDev"></div></div>
     <div class="c-pilot-section"><span>Fase</span><div id="pilotPh"></div></div>
     <div class="c-pilot-section"><span>Contratos</span><div id="pilotCts"></div></div>
     <div class="c-pilot-section"><span>Notificación</span><div id="pilotPush"></div></div>
@@ -79,7 +78,7 @@
   <section class="c-stage" id="stage">
     <div class="c-tools" id="tools"></div>
     <div class="c-devices" id="devices">
-      <figure class="c-dev" id="devMovil"><div class="c-scale" id="phoneBox"><iframe id="fMovil" title="App móvil" src="movil/app.html" width="415" height="874"></iframe></div><figcaption><svg class="ic"><use href="#i-smartphone"/></svg>App móvil<button class="c-cap" data-big="app" aria-label="Ver la app en pantalla grande" title="Pantalla grande"><svg class="ic"><use href="#i-maximize"/></svg></button></figcaption></figure>
+      <figure class="c-dev" id="devMovil"><div class="c-scale" id="phoneBox"><iframe id="fMovil" title="App móvil" src="movil/app.html?v=mobile2" width="415" height="874"></iframe></div><figcaption><svg class="ic"><use href="#i-smartphone"/></svg>App móvil<button class="c-cap" data-big="app" aria-label="Ver la app en pantalla grande" title="Pantalla grande"><svg class="ic"><use href="#i-maximize"/></svg></button></figcaption></figure>
       <figure class="c-dev" id="devWeb"><div class="c-browser"><div class="c-bar"><i></i><i></i><i></i><span class="c-url"><svg class="ic"><use href="#i-lock"/></svg><span id="url">oficinavirtual.edesur.com.do</span></span><span class="c-wsz" id="wsz" aria-live="polite"></span></div><div class="c-scale" id="webBox"><iframe id="fWeb" title="Oficina Virtual web" src="web/index.html" width="1280" height="800"></iframe></div></div><figcaption><svg class="ic"><use href="#i-monitor"/></svg>Oficina Virtual (web)<button class="c-cap" data-big="web" aria-label="Ver la web en pantalla grande" title="Pantalla grande"><svg class="ic"><use href="#i-maximize"/></svg></button></figcaption></figure>
     </div>
   </section>
@@ -106,6 +105,6 @@
     <div class="ft"><button class="c-btn" id="bigCancel">Cancelar</button><button class="c-btn pri" id="bigGo"><svg class="ic"><use href="#i-maximize"/></svg>Abrir en pantalla grande</button></div>
   </div>
 </div>
-<script src="comparativo.js"></script>
+<script src="comparativo.js?v=mobile2"></script>
 </body>
 </html>
