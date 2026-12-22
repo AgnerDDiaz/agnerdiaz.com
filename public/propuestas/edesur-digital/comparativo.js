@@ -8,6 +8,7 @@
   const store = { get(k) { try { return localStorage.getItem('cmp.' + k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem('cmp.' + k, v); } catch (e) { /* sin almacenamiento */ } } };
   const SMALL = 980;
   const S = { sel: store.get('sel') || 'ini-resumen', q: '', filter: 'all', theme: store.get('theme') || 'light', view: 'both', maint: 'open', big: null, fs: false, cts: store.get('cts') || 'varios', wsize: store.get('wsize') || 'auto' };
+  let presentationEntry = false, closingPresentationEntry = false, swipeStart = null;
   /* Pantalla de la web: la Oficina Virtual se dibuja al tamaño real del dispositivo elegido y se escala para caber.
      "Ajustar" usa el espacio disponible (1280 × 800 en el comparativo; toda la ventana en pantalla grande). */
   const WSIZES = [['auto', 'Ajustar', null, 'maximize'], ['1920', 'Monitor 1920', [1920, 1080], 'monitor'], ['1366', 'Laptop 1366', [1366, 768], 'monitor'], ['1024', 'iPad horizontal', [1024, 768], 'monitor'], ['820', 'iPad vertical', [820, 1180], 'smartphone'], ['390', 'Celular', [390, 844], 'smartphone']];
@@ -200,6 +201,8 @@
   const DEVS = [['app', 'smartphone', 'App móvil', 'App', 'iPhone y Android'], ['web', 'monitor', 'Oficina Virtual', 'Web', 'Navegador web']];
   const link = (d, n) => location.href.split(/[?#]/)[0] + `?ver=${d}&fase=${n}`;
   const setUrl = () => { try { history.replaceState(null, '', S.big ? `?ver=${S.big}&fase=${FA.phase}${S.cts === 'uno' ? '&contratos=1' : ''}${S.big === 'web' && S.wsize !== 'auto' ? '&pantalla=' + S.wsize : ''}` : location.pathname); } catch (e) { /* sin historial */ } };
+  const lockPresentationHistory = () => { if (presentationEntry) return; try { history.pushState({ edesurPresentation: true }, '', location.href); presentationEntry = true; } catch (e) { /* sin historial */ } };
+  const unlockPresentationHistory = () => { if (!presentationEntry) return; closingPresentationEntry = true; presentationEntry = false; try { history.back(); } catch (e) { closingPresentationEntry = false; } };
   const drawBar = () => {
     $('#fbAlertas').innerHTML = '<details><summary class="c-btn" aria-label="Alertas de consumo" title="Alertas de consumo">' + ic('bell') + '<span>Alertas</span></summary><div class="c-al-menu"><strong>Alertas de consumo</strong>' + controles() + '</div></details>';
     $('#fbDev').innerHTML = DEVS.map(d => `<button class="${S.big === d[0] ? 'on' : ''}" data-bdev="${d[0]}" aria-pressed="${S.big === d[0]}">${ic(d[1])}<span class="l">${d[2]}</span><span class="s">${d[3]}</span></button>`).join('');
@@ -227,7 +230,7 @@
     S.fs = !!full;
     /* En iPhone Safari no siempre expone Fullscreen API: la presentación visual se activa igual,
        para que desaparezcan fases/marcos y la app ocupe el viewport. */
-    if (full) { document.body.classList.add('immersive'); fit(); }
+    if (full) { document.body.classList.add('immersive'); lockPresentationHistory(); fit(); }
     const requestFull = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
     if (full && requestFull && !document.fullscreenElement) Promise.resolve(requestFull.call(document.documentElement)).then(() => { document.body.classList.add('immersive'); fit(); }).catch(() => { S.fs = false; /* Safari/iOS mantiene el modo inmersivo simulado */ });
     if (full && document.fullscreenElement) { document.body.classList.add('immersive'); fit(); }
@@ -237,6 +240,7 @@
   const closeBig = () => {
     if (!S.big) return;
     const was = S.big; S.big = null; document.body.classList.remove('big');
+    unlockPresentationHistory();
     document.body.classList.remove('immersive');
     const exitFull = document.exitFullscreen || document.webkitExitFullscreen;
     if (document.fullscreenElement && exitFull) { S.fs = false; Promise.resolve(exitFull.call(document)).catch(() => { /* ya salió */ }); }
@@ -245,7 +249,20 @@
     S.view = isSmall() ? was : S.view; setUrl(); drawTools(); fit(); smallNotice();
     const b = $(`.c-cap[data-big="${was}"]`); (b && b.offsetParent ? b : $('#bigBtn')).focus();
   };
-  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && S.fs) { S.fs = false; closeBig(); } });
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && S.fs) { S.fs = false; document.body.classList.add('immersive'); fit(); } });
+  window.addEventListener('popstate', () => {
+    if (closingPresentationEntry) { closingPresentationEntry = false; return; }
+    if (S.big && document.body.classList.contains('immersive')) {
+      try { history.pushState({ edesurPresentation: true }, '', location.href); presentationEntry = true; } catch (e) { /* sin historial */ }
+    }
+  });
+  document.addEventListener('touchstart', e => { if (S.big && document.body.classList.contains('immersive') && e.touches.length === 1) swipeStart = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
+  document.addEventListener('touchmove', e => {
+    if (!swipeStart || !S.big || !document.body.classList.contains('immersive') || e.touches.length !== 1) return;
+    const dx = e.touches[0].clientX - swipeStart[0], dy = e.touches[0].clientY - swipeStart[1];
+    if (Math.abs(dx) > 24 && Math.abs(dx) > Math.abs(dy) * 1.15) e.preventDefault();
+  }, { passive: false });
+  document.addEventListener('touchend', () => { swipeStart = null; }, { passive: true });
   const pilotDrag = { on: false, moved: false, x: 0, y: 0, left: 0, top: 0 };
   $('#pilotToggle').addEventListener('pointerdown', e => { pilotDrag.on = true; pilotDrag.moved = false; pilotDrag.x = e.clientX; pilotDrag.y = e.clientY; const r = $('#pilot').getBoundingClientRect(); pilotDrag.left = r.left; pilotDrag.top = r.top; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ } });
   $('#pilotToggle').addEventListener('pointermove', e => { if (!pilotDrag.on) return; if (Math.abs(e.clientX - pilotDrag.x) + Math.abs(e.clientY - pilotDrag.y) > 8) pilotDrag.moved = true; if (!pilotDrag.moved) return; const x = Math.max(8, Math.min(window.innerWidth - 62, pilotDrag.left + e.clientX - pilotDrag.x)); const y = Math.max(8, Math.min(window.innerHeight - 62, pilotDrag.top + e.clientY - pilotDrag.y)); $('#pilot').style.left = x + 'px'; $('#pilot').style.top = y + 'px'; $('#pilot').style.right = 'auto'; $('#pilot').style.bottom = 'auto'; });
@@ -319,7 +336,7 @@
   const drawAll = () => { drawPhases(); drawFilter(); drawList(); drawDetail(); drawTools(); };
 
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { if (!$('#installHelp').hidden) closeInstall(); else if (!$('#big').hidden) closeLauncher(); else closeBig(); return; }
+    if (e.key === 'Escape') { if (document.body.classList.contains('immersive') && S.big) { e.preventDefault(); return; } if (!$('#installHelp').hidden) closeInstall(); else if (!$('#big').hidden) closeLauncher(); else closeBig(); return; }
     if (!$('#big').hidden) return;
     if (e.target.matches('input,select,textarea')) return;
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); step(1); }
