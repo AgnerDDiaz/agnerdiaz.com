@@ -115,6 +115,15 @@ button[disabled]{cursor:not-allowed}
 .c-wsel select:focus-visible{outline:none}
 .c-wsel:focus-within{box-shadow:0 0 0 2px var(--navy)}
 .c-fbar .c-wsel{height:40px;border-radius:13px}
+.c-pilot{display:none;position:fixed;right:22px;bottom:22px;z-index:90;align-items:flex-end;gap:10px}
+.c-pilot[hidden]{display:none}
+.c-pilot-bubble{position:relative;display:grid;place-items:center;width:54px;height:54px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);border-radius:50%;background:color-mix(in srgb,var(--surface) 68%,transparent);backdrop-filter:blur(14px);box-shadow:0 12px 34px rgba(0,0,0,.25);color:var(--ink);cursor:pointer;transition:transform .18s,background .18s}
+.c-pilot-bubble:hover,.c-pilot-bubble[aria-expanded="true"]{transform:scale(1.06);background:color-mix(in srgb,var(--action) 82%,transparent);color:#fff}
+.c-pilot-bubble .ic{width:21px;height:21px}
+.c-pilot-dot{position:absolute;right:5px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 3px color-mix(in srgb,var(--surface) 80%,transparent)}
+.c-pilot-panel{width:min(300px,calc(100vw - 32px));max-height:min(78vh,650px);overflow:auto;padding:15px;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:20px;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(18px);box-shadow:0 22px 60px rgba(0,0,0,.3);color:var(--ink)}
+.c-pilot-panel[hidden]{display:none}
+.c-pilot-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:14px}.c-pilot-close{border:0;background:none;color:var(--ink-2);font-size:25px;line-height:1;cursor:pointer}.c-pilot-section{padding:10px 0;border-top:1px solid var(--line)}.c-pilot-section>span{display:block;margin-bottom:7px;color:var(--ink-3);font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.c-pilot-section>div{display:flex;flex-wrap:wrap;gap:6px}.c-pilot-section button,.c-pilot-actions button{min-height:31px;padding:6px 9px;border:1px solid var(--line);border-radius:9px;background:var(--muted);color:var(--ink-2);font:700 11px inherit;cursor:pointer}.c-pilot-section button:hover,.c-pilot-actions button:hover{border-color:var(--action);color:var(--ink)}.c-pilot-section button.on{background:var(--action);border-color:var(--action);color:#fff}.c-pilot-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}.c-pilot-actions button{display:flex;align-items:center;justify-content:center;gap:6px}.c-pilot-actions .ic{width:15px;height:15px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .c-scale{margin:0 auto}
 
@@ -223,6 +232,7 @@ body.small .c-stage{min-height:auto}
 body.big{display:flex;flex-direction:column;overflow:hidden;height:100dvh}
 body.big .c-top,body.big .c-side,body.big .c-tools,body.big .c-dev figcaption,body.big .c-small{display:none}
 body.big .c-fbar{display:flex;flex:none}
+body.big .c-pilot{display:flex}
 body.big .c-main{flex:1;min-height:0;height:auto;grid-template-columns:minmax(0,1fr);padding:0 14px 14px}
 body.big .c-stage{min-height:0}
 body.big .c-devices{flex-direction:row}
@@ -237,6 +247,7 @@ body.big .c-devices{flex-direction:row}
   #fbExit span{display:none} #fbExit{width:38px;padding:0}
   #fbTheme{margin-left:auto}
   body.big .c-main{padding:0 8px 8px}
+  .c-pilot{right:12px;bottom:12px}
 }
 
 /* Cabecera: en pantallas medianas los botones quedan solo con ícono para que las fases quepan */
@@ -251,6 +262,19 @@ body.big .c-devices{flex-direction:row}
 .c-al-menu .c-btn{justify-content:center}
 @media(max-width:1400px){#fbAlertas summary span{display:none}}
 @media(max-width:980px){.c-al-menu{position:fixed;right:10px;top:64px;max-height:75vh;overflow:auto}}
+
+/* Ayuda para instalar el prototipo como app en la pantalla de inicio. */
+.c-pilot-actions #pilotInstall{grid-column:1/-1}
+.c-install{position:fixed;inset:0;z-index:110;display:grid;place-items:center;padding:20px;background:rgba(4,30,66,.52);backdrop-filter:blur(9px)}
+.c-install[hidden]{display:none}.c-install-box{position:relative;width:min(390px,100%);padding:28px 24px 22px;border-radius:24px;background:var(--surface);box-shadow:0 30px 80px rgba(0,0,0,.35);color:var(--ink)}
+.c-install-x{position:absolute;right:14px;top:12px;border:0;background:none;color:var(--ink-2);font-size:25px;cursor:pointer}.c-install-icon{width:58px;height:58px;margin:0 auto 12px;border-radius:15px;overflow:hidden;box-shadow:var(--sh)}.c-install-icon img{width:100%;height:100%;object-fit:cover}.c-install h2{margin:0 0 7px;text-align:center;font-size:20px}.c-install p{color:var(--ink-2);font-size:13px;line-height:1.5}.c-install ol{padding-left:22px;color:var(--ink-2);font-size:13px;line-height:1.65}.c-install li b,.c-install-note b{color:var(--ink)}.c-install-note{padding:10px 12px;border-radius:12px;background:var(--muted);font-size:12px}.c-install .c-btn{width:100%;margin-top:7px}.share-mark{display:inline-grid;place-items:center;width:18px;height:18px;border:1px solid var(--line);border-radius:4px;font-weight:800}
+body.big.immersive .c-fbar{display:none}
+body.big.immersive .c-main{padding:0}
+body.big.immersive .c-browser{border-radius:0;box-shadow:none}
+body.big.immersive .c-browser .c-bar{display:none}
+body.big.immersive .c-devices{gap:0}
+body.big.immersive #devWeb,body.big.immersive #devMovil{width:100%;height:100%}
+body.big.immersive #webBox,body.big.immersive #phoneBox{margin:0}
 
 @media(max-width:1330px){
   .c-fbar{gap:7px;padding-inline:8px}

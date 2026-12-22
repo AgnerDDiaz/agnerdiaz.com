@@ -1,0 +1,12 @@
+{
+  "name": "Edesur Digital 2.0",
+  "short_name": "Edesur Digital",
+  "description": "Prototipo de la app y Oficina Virtual de Edesur Digital 2.0",
+  "start_url": "./?ver=app&fase=1&contratos=varios",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#041E42",
+  "theme_color": "#041E42",
+  "icons": [{"src":"web/img/app-icon.png","sizes":"192x192","type":"image/png","purpose":"any maskable"}]
+}

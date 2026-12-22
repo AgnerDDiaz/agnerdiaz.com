@@ -3,9 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#041E42">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Edesur Digital">
 <title>Edesur Digital 2.0 · App y Web por fases</title>
 <meta name="description" content="Prototipo funcional: la app móvil y la Oficina Virtual web, lado a lado, con las mismas funciones organizadas por fases. Datos ficticios.">
 <link rel="icon" href="web/img/app-icon.png">
+<link rel="apple-touch-icon" href="web/img/app-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -41,6 +47,22 @@
   <button class="c-btn icon" id="fbTheme" aria-label="Cambiar tema" title="Cambiar tema"></button>
   <button class="c-btn" id="fbExit" title="Volver al comparativo (Esc)"><svg class="ic"><use href="#i-minimize"/></svg><span>Salir</span></button>
 </header>
+<aside class="c-pilot" id="pilot" aria-label="Controles de presentación" hidden>
+  <button class="c-pilot-bubble" id="pilotToggle" aria-expanded="false" aria-controls="pilotPanel" aria-label="Abrir controles de presentación" title="Controles de presentación">
+    <svg class="ic"><use href="#i-sliders"/></svg><span class="c-pilot-dot"></span>
+  </button>
+  <div class="c-pilot-panel" id="pilotPanel" hidden>
+    <div class="c-pilot-head"><strong>Presentación</strong><button class="c-pilot-close" id="pilotClose" aria-label="Cerrar controles">×</button></div>
+    <div class="c-pilot-section"><span>Prototipo</span><div id="pilotDev"></div></div>
+    <div class="c-pilot-section"><span>Fase</span><div id="pilotPh"></div></div>
+    <div class="c-pilot-section"><span>Cuenta</span><div id="pilotCts"></div></div>
+    <div class="c-pilot-section"><span>Notificación</span><div id="pilotPush"></div></div>
+    <div class="c-pilot-actions"><button id="pilotTheme"><svg class="ic"><use href="#i-moon"/></svg><span>Tema</span></button><button id="pilotInstall"><svg class="ic"><use href="#i-plus"/></svg><span>Añadir a inicio</span></button><button id="pilotExit"><svg class="ic"><use href="#i-minimize"/></svg><span>Salir</span></button></div>
+  </div>
+</aside>
+<div class="c-install" id="installHelp" role="dialog" aria-modal="true" aria-labelledby="installTitle" hidden>
+  <div class="c-install-box"><button class="c-install-x" id="installClose" aria-label="Cerrar">×</button><div class="c-install-icon"><img src="web/img/app-icon.png" alt=""></div><h2 id="installTitle">Añadir Edesur Digital a inicio</h2><p id="installIntro">Ábrelo desde el icono de tu pantalla principal para presentarlo como una aplicación.</p><ol><li><b>En iPhone:</b> abre este enlace en Safari.</li><li>Toca <b>Compartir</b> <span class="share-mark">↑</span> y desliza las opciones.</li><li>Elige <b>“Añadir a pantalla de inicio”</b> y confirma.</li></ol><p class="c-install-note">En Android o Chrome: abre el menú del navegador y elige <b>Instalar aplicación</b> o <b>Añadir a pantalla principal</b>.</p><button class="c-btn pri" id="installDone">Entendido</button></div>
+</div>
 <div class="c-main">
   <aside class="c-side" aria-label="Fase y funciones">
     <section class="c-card c-phinfo" id="phinfo" aria-live="polite"></section>

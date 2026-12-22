@@ -67,15 +67,18 @@
     const W = dev.clientWidth, H = dev.clientHeight;
     $('#devMovil').hidden = S.big !== 'app'; $('#devWeb').hidden = S.big !== 'web';
     if (S.big === 'app') {
-      const s = Math.min(1.5, H / 874, W / 415);
-      $('#phoneBox').style.width = Math.floor(415 * s) + 'px'; $('#phoneBox').style.height = Math.floor(874 * s) + 'px'; frames.movil.style.transform = `scale(${s})`;
+      const native = document.body.classList.contains('immersive');
+      try { frames.movil.contentDocument.documentElement.classList.toggle('presentation', native); } catch (e) { /* iframe aún no listo */ }
+      const s = native ? 1 : Math.min(1.5, H / 874, W / 415);
+      $('#phoneBox').style.width = Math.floor((native ? W : 415 * s)) + 'px'; $('#phoneBox').style.height = Math.floor((native ? H : 874 * s)) + 'px';
+      frames.movil.style.width = native ? W + 'px' : '415px'; frames.movil.style.height = native ? H + 'px' : '874px'; frames.movil.style.transform = native ? 'none' : `scale(${s})`;
     } else if (wdim()) {
-      const [WW, WH] = wdim(), s = Math.min(1, W / WW, (H - 32) / WH);
+      const [WW, WH] = wdim(), availableH = document.body.classList.contains('immersive') ? H : H - 32, s = Math.min(1, W / WW, availableH / WH);
       $('#webBox').style.width = Math.floor(WW * s) + 'px'; $('#webBox').style.height = Math.floor(WH * s) + 'px';
       frames.web.style.width = WW + 'px'; frames.web.style.height = WH + 'px'; frames.web.style.transform = `scale(${s})`;
       sizeTag(s);
     } else {
-      const w = Math.floor(W), h = Math.floor(H - 32);
+      const w = Math.floor(W), h = Math.floor(document.body.classList.contains('immersive') ? H : H - 32);
       $('#webBox').style.width = w + 'px'; $('#webBox').style.height = h + 'px';
       frames.web.style.width = w + 'px'; frames.web.style.height = h + 'px'; frames.web.style.transform = 'none';
       sizeTag(1, [w, h]);
@@ -205,23 +208,60 @@
     $('#fbWs').innerHTML = S.big === 'web' ? wsizeSel('wsizeB') : '';
     $('#fbCts').innerHTML = [['uno', 'Un contrato'], ['varios', 'Varios']].map(x => `<button class="${S.cts === x[0] ? 'on' : ''}" data-cts="${x[0]}" aria-pressed="${S.cts === x[0]}"><span class="l">${x[1]}</span></button>`).join('');
     setUrl();
+    drawPilot();
+  };
+  /* En modo presentación los controles viven en una burbuja discreta para que el prototipo se vea como una app real. */
+  const drawPilot = () => {
+    if (!$('#pilotDev')) return;
+    $('#pilotDev').innerHTML = DEVS.map(d => `<button class="${S.big === d[0] ? 'on' : ''}" data-pdev="${d[0]}">${d[3]}</button>`).join('');
+    $('#pilotPh').innerHTML = FA.PHASES.map(p => `<button class="${FA.phase === p.n ? 'on' : ''}" style="--ph:${p.color}" data-pph="${p.n}">${p.n} · ${esc(p.name)}</button>`).join('');
+    $('#pilotCts').innerHTML = [['uno', 'Uno'], ['varios', 'Varios']].map(x => `<button class="${S.cts === x[0] ? 'on' : ''}" data-pcts="${x[0]}">${x[1]}</button>`).join('');
+    const push = [['invoice', 'Factura'], ['outage', 'Avería'], ['recharge', 'Recarga'], ['maint', 'Mantenimiento']];
+    $('#pilotPush').innerHTML = push.map(x => `<button data-ppush="${x[0]}" ${x[0] !== 'invoice' && !FA.on('av-push') ? 'disabled title="Disponible en la fase de avisos"' : ''}>${x[1]}</button>`).join('');
+    $('#pilotTheme').innerHTML = ic(S.theme === 'dark' ? 'sun' : 'moon') + `<span>${S.theme === 'dark' ? 'Modo claro' : 'Modo oscuro'}</span>`;
   };
   const openBig = (d, n, full) => {
     S.big = d; closeLauncher(true);
     if (n && n !== FA.phase) setPhase(n);
     document.body.classList.add('big'); drawBar(); fit();
-    if (full && document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen().then(() => { S.fs = true; }).catch(() => { /* el navegador no lo permite */ });
-    $('#fbExit').focus();
+    S.fs = !!full;
+    const requestFull = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+    if (full && requestFull && !document.fullscreenElement) Promise.resolve(requestFull.call(document.documentElement)).then(() => { document.body.classList.add('immersive'); fit(); }).catch(() => { S.fs = false; document.body.classList.remove('immersive'); });
+    if (full && document.fullscreenElement) { document.body.classList.add('immersive'); fit(); }
+    $('#pilot').hidden = false; drawPilot();
+    (full ? $('#pilotToggle') : $('#fbExit')).focus();
   };
   const closeBig = () => {
     if (!S.big) return;
     const was = S.big; S.big = null; document.body.classList.remove('big');
-    if (document.fullscreenElement) { S.fs = false; document.exitFullscreen().catch(() => { /* ya salió */ }); }
+    document.body.classList.remove('immersive');
+    const exitFull = document.exitFullscreen || document.webkitExitFullscreen;
+    if (document.fullscreenElement && exitFull) { S.fs = false; Promise.resolve(exitFull.call(document)).catch(() => { /* ya salió */ }); }
+    S.fs = false; $('#pilot').hidden = true; $('#pilotPanel').hidden = true; $('#pilotToggle').setAttribute('aria-expanded', 'false');
     $('#devMovil').hidden = $('#devWeb').hidden = false; ['#phoneBox', '#webBox'].forEach(b => { $(b).style.width = $(b).style.height = ''; });
     S.view = isSmall() ? was : S.view; setUrl(); drawTools(); fit(); smallNotice();
     const b = $(`.c-cap[data-big="${was}"]`); (b && b.offsetParent ? b : $('#bigBtn')).focus();
   };
   document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && S.fs) { S.fs = false; closeBig(); } });
+  const pilotDrag = { on: false, moved: false, x: 0, y: 0, left: 0, top: 0 };
+  $('#pilotToggle').addEventListener('pointerdown', e => { pilotDrag.on = true; pilotDrag.moved = false; pilotDrag.x = e.clientX; pilotDrag.y = e.clientY; const r = $('#pilot').getBoundingClientRect(); pilotDrag.left = r.left; pilotDrag.top = r.top; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ } });
+  $('#pilotToggle').addEventListener('pointermove', e => { if (!pilotDrag.on) return; if (Math.abs(e.clientX - pilotDrag.x) + Math.abs(e.clientY - pilotDrag.y) > 8) pilotDrag.moved = true; if (!pilotDrag.moved) return; const x = Math.max(8, Math.min(window.innerWidth - 62, pilotDrag.left + e.clientX - pilotDrag.x)); const y = Math.max(8, Math.min(window.innerHeight - 62, pilotDrag.top + e.clientY - pilotDrag.y)); $('#pilot').style.left = x + 'px'; $('#pilot').style.top = y + 'px'; $('#pilot').style.right = 'auto'; $('#pilot').style.bottom = 'auto'; });
+  $('#pilotToggle').addEventListener('pointerup', () => { pilotDrag.on = false; });
+  $('#pilotToggle').addEventListener('click', () => { if (pilotDrag.moved) { pilotDrag.moved = false; return; } const open = $('#pilotPanel').hidden; $('#pilotPanel').hidden = !open; $('#pilotToggle').setAttribute('aria-expanded', String(open)); });
+  $('#pilotClose').addEventListener('click', () => { $('#pilotPanel').hidden = true; $('#pilotToggle').setAttribute('aria-expanded', 'false'); $('#pilotToggle').focus(); });
+  const closeInstall = () => { $('#installHelp').hidden = true; };
+  $('#pilotInstall').addEventListener('click', () => { $('#installHelp').hidden = false; closeLauncher(true); });
+  $('#installClose').addEventListener('click', closeInstall);
+  $('#installDone').addEventListener('click', closeInstall);
+  $('#installHelp').addEventListener('click', e => { if (e.target === $('#installHelp')) closeInstall(); });
+  $('#pilot').addEventListener('click', e => {
+    const d = e.target.closest('[data-pdev]'); if (d) { S.big = d.dataset.pdev; drawBar(); fit(); return; }
+    const p = e.target.closest('[data-pph]'); if (p) { setPhase(+p.dataset.pph); drawBar(); return; }
+    const c = e.target.closest('[data-pcts]'); if (c) { S.cts = c.dataset.pcts; store.set('cts', S.cts); each(x => x.contracts && x.contracts(S.cts)); drawBar(); drawTools(); goto(); return; }
+    const n = e.target.closest('[data-ppush]'); if (n && !n.disabled) { if (S.maint === 'global') { S.maint = 'open'; each(x => x.maint('open')); } each(x => x.push(n.dataset.ppush)); return; }
+    if (e.target.closest('#pilotTheme')) { toggleTheme(); drawBar(); return; }
+    if (e.target.closest('#pilotExit')) closeBig();
+  });
   $('#fbar').addEventListener('click', e => {
     const d = e.target.closest('[data-bdev]'); if (d) { S.big = d.dataset.bdev; drawBar(); fit(); return; }
     const p = e.target.closest('[data-ph]'); if (p) { setPhase(+p.dataset.ph); return; }
@@ -276,7 +316,7 @@
   const drawAll = () => { drawPhases(); drawFilter(); drawList(); drawDetail(); drawTools(); };
 
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') { if (!$('#big').hidden) closeLauncher(); else closeBig(); return; }
+    if (e.key === 'Escape') { if (!$('#installHelp').hidden) closeInstall(); else if (!$('#big').hidden) closeLauncher(); else closeBig(); return; }
     if (!$('#big').hidden) return;
     if (e.target.matches('input,select,textarea')) return;
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); step(1); }

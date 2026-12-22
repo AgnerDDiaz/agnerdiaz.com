@@ -13,6 +13,12 @@
   html,body{margin:0;padding:0;height:100%;background:transparent;overflow:hidden}
   body{font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
   #stage{position:relative;width:415px;height:874px;--s:1}
+  html.presentation,html.presentation body{width:100%;height:100%;overflow:hidden;background:var(--a-bg)}
+  html.presentation #stage,html.presentation #phone{width:100vw!important;height:100dvh!important}
+  html.presentation .phone{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;--s:1!important}
+  html.presentation .dev{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;box-sizing:border-box;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;--sb-h:env(safe-area-inset-top,0px)}
+  html.presentation .m-sb{padding:0} html.presentation .m-sb>*{display:none} html.presentation .m-home{display:none}
+  html.presentation .m-tabbar{height:auto;padding:8px 6px max(env(safe-area-inset-bottom,0px),12px)}
 </style>
 <link rel="stylesheet" href="../alertas.css">
 </head>
