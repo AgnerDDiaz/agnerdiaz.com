@@ -62,14 +62,14 @@
     }
   };
 
-  const PREFS = [['outage', 'Avería en mi sector', 'Evita reportes duplicados'], ['maint', 'Mantenimiento programado', 'Fecha, hora y contrato afectado'], ['resolved', 'Avería resuelta', 'Confirma el restablecimiento'], ['invoice', 'Factura disponible', 'Monto y fecha de vencimiento'], ['cut', 'Riesgo de corte', 'Aviso por facturas vencidas'], ['low', 'Balance prepago bajo', 'Cuando quedan menos de 10 kWh']];
+  const PREFS = [['usage', 'Consumo más alto de lo normal', 'Alerta y resultado de la revisión'], ['tariff', 'Cambio de tarifa', 'Al superar el límite del ciclo'], ['outage', 'Avería en mi sector', 'Evita reportes duplicados'], ['maint', 'Mantenimiento programado', 'Fecha, hora y contrato afectado'], ['resolved', 'Avería resuelta', 'Confirma el restablecimiento'], ['invoice', 'Factura disponible', 'Monto y fecha de vencimiento'], ['cut', 'Riesgo de corte', 'Aviso por facturas vencidas'], ['low', 'Balance prepago bajo', 'Cuando quedan menos de 10 kWh']];
   S.notifPrefs = {
     render(app, p) {
-      p.on = p.on || { outage: 1, maint: 1, resolved: 1, invoice: 1, cut: 1, low: 1 };
+      p.on = app.s.prefs.avisos ||= { usage: 1, tariff: 1, outage: 1, maint: 1, resolved: 1, invoice: 1, cut: 1, low: 1 };
       p.ch = p.ch || { app: 1, sms: 0, mail: 1 };
       return `${c.topTitle('Notificaciones')}<div class="m-body">
         <p class="t-body">Elige qué avisos recibir. Los enviamos solo para tus contratos.</p>
-        <div class="m-card" style="padding:2px 16px">${PREFS.filter(r => ({ maint: E.on('man-programados'), outage: E.on('av-push'), resolved: E.on('av-push'), low: E.on('pre-info') })[r[0]] !== false).map(r => { const k = E.NK[r[0]]; return `<div class="row between" style="padding:12px 0;border-top:1px solid var(--a-subtle)"><span class="row" style="gap:12px"><span class="bolt sm" style="background:${k.bg};color:${k.fg}">${ic(k.icon)}</span><span class="col"><b class="t-sub">${r[1]}</b><span class="t-sm">${r[2]}</span></span></span><button class="m-toggle ${p.on[r[0]] ? 'on' : ''}" data-a="npT" data-k="${r[0]}" aria-label="${r[1]}"></button></div>`; }).join('')}</div>
+        <div class="m-card" style="padding:2px 16px">${PREFS.filter(r => ({ usage: E.on('av-consumo'), tariff: E.on('av-tarifa'), maint: E.on('man-programados'), outage: E.on('av-push'), resolved: E.on('av-push'), low: E.on('pre-info') })[r[0]] !== false).map(r => { const k = E.NK[r[0]]; return `<div class="row between" style="padding:12px 0;border-top:1px solid var(--a-subtle)"><span class="row" style="gap:12px"><span class="bolt sm" style="background:${k.bg};color:${k.fg}">${ic(k.icon)}</span><span class="col"><b class="t-sub">${r[1]}</b><span class="t-sm">${r[2]}</span></span></span><button class="m-toggle ${p.on[r[0]] ? 'on' : ''}" data-a="npT" data-k="${r[0]}" aria-label="${r[1]}"></button></div>`; }).join('')}</div>
         <div class="sec-title" style="font-size:18px">Canales</div>
         <div class="m-card" style="padding:2px 16px">
           <div class="row between" style="padding:12px 0"><span class="col"><b class="t-sub">Dentro de la app</b><span class="t-sm">Canal principal</span></span>${c.pill('Siempre activo', 'p-ok')}</div>

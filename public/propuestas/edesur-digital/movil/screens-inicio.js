@@ -18,6 +18,7 @@
 
   /* where a notification takes you */
   E.openNotif = (app, n) => {
+    if (n.caso) return E.abrirAlerta(app, n.caso);
     const ct = n.nic && E.contract(app, n.nic);
     if (n.kind === 'invoice' || n.kind === 'cut') return app.goTab('inicio', 'invoices', { nic: n.nic });
     if (n.kind === 'low') return app.goTab('recargas', 'recharge', { nic: n.nic });
@@ -92,6 +93,7 @@
     return `<div class="m-qlist">
       ${row('quickPay', 'credit-card', 'Pago rápido', nInv ? `Todas las facturas pendientes: ${nInv} en ${pend.length} contrato${pend.length === 1 ? '' : 's'} · ${E.money(total)}` : 'No tienes facturas pendientes')}
       ${row('quickRecharge', 'zap', 'Realizar una recarga', E.on('pre-guardados') ? 'Elige el contrato prepago y recarga' : 'Escribe el NIC y recarga')}
+      ${row('goTab', 'zap-off', 'Reportar una avería', 'Falta de energía o riesgo de vida', 'data-tab="servicios" data-to="averia"')}
       ${row('goTab', 'file-text', 'Ver historial de pagos', 'Pagos realizados en tus contratos', 'data-tab="pagos" data-to="paymentHistory"')}
       ${row('goTab', 'clipboard-list', 'Dar seguimiento a mis solicitudes', open ? `${open} en proceso: averías, reclamaciones y solicitudes` : 'Averías, reclamaciones y solicitudes', 'data-tab="servicios" data-to="tracking"')}
     </div>`;
@@ -199,7 +201,7 @@
               <span class="m-amount ${n ? '' : 'c-ok'}">${E.money(debt)}</span>
               <span class="t-body">${n ? `${n} factura${n > 1 ? 's' : ''} pendiente${n > 1 ? 's' : ''} · vence ${esc(ct.due)}` : 'Estás al día. ¡Gracias por pagar a tiempo!'}</span>
               <div class="m-pair" style="margin-top:6px">${n ? `<button class="m-btn pri" data-a="cPay">Pagar ahora</button>` : `<button class="m-btn sec" data-a="cHist">Historial</button>`}<button class="m-btn sec" data-a="cInvoice">Ver factura</button></div></div>`;
-        const banners = [];
+        const banners = [E.avisoCaso(app, ct)];
         if (E.on('man-estado') && ct.circuit === 'maint' && ct.maint) banners.push(c.banner({ kind: 'warn', icon: 'alert-triangle', title: 'Mantenimiento programado', body: `Su circuito tendrá un mantenimiento programado ${esc(ct.maint.when.toLowerCase())}, de ${ct.maint.from} a ${ct.maint.to}. Te avisaremos al terminar.` }));
         if (ct.outage && E.on('av-sector')) banners.push(c.banner({ kind: 'bad', icon: 'zap-off', title: 'Avería en tu sector', body: 'Ya fue reportada y hay una brigada asignada. No necesitas reportarla de nuevo.', a: 'goTab', ds: 'data-tab="servicios" data-to="tracking"', act: 'Ver seguimiento' }));
         if (pre && ct.balance < 1) banners.push(c.banner({ kind: 'bad', icon: 'battery-low', title: 'Balance agotado', body: 'Por favor, recargue su contrato para que su energía eléctrica sea restablecida.', a: 'cRecharge', act: 'Recargar ahora' }));

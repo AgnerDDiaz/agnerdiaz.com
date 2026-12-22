@@ -19,6 +19,7 @@
     }
     /* Telemedición: con un solo contrato se elige en el panel de demostración; con varios, Casa de campo es telemedido y Casa Alcarrizo no. */
     d.contracts.forEach(x => { x.tele = mode === 'uno' ? !!W.s.tele : !!x.tele; });
+    document.getElementById('al-live')?.remove();
     W.s.cts = mode; W.data = d;
   };
   W.setContracts('varios');
@@ -155,7 +156,7 @@
   const backOf = (r, cur) => r.back || (cur.startsWith('perfil/') ? 'perfil' : (W.SECTIONS.find(s => s.id === secOf(cur)) || {}).hub || 'inicio');
   const top = (r, cur) => {
     const sec = W.SECTIONS.find(s => s.id === secOf(cur));
-    const unread = W.data.notifications.filter(n => n.unread).length;
+    const unread = W.avisos().filter(n => n.unread).length;
     const u = W.data.user, n = W.data.contracts.length, root = ROOTS.includes(cur);
     const crumb = sec && cur !== 'inicio' && !ROOTS.includes(cur) ? `<span>${sec.id === 'inicio' ? 'Inicio' : sec.label}</span>${W.ic('chevron-right', 'sm')}` : '';
     return `<header class="w-top ${root ? 'is-root' : ''}">
@@ -171,7 +172,7 @@
   const popover = k => {
     if (k === 'notif') {
       /* V1: avisos calculados con los datos que ya se cargan + los push que lleguen en la sesión. Un historial de avisos necesita backend. */
-      const list = !W.on('av-historial') ? [...W.data.notifications.filter(n => n.live), ...(W.derived ? W.derived() : [])] : [...W.data.notifications, ...(W.derived ? W.derived() : [])];
+      const list = !W.on('av-historial') ? [...W.avisos().filter(n => n.live), ...(W.derived ? W.derived() : [])] : [...W.avisos(), ...(W.derived ? W.derived() : [])];
       return `<div class="pop" role="dialog" aria-label="Avisos"><div class="row between" style="padding:10px 0 4px"><b>Avisos</b><button class="btn ter sm" data-a="readAll">Marcar como leídos</button></div>${list.map(n => n.go ? W.c.avisoGo(n) : W.c.aviso(n)).join('') || W.c.empty('bell', 'No tienes avisos')}<button class="btn sec sm block" style="margin-top:10px" data-go="perfil/notificaciones">${W.ic('sliders', 'sm')}Elegir qué avisos recibir</button></div>`;
     }
     if (k === 'user') return `<div class="pop" style="width:280px"><div class="menu">${[['perfil', 'user', 'Mi cuenta', null], ['perfil/seguridad', 'shield', 'Seguridad', null], ['perfil/apariencia', 'moon', 'Apariencia', null], ['ayuda', 'help-circle', 'Ayuda y canales', null]].map(m => `<button data-go="${m[0]}" ${m[3] ? `data-q="${W.j(m[3])}"` : ''}><span class="mi">${W.ic(m[1], 'sm')}</span><b>${m[2]}</b></button>`).join('')}<button data-a="logout"><span class="mi c-bad">${W.ic('log-out', 'sm')}</span><b class="c-bad">Cerrar sesión</b></button></div></div>`;
@@ -195,6 +196,7 @@
       <div class="grp"><b>Tema</b><div class="bts">${[['light', 'Claro'], ['dark', 'Oscuro'], ['system', 'Sistema']].map(t => `<button class="${W.s.theme === t[0] ? 'on' : ''}" data-a="setTheme" data-v="${t[0]}">${t[1]}</button>`).join('')}</div></div>
       <div class="grp"><b>Vista</b><div class="bts"><button class="${!W.s.mobile ? 'on' : ''}" data-a="dView" data-v="0">${W.ic('monitor', 'sm')} Escritorio</button><button class="${W.s.mobile ? 'on' : ''}" data-a="dView" data-v="1">${W.ic('smartphone', 'sm')} Teléfono</button></div><span class="t-xs">"Teléfono" angosta la página para ver cómo responde en el navegador del celular.</span></div>
       <div class="grp"><b>Mantenimiento (configuración remota)</b><div class="bts"><button class="${W.s.maint.notice ? 'on' : ''}" data-a="dMaint" data-v="notice">Aviso programado</button><button class="${W.s.maint.module === 'pagos' ? 'on' : ''}" data-a="dMaint" data-v="pagos">Módulo Pagos</button><button class="${W.s.maint.module === 'recargas' ? 'on' : ''}" data-a="dMaint" data-v="recargas">Módulo Recargas</button><button class="${W.s.maint.global ? 'on' : ''}" data-a="dMaint" data-v="global">Global</button><button data-a="dMaint" data-v="open">Todo abierto</button></div></div>
+      ${W.controlesAlerta()}
       <div class="grp"><b>Avisos en vivo</b><div class="bts"><button data-a="dPush" data-v="invoice">Factura disponible</button><button data-a="dPush" data-v="outage">Avería en el sector</button><button data-a="dPush" data-v="recharge">Recarga acreditada</button><button data-a="dIdle">Aviso de inactividad</button></div>${!W.on('av-push') ? '<span class="t-xs">Los avisos de averías y recargas llegan en la fase de avisos personalizados.</span>' : ''}</div>
       <div class="grp"><b>Recorridos</b><div class="bts"><button data-a="dTour" data-v="payAll">Pagar varios contratos</button><button data-a="dTour" data-v="abono">Abono</button><button data-a="dTour" data-v="averiaDup">Avería duplicada</button><button data-a="dTour" data-v="register">Registro con contratos</button><button data-a="dTour" data-v="tracking">Seguimiento</button></div></div>
     </div>` : ''}`;
@@ -296,7 +298,7 @@
       W.render();
     },
     dPush(ds) { W.pushDemo(ds.v); },
-    dPhase(ds) { FASES.setPhase(+ds.v); W.p = {}; W.render(); W.toast(FASES.PHASES[+ds.v - 1].name + ' · ' + FASES.PHASES[+ds.v - 1].title, 'layers'); },
+    dPhase(ds) { document.getElementById('al-live')?.remove(); FASES.setPhase(+ds.v); W.p = {}; W.render(); W.toast(FASES.PHASES[+ds.v - 1].name + ' · ' + FASES.PHASES[+ds.v - 1].title, 'layers'); },
     /* WCAG 2.2.1: avisar antes de cerrar la sesión por inactividad (límite remoto Param/InactivityLimit). */
     dIdle() { W.s.demo = false; W.render(); W.dialog({ title: 'Tu sesión está por cerrarse', text: 'Por seguridad cerraremos tu sesión en 60 segundos por inactividad. ¿Quieres seguir conectado?', ok: 'Seguir conectado', cancel: 'Cerrar sesión', onCancel: () => W.actions.logout() }, () => W.toast('Sesión extendida', 'check-circle')); },
     dTour(ds) { W.s.demo = false; (W.tours[ds.v] || (() => {}))(); },
@@ -376,8 +378,10 @@
   };
   W.toast = (msg, icon) => { const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = `${W.ic(icon || 'check-circle')}${msg}`; $('#toasts').appendChild(t); setTimeout(() => t.remove(), 3200); };
   W.busy = (msg, ms) => new Promise(res => { const b = document.createElement('div'); b.className = 'busy'; b.innerHTML = `<div class="box"><span class="spin"></span>${msg}</div>`; document.body.appendChild(b); setTimeout(() => { b.remove(); res(); }, ms || 900); });
-  W.pushDemo = kind => {
+  W.pushDemo = (kind, nic) => {
+    if (Alertas.opciones.some(x => x[0] === kind)) return W.demoAlerta(kind, nic);
     const map = {
+      maint: { kind: 'maint', title: 'Mantenimiento en tu zona', body: 'Casa de campo · NIC 6100245 · Mañana de 9:00 a. m. a 1:00 p. m.', nic: '6100245' },
       invoice: { kind: 'invoice', title: 'Factura disponible', body: 'Local Bella Vista · RD$ 3,214.60, vence el 28 de noviembre.', nic: '6100611' },
       outage: { kind: 'outage', title: 'Se ha reportado una avería', body: 'Hay una avería en el sector de tu contrato 6100427 (Apartamento de mamá). Ya hay una brigada asignada.', nic: '6100427' },
       recharge: { kind: 'recharge', title: 'Recarga acreditada', body: 'Tu recarga de RD$ 500.00 al contrato 6100427 fue aplicada al medidor.', nic: '6100427' }
@@ -401,7 +405,7 @@
     bolt: (ct, sm) => { const x = W.circ(ct); return `<span class="bolt ${x[1]} ${sm ? 'sm' : ''}" title="${x[0]}">${W.ic(x[2])}</span>`; },
     circuit: ct => { const x = W.circ(ct); return `<div class="row" style="gap:12px">${c.bolt(ct)}<span class="col"><b>Circuito ${ct.circuitCode[0]} · ${x[0]}</b><span class="t-sm">${W.on('man-estado') && ct.circuit === 'maint' && ct.maint ? `${ct.maint.when}, de ${ct.maint.from} a ${ct.maint.to}` : W.on('av-sector') ? (ct.outage ? 'Hay una avería reportada en tu sector' : 'Sin incidencias reportadas') : 'CT ' + ct.circuitCode[1]}</span></span></div>`; },
     btn: (label, o = {}) => `<button class="btn ${o.kind || 'pri'} ${o.sm ? 'sm' : ''} ${o.block ? 'block' : ''}" ${o.go ? `data-go="${o.go}"` : `data-a="${o.a}"`} ${o.q ? `data-q="${W.j(o.q)}"` : ''} ${o.ds || ''} ${o.disabled ? 'disabled' : ''}>${o.icon ? W.ic(o.icon, 'sm') : ''}${label}</button>`,
-    field: o => W.single() && CT_PICK.has(o.a) && o.value ? `<div class="field ${o.cls || ''}">${o.label ? `<span class="lbl">${W.esc(o.label)}</span>` : ''}<div class="inp static">${o.lead || ''}<span class="grow">${o.value}</span></div>${o.hint ? `<span class="hint ${o.hintKind || ''}">${o.hint}</span>` : ''}</div>` : `<div class="field ${o.cls || ''}">${o.label ? `<span class="lbl">${W.esc(o.label)}</span>` : ''}<button class="inp" data-a="${o.a}" ${o.ds || ''} aria-haspopup="dialog" aria-label="${W.esc((o.label ? o.label + ': ' : '') + String(o.value || o.ph || 'Selecciona').replace(/<[^>]+>/g, ''))}" ${o.disabled ? 'disabled style="opacity:.55"' : ''}>${o.lead || ''}<span class="grow ${o.value ? '' : 'ph'}">${o.value || W.esc(o.ph || 'Selecciona')}</span>${W.ic(o.icon || 'chevron-down', 'sm c-t2')}</button>${o.hint ? `<span class="hint ${o.hintKind || ''}">${o.hint}</span>` : ''}</div>`,
+    field: o => W.single() && CT_PICK.has(o.a) && o.value ? `<div class="field ${o.cls || ''}">${o.label ? `<span class="lbl">${W.esc(o.label)}</span>` : ''}<div class="inp static">${o.lead || ''}<span class="grow">${o.value}</span></div>${o.hint ? `<span class="hint ${o.hintKind || ''}">${o.hint}</span>` : ''}</div>` : `<div class="field ${o.cls || ''}">${o.label ? `<span class="lbl">${W.esc(o.label)}</span>` : ''}<button class="inp" data-a="${o.a}" ${o.ds || ''} aria-haspopup="dialog" aria-label="${W.esc((o.label ? o.label + ': ' : '') + String(o.value || o.ph || 'Selecciona').replace(/<[^>]+>/g, ''))}" ${o.disabled ? 'disabled' : ''}>${o.lead || ''}<span class="grow ${o.value ? '' : 'ph'}">${o.value || W.esc(o.ph || 'Selecciona')}</span>${W.ic(o.icon || 'chevron-down', 'sm c-t2')}</button>${o.hint ? `<span class="hint ${o.hintKind || ''}">${o.hint}</span>` : ''}</div>`,
     input: o => `<div class="field ${o.cls || ''}">${o.label ? `<label for="${o.id}">${W.esc(o.label)}</label>` : ''}<span class="inp ${o.state || ''}">${o.pre ? `<span class="pre">${o.pre}</span>` : ''}<input id="${o.id}" data-in="${o.in || 'f'}" data-k="${o.k || o.id}" ${o.r ? 'data-r' : ''} value="${W.esc(o.value == null ? '' : o.value)}" placeholder="${W.esc(o.ph || '')}" ${o.type ? `type="${o.type}"` : ''} ${o.mode ? `inputmode="${o.mode}"` : ''} autocomplete="${o.ac || 'off'}">${o.after || ''}</span>${o.hint ? `<span class="hint ${o.hintKind || ''}">${o.hint}</span>` : ''}</div>`,
     area: o => `<div class="field ${o.cls || ''}">${o.label ? `<label for="${o.id}">${W.esc(o.label)}</label>` : ''}<span class="inp area"><textarea id="${o.id}" data-in="f" data-k="${o.k || o.id}" placeholder="${W.esc(o.ph || '')}">${W.esc(o.value || '')}</textarea></span></div>`,
     banner: o => `<div class="banner ${o.kind || ''}">${W.ic(o.icon || 'info')}<div class="grow"><b>${o.title}</b>${o.body ? `<p>${o.body}</p>` : ''}</div>${o.acts ? `<div class="acts">${o.acts}</div>` : ''}</div>`,
@@ -456,6 +460,7 @@
   W.actions.openAviso = ds => {
     const n = W.data.notifications.find(x => x.id === ds.id); if (!n) return;
     n.unread = false; W.s.pop = null;
+    if (n.caso) return W.abrirAlerta(n.caso);
     if (n.kind === 'outage' || n.kind === 'resolved') W.go('servicios/solicitudes', { nic: n.nic });
     else if (n.kind === 'maint') W.go('contratos', { nic: n.nic });
     else if (n.kind === 'recharge') W.go('recargas', { nic: n.nic });
@@ -465,7 +470,7 @@
 
   /* ---------- control desde el comparativo (misma interfaz que la app: refresh, goto, maint, push, theme) ---------- */
   W.PROTO = {
-    refresh() { W.closeSheet(); W.s.pop = null; W.p = {}; W.render(); },
+    refresh() { document.getElementById('al-live')?.remove(); W.closeSheet(); W.s.pop = null; W.p = {}; W.render(); },
     goto(t) {
       W.closeSheet(); W.s.pop = null; W.s.demo = false;
       W.s.maint.global = false; W.s.maint.module = t.maint || null;
@@ -486,7 +491,7 @@
     /* Cuenta con un solo contrato o con varios (igual que en la app) */
     contracts(mode) { W.setContracts(mode === 'uno' ? 'uno' : 'varios'); W.closeSheet(); W.p = {}; W.s.bal = {}; W.render(); },
     tele(on) { W.s.tele = !!on; W.setContracts(W.s.cts); W.p = {}; W.render(); },
-    push(kind) { W.pushDemo(kind); },
+    push(kind, nic) { W.pushDemo(kind, nic); },
     theme(t) { W.s.theme = t; W.applyTheme(); W.render(); }
   };
 

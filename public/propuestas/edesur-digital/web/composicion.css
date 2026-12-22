@@ -9,8 +9,10 @@ body{background:var(--a-bg)}
 .hero{background:linear-gradient(135deg,var(--a-hero-1),var(--a-hero-2))}
 .ct::before{display:none}
 .btn.pri{background:var(--a-brand-action);box-shadow:none}
-.btn.pri:hover{background:var(--a-brand-action-hover);filter:none}
-.btn.pri:disabled{opacity:.45}
+.btn.pri:enabled:hover{background:var(--a-brand-action-hover);filter:none}
+.btn:disabled,button.inp:disabled{background:var(--a-disabled)!important;color:var(--a-disabled-text)!important;border-color:transparent;opacity:1;box-shadow:none!important;cursor:not-allowed}
+/* Todas las acciones bloqueadas conservan el mismo estado visual, incluidos controles auxiliares. */
+.w-app button:disabled{background:var(--a-disabled)!important;color:var(--a-disabled-text)!important;border-color:transparent!important;opacity:1!important;box-shadow:none!important;cursor:not-allowed}
 .qb.pri,.qa.pri{box-shadow:var(--a-sh-card)}
 :root{--r-card:18px}
 
@@ -31,7 +33,8 @@ body{background:var(--a-bg)}
 .w-nav .it .ic{width:18px;height:18px}
 .w-nav .it:hover{background:color-mix(in srgb,var(--a-on) 7%,transparent)}
 .w-nav .it.on{background:var(--a-side-active);color:var(--a-on);box-shadow:inset 3px 0 0 var(--a-brand)}
-.w-nav .it.on .ic{color:var(--a-brand)}
+.w-nav .it.on>.ic{color:var(--a-brand)}
+.w-nav .it .pill .ic{color:inherit}
 .w-nav .it .lbl{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .w-nav .it .mt{height:20px;padding:0 6px;margin-left:auto}
 .w-nav .it.gh .n{min-width:22px;height:20px;border-radius:999px;display:grid;place-items:center;font-size:11px;background:color-mix(in srgb,var(--a-on) 12%,transparent);color:var(--a-on)}
@@ -107,7 +110,7 @@ body{background:var(--a-bg)}
 .sumband b.xl{font-size:30px}
 .sumband small{font-size:12.5px;color:var(--a-on-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* Accesos rápidos: cuatro, como en la app. El primero lleva el ícono naranja relleno. */
+/* Accesos rápidos de Inicio y del contrato. El primero lleva el ícono naranja relleno. */
 .qa4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
 .qa{display:flex;align-items:center;gap:14px;min-height:78px;padding:14px 16px;border-radius:var(--r-card);background:var(--a-surface);border:1px solid var(--a-border);box-shadow:var(--a-sh-card);text-align:left;transition:border-color .15s,transform .15s}
 .qa:hover{border-color:var(--a-border-strong);transform:translateY(-1px)}
@@ -119,6 +122,18 @@ body{background:var(--a-bg)}
 .qa small{-webkit-line-clamp:1}
 /* Hasta 1599 px los accesos van con el ícono arriba: el texto cabe en una línea y los cuatro quedan iguales */
 @media (max-width:1599px){ .qa{flex-direction:column;align-items:flex-start;gap:10px;padding:14px 16px} .qa .chev{display:none} }
+
+/* Cinco accesos con varios contratos. En dos columnas, la avería ocupa la fila central. */
+.qa4 .qa small{display:block;overflow:visible;overflow-wrap:anywhere;white-space:normal}
+@media(min-width:1200px){
+  .qa-cinco{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .qa-cinco .qa{flex-direction:column;align-items:flex-start;gap:10px}
+  .qa-cinco .chev{display:none}
+}
+@media(max-width:1199px){
+  .qa4.qa-cinco{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .qa-cinco [data-go="servicios/averia"]{grid-column:1/-1;flex-direction:row;align-items:center}
+}
 
 /* Rejilla de Inicio: contenido y columna lateral del mismo alto (nada queda flotando) */
 .home-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:stretch;margin-bottom:20px}
@@ -136,10 +151,13 @@ body{background:var(--a-bg)}
 .ccards{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:14px}
 .cmini{display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:var(--r-card);background:var(--a-surface);border:1px solid var(--a-border);box-shadow:var(--a-sh-card);text-align:left;min-width:0;transition:border-color .15s,transform .15s}
 .cmini:hover{border-color:var(--a-border-strong);transform:translateY(-1px)}
-.cmini .top{display:flex;align-items:center;gap:12px;min-width:0}
+.cmini .top{width:100%;flex:1;display:flex;align-items:center;gap:12px;min-width:0}
 .cmini .top b{font-size:16px;font-weight:700}
-.cmini .al{font-size:13px;color:var(--a-t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cmini .bot{display:flex;flex-direction:column;align-items:flex-start;gap:3px;border-top:1px solid var(--a-subtle);padding-top:11px;white-space:nowrap;min-height:52px;justify-content:center}
+.cmini .alias-ct{font-size:13px;color:var(--a-t2);overflow-wrap:anywhere}
+.cmini .top:has(.pill){display:grid;grid-template-columns:1fr auto;gap:8px;align-content:start}
+.cmini .top>.pill{grid-area:1/2}
+.cmini .top:has(.pill)>.col{grid-column:1/-1}
+.cmini .bot{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:3px;border-top:1px solid var(--a-subtle);padding-top:11px;white-space:nowrap;min-height:52px;justify-content:center}
 .cmini .bot b{font-size:15px;font-variant-numeric:tabular-nums}
 .cmini .bot small{font-size:12px;color:var(--a-t3);overflow:hidden;text-overflow:ellipsis}
 
@@ -156,7 +174,8 @@ body{background:var(--a-bg)}
 .ctp .nm{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
 .ctp .nm b{font-size:26px;font-weight:800;letter-spacing:-.01em}
 .ctp .nm span{font-size:17px;font-weight:600}
-.ctp .nm .pill{align-self:center}
+.ctp .nm .pill{align-self:center;font-size:13px}
+.ctp-id .pill.p-ghost{color:var(--a-on);border-color:var(--a-on-2)}
 .ctp dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 14px;margin:6px 0 0;font-size:13px}
 .ctp dt{color:var(--a-on-2)}.ctp dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 .ctp .lbl{font-size:13px;color:var(--a-t2);font-weight:500}

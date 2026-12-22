@@ -25,6 +25,10 @@
 /* Botones y campos */
 .dev .m-btn{border-radius:16px}
 .dev .m-btn.pri{background:var(--a-grad-action)!important;box-shadow:var(--a-glow-brand)}
+/* Sin degradado ni transparencia cuando la acción no está disponible. */
+.dev button.m-btn:is(:disabled,.dis),.dev button.m-inp:disabled{background:var(--a-disabled)!important;color:var(--a-disabled-text)!important;border-color:transparent;opacity:1;box-shadow:none!important;cursor:not-allowed}
+/* Todas las acciones bloqueadas conservan el mismo estado visual, incluidos calendarios y selectores. */
+.dev button:disabled{background:var(--a-disabled)!important;color:var(--a-disabled-text)!important;border-color:transparent!important;opacity:1!important;box-shadow:none!important;cursor:not-allowed}
 .dev .m-btn.sec{background:var(--a-muted)!important}
 .dev .m-inp{border-radius:16px;background:var(--a-muted)!important;border-color:transparent!important}
 .dev .m-inp:focus-within{background:var(--a-surface)!important;border-color:var(--a-accent)!important;box-shadow:0 0 0 3px var(--a-brand-soft)}

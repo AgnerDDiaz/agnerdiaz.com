@@ -14,11 +14,15 @@
   body{font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
   #stage{position:relative;width:415px;height:874px;--s:1}
 </style>
+<link rel="stylesheet" href="../alertas.css">
 </head>
 <body>
 <div id="sprite" aria-hidden="true"></div>
 <div id="stage"><div id="phone"></div></div>
 <script src="../fases.js"></script>
+<script src="../alertas.js"></script>
+<script src="../alertas-casos.js"></script>
+<script src="../alertas-vista.js"></script>
 <script src="data.js"></script>
 <script src="ui.js"></script>
 <script src="screens-auth.js"></script>
@@ -27,6 +31,7 @@
 <script src="screens-recargas.js"></script>
 <script src="screens-servicios.js"></script>
 <script src="screens-perfil.js"></script>
+<script src="screens-alertas.js"></script>
 <script>
 /* Solo la app (sin la página de presentación), controlable desde el comparativo con la misma interfaz que la web. */
 (function () {
@@ -45,7 +50,7 @@
     maint: { kind: 'maint', icon: 'calendar-clock', title: 'Mantenimiento en tu zona', body: 'Mañana de 9:00 a. m. a 1:00 p. m. en Casa de campo. Es un trabajo programado.', nic: '6100245' }
   };
   window.PROTO = {
-    refresh() { app.closeSheet(true); app.closeModal(); app.render(null); },
+    refresh() { app.el.push.innerHTML = ''; app.closeSheet(true); app.closeModal(); app.render(null); },
     goto(t) {
       app.closeSheet(true); app.closeModal();
       const m = app.s.maint; m.global = false; m.notice = false; m.module = t.maint || null;
@@ -68,14 +73,14 @@
       if (!app.s.logged) app.login(); else app.render(null);
       if (was) app.toast('Servicio restablecido');
     },
-    push(kind) {
+    push(kind, nic) {
+      if (Alertas.opciones.some(x => x[0] === kind)) return E.demoAlerta(app, kind, nic);
       const n = PUSH[kind]; if (!n) return;
-      app.data.notifications.unshift({ id: 'p' + Date.now(), kind: n.kind, title: n.title, body: n.body, ago: 'Ahora', nic: n.nic, unread: true });
       app.push({ kind: n.kind, icon: n.icon, title: n.title, body: n.body, nic: n.nic, onTap: a => a.goTab('inicio', 'notifications') });
     },
     theme(t) { app.s.prefs.theme = t; E.onTheme(t); },
     /* Cuenta con un solo contrato o con varios (igual que la web) */
-    contracts(mode) { E.contractsMode = mode === 'uno' ? 'uno' : 'varios'; app.data = E.applyContracts(E.clone(window.EDS_DATA)); app.closeSheet(true); app.closeModal(); if (!app.s.logged) app.login(); app.goTab('inicio'); }
+    contracts(mode) { app.el.push.innerHTML = ''; E.contractsMode = mode === 'uno' ? 'uno' : 'varios'; app.data = E.applyContracts(E.clone(window.EDS_DATA)); app.closeSheet(true); app.closeModal(); if (!app.s.logged) app.login(); app.goTab('inicio'); }
   };
 })();
 </script>

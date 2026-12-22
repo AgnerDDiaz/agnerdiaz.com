@@ -120,7 +120,7 @@ a{color:var(--a-brand-text)}
 .btn.danger{color:var(--a-bad)}
 .btn.sm{height:36px;padding:0 14px;font-size:14px;border-radius:10px}
 .btn.block{width:100%}
-.btn[disabled]{opacity:.45;pointer-events:none;box-shadow:none}
+.btn[disabled]{pointer-events:none;box-shadow:none}
 
 /* Accesos rápidos */
 .qa{display:flex;align-items:center;gap:14px;padding:16px;border-radius:var(--r-md);background:var(--a-surface);border:1px solid var(--a-border);transition:border-color .15s,background .15s;text-align:left}
@@ -198,6 +198,19 @@ a{color:var(--a-brand-text)}
 .steps .st.on{color:var(--a-t1)}.steps .st.on .n{border-color:var(--a-accent);color:var(--a-brand-text)}
 .steps .st.done{color:var(--a-t2)}.steps .st.done .n{background:var(--a-brand-action);border-color:var(--a-brand-action);color:var(--a-on)}
 .steps .st.done::after{background:var(--a-accent)}
+/* Los pasos se adaptan al ancho del formulario, incluso en el registro de dos columnas. */
+.steps{container-type:inline-size;min-width:0}
+@container (max-width:540px){
+  .steps .st{flex:0 0 auto;gap:6px}
+  .steps .st.on{flex:1;min-width:0}
+  .steps .st:not(.on)>span:last-child{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+  .steps .st::after{min-width:8px;margin-right:6px}
+}
+@media(max-width:600px){
+  .auth-form .inner>.row.between{flex-wrap:wrap}
+  .row.wrap>.btn,.card .row>.btn{height:auto;min-height:44px;padding-block:9px;max-width:100%;white-space:normal}
+  .card .row.between:has(>.btn){flex-wrap:wrap}
+}
 
 /* Tablas (en pantallas pequeñas se vuelven tarjetas) */
 .tbl{width:100%;border-collapse:collapse;font-size:14px}
@@ -319,8 +332,8 @@ a{color:var(--a-brand-text)}
 .auth-links button{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:color-mix(in srgb,var(--a-on) 8%,transparent);border:1px solid var(--a-on-line);text-align:left}
 .auth-links button:hover{background:var(--a-on-tint)}
 .auth-links b{display:block;font-size:14px}.auth-links small{display:block;font-size:12px;color:var(--a-on-2)}
-.auth-form{display:flex;flex-direction:column;justify-content:center;padding:44px clamp(24px,6vw,96px);background:var(--a-surface)}
-.auth-form .inner{width:100%;max-width:440px;margin:0 auto}
+.auth-form{min-width:0;display:flex;flex-direction:column;justify-content:center;padding:44px clamp(24px,6vw,96px);background:var(--a-surface)}
+.auth-form .inner{min-width:0;width:100%;max-width:440px;margin:0 auto}
 .auth-form h2{font:700 28px/1.15 var(--f-app);letter-spacing:-.02em;margin:0 0 6px}
 .auth-form .top-acts{display:flex;justify-content:flex-end;gap:8px;margin-bottom:auto}
 .auth .bottom{margin-top:auto;padding-top:24px;font-size:12px;color:var(--a-t3);text-align:center}
@@ -377,7 +390,7 @@ a{color:var(--a-brand-text)}
   .sheet.in{transform:none}
   .sheet::before{content:"";width:40px;height:5px;border-radius:3px;background:var(--a-border-strong);margin:10px auto 0}
   .pop{left:12px;right:12px;width:auto;top:64px}
-  .auth{grid-template-columns:1fr}
+  .auth{grid-template-columns:minmax(0,1fr)}
   .auth-brand{padding:28px 20px 30px}
   .auth-brand h1{font-size:30px;margin-top:28px}
   .auth-form{padding:28px 20px}

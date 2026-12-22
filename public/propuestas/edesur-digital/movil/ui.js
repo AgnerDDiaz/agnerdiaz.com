@@ -32,7 +32,9 @@
   /* Fases: una función se muestra solo si su fase (fases.js) ya está incluida. Sin fases.js, todo visible. */
   E.on = id => !window.FASES || window.FASES.on(id);
   /* Fases 1 a 3: solo avisos que se calculan en el frontend (factura emitida, riesgo de corte). Fase 4: todos. */
-  E.visibleNotifs = app => E.on('av-push') ? app.data.notifications : app.data.notifications.filter(n => n.kind === 'invoice' || n.kind === 'cut' || n.kind === 'app');
+  E.visibleNotifs = app => app.data.notifications.filter(n => n.caso
+    ? Alertas.avisoVisible(app.data, n, E.on)
+    : E.on('av-push') || ['invoice', 'cut', 'app'].includes(n.kind));
   E.contract = (app, nic) => app.data.contracts.find(c => c.nic === nic);
   E.debt = c => (c.invoices || []).reduce((a, i) => a + i.amount, 0);
   E.circ = c => ({
@@ -304,7 +306,7 @@
       clearTimeout(this._tt); this._tt = setTimeout(() => { this.el.toast.innerHTML = ''; }, 2600);
     }
     push(n) {
-      this.data.notifications.unshift({ id: 'p' + (++seq), kind: n.kind, title: n.title, body: n.body, ago: 'Ahora', nic: n.nic, unread: true });
+      this.data.notifications.unshift({ id: n.id || 'p' + (++seq), caso: n.caso, final: n.final, kind: n.kind, title: n.title, body: n.body, ago: 'Ahora', nic: n.nic, unread: true });
       this._pushTap = n.onTap;
       this.el.push.innerHTML = `<button class="m-push" data-a="pushTap"><img class="ai" src="img/app-icon.png" alt="">
         <span class="col"><span class="meta"><span>EDESUR</span><span>ahora</span></span><b>${E.esc(n.title)}</b><p>${E.esc(n.body)}</p></span></button>`;
@@ -312,7 +314,7 @@
       this._pt = setTimeout(() => this.hidePush(), 6500);
       if (this.s.logged && this.cur.id === 'home') this.render(null); else this.render(null);
     }
-    hidePush() { const p = this.el.push.querySelector('.m-push'); if (!p) return; p.classList.add('out'); setTimeout(() => { this.el.push.innerHTML = ''; }, 300); }
+    hidePush() { const p = this.el.push.querySelector('.m-push'); if (!p) return; p.classList.add('out'); setTimeout(() => p.remove(), 300); }
 
     /* events */
     bind() {

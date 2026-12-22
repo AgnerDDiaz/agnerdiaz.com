@@ -1,5 +1,5 @@
 /* Inicio y contratos, con la misma estructura que la app.
-   - Inicio con varios contratos: resumen de todos (total, facturas, próximo vencimiento), los 4 accesos rápidos de la app,
+   - Inicio con varios contratos: resumen de todos (total, facturas, próximo vencimiento), los 5 accesos rápidos de la app,
      los contratos (rayito, NIC, alias y lo que deben, sin botones) y los avisos. Sin consumo.
    - Inicio con un contrato: el contrato llega cargado (datos, monto, circuito), sus 4 accesos, el consumo, los avisos
      y el teleconsumo si el contrato es telemedido.
@@ -63,16 +63,16 @@
     return out.slice(0, 4);
   };
   const avisosCard = () => {
-    const dv = derived(), live = !W.on('av-historial') ? D().notifications.filter(n => n.live) : D().notifications.slice(0, 2);
+    const dv = derived(), live = !W.on('av-historial') ? W.avisos().filter(n => n.live) : W.avisos().slice(0, 2);
     return `<div class="card avisos"><div class="card-h"><h2 class="w-h2">Avisos</h2><button class="btn ter sm" data-a="pop" data-k="notif">Ver todos</button></div>
-      <div class="avisos-l">${dv.map(a => c.avisoGo(a)).join('')}${live.map(n => c.aviso(n)).join('')}${!dv.length && !live.length ? c.empty('bell', 'No tienes avisos', 'Te avisamos cuando se emita una factura o esté por vencer.') : ''}</div></div>`;
+      <div class="avisos-l">${live.filter(n => n.caso).map(n => c.aviso(n)).join('')}${dv.map(a => c.avisoGo(a)).join('')}${live.filter(n => !n.caso).map(n => c.aviso(n)).join('')}${!dv.length && !live.length ? c.empty('bell', 'No tienes avisos', 'Te avisamos cuando se emita una factura o esté por vencer.') : ''}</div></div>`;
   };
   const openReq = nic => {
-    const R = D().requests, f = x => !nic || x.nic === nic;
+    const R = D().requests, f = x => (!nic || x.nic === nic) && (!x.inspeccion || Alertas.habilitada(W.on));
     return (hasState('averias') ? R.averias.filter(r => f(r) && r.status !== 'Resuelta').length : R.averias.filter(f).length) + R.reclamos.filter(r => f(r) && r.status !== 'Resuelta' && r.status !== 'Cerrada').length + R.solicitudes.filter(r => f(r) && r.status !== 'Completada').length;
   };
   /* Accesos rápidos: botones que dicen exactamente qué hacen y llevan a su pantalla. El primero es la acción principal. */
-  const quick = items => `<div class="qa4" role="list">${items.map((x, i) => `<button class="qa ${i === 0 ? 'pri' : ''}" role="listitem" data-go="${x[0]}" ${x[4] ? `data-q="${W.j(x[4])}"` : ''}><span class="qi">${ic(x[1])}</span><span class="col grow"><b>${x[2]}</b><small>${x[3]}</small></span>${ic('chevron-right', 'sm chev')}</button>`).join('')}</div>`;
+  const quick = items => `<div class="qa4${items.length === 5 ? ' qa-cinco' : ''}" role="group" aria-label="Accesos rápidos">${items.map((x, i) => `<button class="qa ${i === 0 ? 'pri' : ''}" data-go="${x[0]}" ${x[4] ? `data-q="${W.j(x[4])}"` : ''}><span class="qi">${ic(x[1])}</span><span class="col grow"><b>${x[2]}</b><small>${x[3]}</small></span>${ic('chevron-right', 'sm chev')}</button>`).join('')}</div>`;
 
   /* ---------- Bloques del contrato (Inicio de un contrato y detalle) ---------- */
   /* Un solo panel con tres zonas de la misma altura: así nada queda desalineado ni con espacio vacío. */
@@ -90,6 +90,7 @@
   };
   const ctBanners = ct => {
     const b = [];
+    const aviso = W.avisoCaso(ct); if (aviso) b.push(aviso);
     if (W.on('man-estado') && ct.circuit === 'maint' && ct.maint) b.push(c.banner({ kind: 'brand', icon: 'calendar-clock', title: 'Mantenimiento programado en tu circuito', body: `${ct.maint.when}, de ${ct.maint.from} a ${ct.maint.to}. Es un trabajo planificado, no una avería.` }));
     if (ct.outage && W.on('av-sector')) b.push(c.banner({ kind: 'bad', icon: 'zap-off', title: 'Hay una avería reportada en tu sector', body: 'Una brigada está trabajando. No necesitas reportarla otra vez.', acts: c.btn('Ver mis solicitudes', { go: 'servicios/solicitudes', q: { nic: ct.nic }, kind: 'sec', sm: true }) }));
     if (ct.type === 'prepago' && W.on('pre-info') && ct.balance < 1) b.push(c.banner({ kind: 'bad', icon: 'battery-low', title: 'Balance agotado', body: 'Recarga tu contrato para que se restablezca el servicio.', acts: c.btn('Recargar', { go: 'recargas', q: { nic: ct.nic }, sm: true }) }));
@@ -123,8 +124,9 @@
         <div><span>Contratos</span><b>${cts.length}</b><small>${onN} energizado${onN === 1 ? '' : 's'}</small></div>
       </section>
       ${quick([
-        ['pagos', 'credit-card', 'Pago rápido', pend ? `${pend} facturas · ${W.money(total)}` : 'No tienes facturas pendientes', { todo: 1 }],
+        ['pagos', 'credit-card', 'Pago rápido', pend ? `${pend} facturas · ${W.money(total).replace(' ', '\u00a0')}` : 'No tienes facturas pendientes', { todo: 1 }],
         ['recargas', 'zap', 'Realizar una recarga', W.on('pre-guardados') ? `${pre.length} contratos prepago` : 'Escribe el NIC y recarga'],
+        ['servicios/averia', 'zap-off', 'Reportar avería', 'Falta de energía o riesgo'],
         ['pagos/historial', 'history', 'Historial de pagos', 'Pagos de tus contratos'],
         ['servicios/solicitudes', 'clipboard-list', 'Mis solicitudes', open ? `${open} en proceso` : 'Ninguna en proceso']
       ])}
@@ -138,7 +140,7 @@
   function ctMini(ct) {
     const d = W.debt(ct), n = (ct.invoices || []).length, pre = ct.type === 'prepago' && W.on('pre-info'), x = W.circ(ct);
     return `<button class="cmini" data-go="contratos" data-q="${W.j({ nic: ct.nic })}" aria-label="${esc(ct.alias)}, contrato ${ct.nic}, ${x[0]}${d ? ', debe ' + W.money(d) : ', al día'}">
-      <span class="top">${c.bolt(ct)}<span class="col grow"><b>${ct.nic}</b><span class="al">${esc(ct.alias)}</span></span>${c.typePill(ct)}</span>
+      <span class="top">${c.bolt(ct)}<span class="col grow"><b>${ct.nic}</b><span class="alias-ct">${esc(ct.alias)}</span></span>${c.typePill(ct)}</span>
       <span class="bot">${pre ? `<b class="${ct.balance < 1 ? 'c-bad' : ''}">${W.fmt(ct.balance)} kWh</b><small>balance estimado</small>` : d ? `<b>${W.money(d)}</b><small>${n} factura${n > 1 ? 's' : ''} · vence el ${dueShort(ct.due)}</small>` : `${c.pill('Al día', 'p-ok')}<small>Sin facturas pendientes</small>`}</span>
     </button>`;
   }

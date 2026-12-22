@@ -22,7 +22,7 @@
         <div class="split"><div class="card stack">
           ${c.field({ label: 'Contrato afectado', value: ct ? `${esc(ct.alias)} - ${ct.nic}` : '', ph: 'Selecciona el contrato', a: 'avCt', lead: ct ? c.bolt(ct, true) : ic('file-text', 'sm c-t2'), hint: ct && W.on('av-sector') ? `Circuito ${ct.circuitCode[0]} · ${W.circ(ct)[0]}` : '' })}
           <div class="field"><span class="lbl">Motivo</span><div class="grid g2">${[['Falta de energía', 'zap-off', 'No hay luz en la casa o en el sector'], ['Riesgo de vida', 'siren', 'Cables caídos, fuego o postes dañados']].map(m => `<button class="opt ${p.motive === m[0] ? 'on' : ''}" data-a="avMot" data-v="${m[0]}"><span class="bolt sm ${m[0] === 'Riesgo de vida' ? '' : 'off'}" style="${m[0] === 'Riesgo de vida' ? 'background:var(--a-bad-soft);color:var(--a-bad)' : ''}">${ic(m[1])}</span><span class="col"><b>${m[0]}</b><small>${m[2]}</small></span></button>`).join('')}</div></div>
-          ${dup ? c.banner({ kind: 'bad', icon: 'users', title: 'Ya hay una avería reportada en tu sector', body: 'Reporte AV-204318 · brigada asignada · restablecimiento estimado en 2 horas. No necesitas reportarla otra vez.', acts: '' }) + `<div class="row wrap">${W.on('av-foto') ? c.btn('Avisarme cuando se resuelva', { a: 'avNotify', icon: 'bell', kind: 'sec' }) : ''}<button class="btn ter" data-a="avAnyway">Mi caso es diferente, reportar de todos modos</button></div>` : `
+          ${dup ? c.banner({ kind: 'bad', icon: 'users', title: 'Ya hay una avería reportada en tu sector', body: 'Reporte AV-204318 · brigada asignada · restablecimiento estimado en 2 horas. No necesitas reportarla otra vez.', acts: '' }) + `<div class="row wrap">${W.on('av-foto') ? c.btn('Avisarme cuando se resuelva', { a: 'avNotify', icon: 'bell', kind: 'sec' }) : ''}<button class="btn ter" data-a="avAnyway">Reportar otra avería</button></div>` : `
           ${c.field({ label: 'Submotivo', value: esc(p.sub || ''), ph: p.motive ? 'Selecciona el submotivo' : 'Primero elige un motivo', a: 'avSub', disabled: !p.motive })}
           ${p.motive === 'Riesgo de vida' ? c.banner({ kind: 'warn', icon: 'alert-triangle', title: 'Mantente alejado del área', body: 'No toques cables ni postes. Si hay peligro inmediato llama también al 809-683-9393 (24/7).' }) : ''}
           <div class="fgrid">${c.input({ id: 'av-tel', k: 'tel', label: 'Teléfono de contacto', value: p.tel == null ? D().user.phone : p.tel, mode: 'tel', ac: 'tel' })}${!W.on('av-foto') ? '' : `<div class="field"><span class="lbl">Foto (opcional)</span><button class="drop ${p.photo ? 'ok' : ''}" data-a="avPhoto">${ic(p.photo ? 'check-circle' : 'camera')}${p.photo ? 'foto_averia.jpg · 1.4 MB' : 'Adjuntar foto'}</button></div>`}</div>
@@ -50,28 +50,54 @@
   });
 
   /* ---------- Reclamación ---------- */
+  const A = window.Alertas;
   W.route('servicios/reclamo', {
     sec: 'servicios', title: 'Reclamación',
-    render(p) {
+    render(p, q) {
+      const caso = A.caso(D(), q.caso, W.on);
+      if (!p.step && caso) Object.assign(p, { step: 2, nic: caso.nic, type: A.tipo });
+      if (p.type === A.tipo && !A.habilitada(W.on)) Object.assign(p, { step: 1, type: '' });
       p.step = p.step || 1;
-      const ct = W.contract(p.nic) || W.contract(W.single() ? W.data.contracts[0].nic : '6100245') || W.data.contracts[0];
+      const ct = W.contract(p.nic || q.nic) || W.contract(W.single() ? W.data.contracts[0].nic : '6100245') || W.data.contracts[0];
+      const inspeccion = p.type === A.tipo;
       p.nic = ct.nic;
       let body = '';
-      if (p.step === 1) body = `<div class="stack">${c.field({ label: 'Contrato', value: `${esc(ct.alias)} - ${ct.nic}`, a: 'rcCt', lead: c.bolt(ct, true) })}<div class="field"><span class="lbl">Tipo de reclamación</span><div class="stack8">${D().catalogs.reclamos.map(r => `<button class="opt ${p.type === r.v ? 'on' : ''}" data-a="rcType" data-v="${r.v}"><span class="radio ${p.type === r.v ? 'on' : ''}"></span><span class="col"><b>${r.v}</b><small>${r.sub}</small></span></button>`).join('')}</div></div><div class="row" style="justify-content:flex-end">${c.btn('Continuar', { a: 'rcNext', disabled: !p.type })}</div></div>`;
-      if (p.step === 2) { p.inv = p.inv || {}; const invs = (ct.invoices && ct.invoices.length ? ct.invoices : [{ n: '61002450136', amount: 4120.10, dueShort: '24 sep', kind: 'Consumo' }]); body = `<div class="stack">${c.banner({ icon: 'info', title: 'Validamos tu contrato antes de continuar', body: 'Revisamos que no tenga otra reclamación abierta del mismo tipo y que las facturas estén dentro del plazo.' })}<div class="field"><span class="lbl">Facturas a reclamar</span><div class="stack8">${invs.map(i => `<button class="opt ${p.inv[i.n] ? 'on' : ''}" data-a="rcInv" data-n="${i.n}">${c.check(p.inv[i.n])}<span class="col grow"><b class="num">${i.n}</b><small>${i.kind} · vence ${i.dueShort}</small></span><b>${W.money(i.amount)}</b></button>`).join('')}</div></div><div class="card flat" style="background:var(--a-muted)"><div class="card-h"><b>Tu consumo de los últimos 12 meses</b><span class="t-sm">Promedio 357 kWh</span></div>${c.chart(ct.usage, D().months, {})}</div>${c.area({ id: 'rc-desc', k: 'desc', label: 'Describe tu reclamación', value: p.desc, ph: 'Cuéntanos qué notaste en la factura' })}<div class="row between">${c.btn('Atrás', { a: 'rcBack', kind: 'sec' })}${c.btn('Continuar', { a: 'rcNext', disabled: !Object.values(p.inv).some(Boolean) })}</div></div>`; }
+      if (p.step === 1) body = `<div class="stack">${c.field({ label: 'Contrato', value: `${esc(ct.alias)} - ${ct.nic}`, a: 'rcCt', lead: c.bolt(ct, true) })}<div class="field"><span class="lbl">Tipo de reclamación</span><div class="stack8">${D().catalogs.reclamos.filter(r => r.v !== A.tipo || (A.habilitada(W.on) && ct.type === 'pospago')).map(r => `<button class="opt ${p.type === r.v ? 'on' : ''}" data-a="rcType" data-v="${esc(r.v)}"><span class="radio ${p.type === r.v ? 'on' : ''}"></span><span class="col"><b>${esc(r.v)}</b><small>${esc(r.sub)}</small></span></button>`).join('')}</div></div><div class="row" style="justify-content:flex-end">${c.btn('Continuar', { a: 'rcNext', disabled: !p.type })}</div></div>`;
+      if (inspeccion && p.step === 2) {
+        const x = D().casos?.[ct.nic], abierta = A.inspeccion(D(), ct.nic);
+        body = '<div class="stack">' + c.kv([['Contrato', esc(A.identidad(ct))], ['Tipo', esc(p.type)]], 'left')
+          + (A.visible(x, W.on) ? '<p class="al-resumen">' + esc(A.resumen(x)) + '</p>' : '')
+          + '<div class="field"><span class="lbl">Facturas (opcional)</span>' + (ct.invoices || []).map(i =>
+            '<button class="opt" data-a="rcInv" data-n="' + esc(i.n) + '">' + c.check(p.inv?.[i.n]) + esc(i.n) + '</button>').join('') + '</div>'
+          + c.area({ id: 'rc-desc', k: 'desc', label: 'Comentario (opcional)', value: p.desc, ph: 'Cuéntanos qué notaste' })
+          + '<div class="row wrap between">' + c.btn('Atrás', { a: 'rcBack', kind: 'sec' })
+          + c.btn(abierta ? 'Ver mi reclamación' : 'Enviar reclamación', { a: 'rcSend' }) + '</div></div>';
+        p.inv ||= {};
+      } else if (p.step === 2) { p.inv = p.inv || {}; const invs = (ct.invoices && ct.invoices.length ? ct.invoices : [{ n: '61002450136', amount: 4120.10, dueShort: '24 sep', kind: 'Consumo' }]); body = `<div class="stack">${c.banner({ icon: 'info', title: 'Validamos tu contrato antes de continuar', body: 'Revisamos que no tenga otra reclamación abierta del mismo tipo y que las facturas estén dentro del plazo.' })}<div class="field"><span class="lbl">Facturas a reclamar</span><div class="stack8">${invs.map(i => `<button class="opt ${p.inv[i.n] ? 'on' : ''}" data-a="rcInv" data-n="${i.n}">${c.check(p.inv[i.n])}<span class="col grow"><b class="num">${i.n}</b><small>${i.kind} · vence ${i.dueShort}</small></span><b>${W.money(i.amount)}</b></button>`).join('')}</div></div><div class="card flat" style="background:var(--a-muted)"><div class="card-h"><b>Tu consumo de los últimos 12 meses</b><span class="t-sm">Promedio 357 kWh</span></div>${c.chart(ct.usage, D().months, {})}</div>${c.area({ id: 'rc-desc', k: 'desc', label: 'Describe tu reclamación', value: p.desc, ph: 'Cuéntanos qué notaste en la factura' })}<div class="row between">${c.btn('Atrás', { a: 'rcBack', kind: 'sec' })}${c.btn('Continuar', { a: 'rcNext', disabled: !Object.values(p.inv).some(Boolean) })}</div></div>`; }
       if (p.step === 3) body = `<div class="stack">${c.kv([['Contrato', `${esc(ct.alias)} - ${ct.nic}`], ['Tipo', esc(p.type)], ['Facturas', Object.keys(p.inv).filter(k => p.inv[k]).join(', ')]], 'left')}<div class="field"><span class="lbl">Documento de soporte (opcional)</span><button class="drop ${p.att ? 'ok' : ''}" data-a="rcAtt">${ic(p.att ? 'check-circle' : 'paperclip')}${p.att ? 'comprobante.pdf · 220 KB' : 'Adjuntar PDF, JPG o PNG (máx. 5 MB)'}</button></div>${c.banner({ kind: 'warn', icon: 'alert-triangle', title: 'Importante (Art. 446 del RLGE)', body: 'Si no abonas la parte no reclamada de la factura antes de su vencimiento, puede proceder la suspensión del servicio.' })}<button class="row" data-a="rcOk" style="gap:10px">${c.check(p.ok)}<span>Leí y acepto las condiciones de la reclamación</span></button><div class="row between">${c.btn('Atrás', { a: 'rcBack', kind: 'sec' })}${c.btn('Enviar reclamación', { a: 'rcSend', disabled: !p.ok, icon: 'send' })}</div></div>`;
-      return c.ph('Reclamación', 'Reclama una factura y sigue su avance en Mis solicitudes.') + `<div class="card" style="max-width:860px">${c.steps(p.step, ['Contrato y tipo', 'Facturas y detalle', 'Confirmar'])}${body}</div>`;
+      return c.ph('Reclamación', inspeccion ? 'Pide que revisemos tu medidor y tu caso de consumo.' : 'Reclama una factura y sigue su avance en Mis solicitudes.') + `<div class="card" style="max-width:860px">${inspeccion ? '' : c.steps(p.step, ['Contrato y tipo', 'Facturas y detalle', 'Confirmar'])}${body}</div>`;
     }
   });
   Object.assign(W.actions, {
-    rcCt() { W.pickContract({ value: W.p.nic, filter: x => x.type === 'pospago' || !W.on('pre-tipo') }, v => W.set({ nic: v })); },
+    rcCt() { W.pickContract({ value: W.p.nic, filter: x => x.type === 'pospago' || !W.on('pre-tipo') }, v => W.set({ nic: v, type: '', inv: {}, desc: '' })); },
     rcType(ds) { W.set({ type: ds.v }); },
     rcNext() { W.set({ step: W.p.step + 1 }); },
     rcBack() { W.set({ step: W.p.step - 1 }); },
     rcInv(ds) { W.p.inv[ds.n] = !W.p.inv[ds.n]; W.render(); },
     rcAtt() { W.set({ att: !W.p.att }); },
     rcOk() { W.set({ ok: !W.p.ok }); },
-    rcSend() { const p = W.p, ct = W.contract(p.nic); W.busy('Registrando la reclamación…', 1000).then(() => { const id = 'RE-13182026' + (10000 + Math.floor(Math.random() * 89999)); D().requests.reclamos.unshift({ id, nic: ct.nic, alias: ct.alias, motive: p.type, date: '14 oct 2026', status: 'Recibida', step: 1 }); done({ id, title: 'Reclamación registrada', text: 'La revisaremos en un plazo de hasta 10 días hábiles.', kind: 'reclamos' }); }); }
+    rcSend() {
+      const p = W.p, ct = W.contract(p.nic);
+      if (p.type === A.tipo) {
+        if (!A.habilitada(W.on) || ct.type !== 'pospago') return;
+        const r = A.inspeccion(D(), p.nic);
+        if (r) return W.actions.sgDet({ t: 'reclamos', i: D().requests.reclamos.indexOf(r) });
+        const id = 'RE-13182026' + Math.floor(10000 + Math.random() * 89999);
+        D().requests.reclamos.unshift(A.solicitud(D(), p.nic, id, p.desc, W.on, Object.keys(p.inv).filter(k => p.inv[k])));
+        done({ id, title: 'Reclamación registrada', text: 'Consulta el avance de la inspección en Mis solicitudes.', kind: 'reclamos' });
+        return;
+      }
+      W.busy('Registrando la reclamación…', 1000).then(() => { const id = 'RE-13182026' + (10000 + Math.floor(Math.random() * 89999)); D().requests.reclamos.unshift({ id, nic: ct.nic, alias: ct.alias, motive: p.type, date: '14 oct 2026', status: 'Recibida', step: 1 }); done({ id, title: 'Reclamación registrada', text: 'La revisaremos en un plazo de hasta 10 días hábiles.', kind: 'reclamos' }); }); }
   });
 
   /* ---------- Nuevo contrato ---------- */
@@ -106,7 +132,7 @@
     render(p, q) {
       const t = p.t || q.t || 'averias', R = D().requests;
       if (p.nic === undefined) p.nic = q.nic && W.contract(q.nic) ? q.nic : '';
-      const ct = p.nic && W.contract(p.nic), mine = x => !ct || x.nic === ct.nic;
+      const ct = p.nic && W.contract(p.nic), mine = x => (!ct || x.nic === ct.nic) && (!x.inspeccion || A.habilitada(W.on));
       const list = R[t].map((x, i) => ({ x, i })).filter(r => mine(r.x)), st = hasState(t), mot = st ? 'Motivo' : 'Tipo y causa';
       return c.ph('Mis solicitudes', W.on('av-linea') ? 'Averías, reclamaciones y solicitudes en un solo lugar, con el estado de cada una.' : 'Averías, reclamaciones y solicitudes en un solo lugar.', `${c.btn('Reportar avería', { go: 'servicios/averia', q: ct ? { nic: ct.nic } : null, icon: 'zap-off', kind: 'sec' })}${c.btn('Reclamación', { go: 'servicios/reclamo', q: ct ? { nic: ct.nic } : null, icon: 'alert-circle', kind: 'sec' })}`) + `
         ${W.single() ? '' : `<div class="filters">${c.field({ label: 'Contrato', value: ct ? `${esc(ct.alias)} - ${ct.nic}` : 'Todos los contratos', a: 'sgCt', lead: ct ? c.bolt(ct, true) : ic('layers', 'sm c-t2') })}</div>`}
@@ -119,7 +145,7 @@
     sgT(ds) { W.set({ t: ds.v }); },
     sgDet(ds) { const x = D().requests[ds.t][+ds.i], st = STEPS[ds.t];
       if (!hasState(ds.t)) { W.sheet({ title: x.id, sub: `${esc(x.motive)} · ${esc(x.alias)}`, body: `<div class="stack">${c.kv([['Número', `<span class="num">${x.id}</span>`], ['Tipo', esc(x.motive)], ['Causa', esc(x.sub)], ['Contrato', `${esc(x.alias)} · ${x.nic}`]])}</div>`, foot: '<button class="btn sec" data-a="closeSheet">Cerrar</button>' }); return; }
-      W.sheet({ title: x.id, sub: `${esc(x.motive)} · ${esc(x.alias)}`, body: `<div class="stack">${c.tl(st.map((s, i) => ({ t: s, d: i < x.step ? (i === 0 ? x.date : 'Actualizado') : i === x.step ? 'Siguiente paso' : '', done: i < x.step, cur: i === x.step })))}${W.on('av-push') ? c.banner({ icon: 'bell', title: 'Te avisamos de cada cambio', body: 'Por correo y por notificación en la app.' }) : ''}</div>`, foot: `<button class="btn sec" data-a="closeSheet">Cerrar</button>` }); }
+      W.sheet({ title: x.id, sub: `${esc(x.motive)} · ${esc(x.alias)}`, body: `<div class="stack">${x.inspeccion ? '<p class="al-resumen">' + esc([x.resumen, x.facturas?.length && 'Facturas: ' + x.facturas.join(', '), x.comentario].filter(Boolean).join('\n')) + '</p>' : ''}${c.tl(st.map((s, i) => ({ t: s, d: i < x.step ? (i === 0 ? x.date : 'Actualizado') : i === x.step ? 'Siguiente paso' : '', done: i < x.step, cur: i === x.step })))}${W.on('av-push') ? c.banner({ icon: 'bell', title: 'Te avisamos de cada cambio', body: 'Por correo y por notificación en la app.' }) : ''}</div>`, foot: `<button class="btn sec" data-a="closeSheet">Cerrar</button>` }); }
   });
   W.tours.tracking = () => { W.s.logged = true; W.go('servicios/solicitudes'); setTimeout(() => { if (W.data.requests.averias.length) W.actions.sgDet({ t: 'averias', i: '0' }); }, 120); };
 
@@ -140,7 +166,7 @@
       const ct = W.contract(p.nic);
       return c.ph('Consumo', 'Consumo mensual de cada contrato y, si el contrato es telemedido, su consumo diario.') + `
         <div class="filters">${c.field({ label: 'Contrato', value: `${esc(ct.alias)} - ${ct.nic}`, a: 'csCt', lead: c.bolt(ct, true), hint: ct.tele ? 'Contrato telemedido' : 'Este contrato no tiene medición diaria' })}</div>
-        ${W.chartCard(p, ct)}${W.teleCard(p, ct)}`;
+        ${W.avisoCaso(ct)}${W.chartCard(p, ct)}${W.teleCard(p, ct)}`;
     }
   });
   Object.assign(W.actions, {

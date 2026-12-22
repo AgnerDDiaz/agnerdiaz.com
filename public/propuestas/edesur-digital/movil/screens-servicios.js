@@ -65,7 +65,7 @@
       return `${c.topTitle(p.kind === 'averias' ? 'Avería' : p.kind === 'reclamos' ? 'Reclamación' : 'Solicitud', { back: false })}<div class="m-body has-foot m-done">
         <span class="m-donecheck">${ic('check')}</span><div class="m-doneh">${esc(p.title)}</div><p class="t-body">${esc(p.text)}</p>
         <div class="m-card stack" style="width:100%;text-align:left"><div class="row between"><b class="t-h3 num">${esc(p.id)}</b>${hasState(p.kind) ? c.pill('Recibida', 'p-navy') : '<span class="t-sm">Número de seguimiento</span>'}</div>
-          ${hasState(p.kind) ? E.timeline(p.kind, 1) : ''}</div></div>
+          ${hasState(p.kind) ? E.timeline(p.inspeccion ? 'inspeccion' : p.kind, 1) : ''}</div></div>
         <div class="m-foot flat"><button class="m-btn sec" data-a="rdTrack">Ver seguimiento</button><button class="m-btn pri" data-a="rdDone">Volver a servicios</button></div>`;
     },
     actions: {
@@ -73,31 +73,38 @@
       rdDone(app) { app.goTab('servicios'); }
     }
   };
-  E.timeline = (kind, step) => {
-    const L = kind === 'averias' ? [['Recibida', 'Hoy, 8:52 p.m.'], ['Brigada asignada', 'Equipo de la zona'], ['En reparación', 'Trabajando en el sector'], ['Resuelta', 'Te avisaremos']]
+  E.timeline = (kind, step, items) => {
+    const L = items ? items.map(row => row.map(esc)) : kind === 'averias' ? [['Recibida', 'Hoy, 8:52 p.m.'], ['Brigada asignada', 'Equipo de la zona'], ['En reparación', 'Trabajando en el sector'], ['Resuelta', 'Te avisaremos']]
+      : kind === 'inspeccion' ? [['Recibida', 'Hoy'], ['En revisión', 'Área comercial'], ['En proceso', 'Revisión del consumo'], ['Resuelta', 'Resultado de la revisión']]
       : kind === 'reclamos' ? [['Recibida', 'Hoy'], ['En revisión', 'Área comercial'], ['En proceso', 'Análisis de la factura'], ['Resuelta', 'Respuesta por la app y correo']]
         : [['Recibida', 'Hoy'], ['Validación de documentos', '1 a 2 días'], ['Inspección', 'Visita técnica'], ['Aprobada', 'Instalación del servicio']];
     return `<div class="m-tl">${L.map((l, i) => `<div class="${i + 1 < step ? 'done' : i + 1 === step ? 'cur done' : ''}"><i>${i + 1 <= step ? ic('check') : ''}</i><span class="col"><b>${l[0]}</b><small>${l[1]}</small></span></div>`).join('')}</div>`;
   };
 
   /* ---------- Reclamación ---------- */
+  const tipos = app => app.data.catalogs.reclamos.filter(t => t.v !== Alertas.tipo || Alertas.habilitada(E.on));
   S.reclamo = {
     render(app, p) {
       const ct = p.nic && E.contract(app, p.nic);
-      const t = p.type && app.data.catalogs.reclamos.find(x => x.v === p.type);
+      const inspeccion = p.type === Alertas.tipo && Alertas.habilitada(E.on);
+      if (p.type === Alertas.tipo && !inspeccion) p.type = '';
+      const caso = inspeccion && app.data.casos?.[p.nic];
+      const abierta = inspeccion && Alertas.inspeccion(app.data, p.nic);
+      const t = p.type && tipos(app).find(x => x.v === p.type);
       const invs = ct ? (ct.invoices || []).concat([{ n: ct.nic + '0136', amount: 4598.15, issued: '24 ago', dueShort: '24 sep', kind: 'Pagada' }]) : [];
       return `${c.topTitle('Crear reclamación')}<div class="m-body has-foot">
         ${c.field({ label: 'Contrato (NIC)', value: ct ? `${esc(ct.alias)} (${ct.nic})` : '', ph: 'Selecciona el contrato', a: 'reContract', lead: ct ? c.bolt(ct, true) : '' })}
         ${c.field({ label: 'Tipo de reclamación', value: esc(p.type || ''), ph: 'Selecciona un tipo', a: 'reType' })}
         ${t ? `<div class="m-banner navy">${ic('file-text')}<span class="col"><b>Descripción del reclamo</b><p>${esc(t.sub)}</p></span></div>` : `<span class="m-hint">${ic('info')}Elige el tipo de reclamación que concuerde con tu necesidad.</span>`}
-        ${c.field({ label: 'Facturas reclamadas', value: (p.invs || []).length ? `${p.invs.length} factura${p.invs.length > 1 ? 's' : ''} seleccionada${p.invs.length > 1 ? 's' : ''}` : '', ph: 'Selecciona las facturas', a: 'reInvs', disabled: !ct })}
-        <div class="m-field"><span class="m-label">Comentario</span><label class="m-inp area"><textarea id="re-note" data-in="field" data-k="note" placeholder="Cuéntanos qué pasó">${esc(p.note || '')}</textarea></label></div>
+        ${Alertas.visible(caso, E.on) ? '<p class="t-body al-resumen">' + esc(Alertas.resumen(caso)) + '</p>' : ''}
+        ${c.field({ label: inspeccion ? 'Facturas (opcional)' : 'Facturas reclamadas', value: (p.invs || []).length ? `${p.invs.length} factura${p.invs.length > 1 ? 's' : ''} seleccionada${p.invs.length > 1 ? 's' : ''}` : '', ph: 'Selecciona las facturas', a: 'reInvs', disabled: !ct })}
+        <div class="m-field"><span class="m-label">Comentario${inspeccion ? ' (opcional)' : ''}</span><label class="m-inp area"><textarea id="re-note" data-in="field" data-k="note" placeholder="Cuéntanos qué pasó">${esc(p.note || '')}</textarea></label></div>
         <button class="m-inp" data-a="reDoc" style="border-style:dashed!important">${ic(p.doc ? 'check-circle' : 'paperclip')}<span class="grow ${p.doc ? '' : 'ph'}">${p.doc ? 'evidencia.pdf · 380 KB' : 'Adjuntar documento (opcional)'}</span></button>
-      </div><div class="m-foot flat"><button class="m-btn pri" data-a="reSend" ${ct && p.type && (p.invs || []).length ? '' : 'disabled'}>Enviar reclamación</button></div>`;
+      </div><div class="m-foot flat"><button class="m-btn pri" data-a="reSend" ${ct && p.type && (inspeccion || (p.invs || []).length) ? '' : 'disabled'}>${abierta ? 'Ver mi reclamación' : 'Enviar reclamación'}</button></div>`;
     },
     actions: {
       reContract(app) { E.pickContract(app, { filter: x => x.type === 'pospago', value: app.cur.p.nic, noAdd: true }, v => app.set({ nic: v, invs: [] })); },
-      reType(app) { app.sheet('pick', { title: 'Tipo de reclamación', sub: 'Elige el que concuerde con tu caso', value: app.cur.p.type, tall: true, items: app.data.catalogs.reclamos }, v => app.set({ type: v })); },
+      reType(app) { app.sheet('pick', { title: 'Tipo de reclamación', sub: 'Elige el que concuerde con tu caso', value: app.cur.p.type, tall: true, items: tipos(app) }, v => app.set({ type: v })); },
       reInvs(app) {
         const p = app.cur.p, ct = E.contract(app, p.nic);
         const invs = (ct.invoices || []).concat([{ n: ct.nic + '0136', amount: 4598.15, issued: '24 ago', dueShort: '24 sep', kind: 'Pagada' }]);
@@ -106,10 +113,14 @@
       reDoc(app) { app.set({ doc: !app.cur.p.doc }); },
       reSend(app) {
         const p = app.cur.p, ct = E.contract(app, p.nic);
+        const inspeccion = p.type === Alertas.tipo && Alertas.habilitada(E.on);
+        if (!ct || !tipos(app).some(t => t.v === p.type) || (!inspeccion && !p.invs?.length)) return;
+        const abierta = inspeccion && Alertas.inspeccion(app.data, p.nic);
+        if (abierta) return app.go('trackingDetail', { kind: 'reclamos', i: app.data.requests.reclamos.indexOf(abierta) });
         app.busy('Enviando reclamación…', 1100).then(() => {
           const id = 'RE-13182026' + String(Math.floor(Math.random() * 9000) + 1000);
-          app.data.requests.reclamos.unshift({ id, nic: ct.nic, alias: ct.alias, motive: p.type, date: '14 oct 2026', status: 'Recibida', step: 1 });
-          app.replace('requestDone', { kind: 'reclamos', id, title: 'Reclamación enviada', text: 'El área comercial revisará tu caso y te responderá por la app y por correo.' });
+          app.data.requests.reclamos.unshift(inspeccion ? Alertas.solicitud(app.data, p.nic, id, p.note, E.on, p.invs) : { id, nic: ct.nic, alias: ct.alias, motive: p.type, date: '14 oct 2026', status: 'Recibida', step: 1 });
+          app.replace('requestDone', { kind: 'reclamos', id, inspeccion, title: 'Reclamación enviada', text: 'El área comercial revisará tu caso y te responderá por la app y por correo.' });
         });
       }
     }
@@ -189,22 +200,23 @@
   const STK = s => s === 'Resuelta' || s === 'Aprobada' ? 'p-ok' : s === 'Pendiente' ? 'p-warn' : s === 'Recibida' ? 'p-navy' : 'p-brand';
   S.tracking = {
     render(app, p) {
-      const tab = p.tab || 'averias', list = app.data.requests[tab], st = hasState(tab);
+      const tab = p.tab || 'averias', list = app.data.requests[tab].filter(r => !r.inspeccion || Alertas.habilitada(E.on)), st = hasState(tab);
       return `${c.topTitle('Seguimiento')}<div class="m-body">
         ${c.seg([['averias', 'Averías'], ['reclamos', 'Reclamos'], ['solicitudes', 'Solicitudes']], tab, 'seg', 'tab')}
-        ${list.map((r, i) => `<button class="m-row" data-a="go" data-to="trackingDetail" data-p="${E.j({ kind: tab, i })}" style="align-items:flex-start"><span class="col"><b class="num">${esc(r.id)}</b><small>${esc(r.alias)}${r.nic !== '—' ? ' · ' + r.nic : ''}</small><small>${esc(r.motive)}${r.sub ? ' · ' + esc(r.sub) : ''}</small>${st ? `<small class="c-t3">${esc(r.date)}</small>` : ''}</span><span class="amt">${st ? c.pill(r.status, STK(r.status)) : ''}${ic('chevron-right', 'c-t3')}</span></button>`).join('') || c.empty('inbox', 'No tienes registros aquí')}
+        ${list.map((r, i) => `<button class="m-row" data-a="go" data-to="trackingDetail" data-p="${E.j({ kind: tab, i: app.data.requests[tab].indexOf(r) })}" style="align-items:flex-start"><span class="col"><b class="num">${esc(r.id)}</b><small>${esc(r.alias)}${r.nic !== '—' ? ' · ' + r.nic : ''}</small><small>${esc(r.motive)}${r.sub ? ' · ' + esc(r.sub) : ''}</small>${st ? `<small class="c-t3">${esc(r.date)}</small>` : ''}</span><span class="amt">${st ? c.pill(r.status, STK(r.status)) : ''}${ic('chevron-right', 'c-t3')}</span></button>`).join('') || c.empty('inbox', 'No tienes registros aquí')}
       </div>`;
     }
   };
   S.trackingDetail = {
     render(app, p) {
       const r = app.data.requests[p.kind][p.i], st = hasState(p.kind);
-      if (!r) return `${c.topTitle('Solicitudes')}<div class="m-body">${c.empty('inbox', 'No tienes solicitudes de este tipo')}</div>`;
+      if (!r || (r.inspeccion && !Alertas.habilitada(E.on))) return `${c.topTitle('Solicitudes')}<div class="m-body">${c.empty('inbox', 'No tienes solicitudes de este tipo')}</div>`;
       return `${c.topTitle(p.kind === 'averias' ? 'Detalle de avería' : p.kind === 'reclamos' ? 'Detalle de reclamación' : 'Detalle de solicitud')}<div class="m-body">
         <div class="m-card stack"><div class="row between"><b class="t-h3 num">${esc(r.id)}</b>${st ? c.pill(r.status, STK(r.status)) : ''}</div>
           ${c.kv(st ? [['Contrato', r.nic], ['Fecha', esc(r.date)], ['Motivo', esc(r.motive), 1]].concat(r.sub ? [['Submotivo', esc(r.sub), 1]] : []).concat([['Alias', esc(r.alias), 1]])
             : [['Contrato', r.nic], ['Tipo', esc(r.motive), 1], ['Causa', esc(r.sub), 1], ['Alias', esc(r.alias), 1]])}</div>
-        ${st ? `<div class="m-card stack"><b class="t-h3">Estado</b>${E.timeline(p.kind, r.step)}</div>` : ''}
+        ${r.inspeccion ? '<div class="m-card stack al-resumen"><b>Detalle del caso</b>' + esc([r.resumen, r.facturas?.length && 'Facturas: ' + r.facturas.join(', '), r.comentario].filter(Boolean).join('\n')) + '</div>' : ''}
+        ${st ? `<div class="m-card stack"><b class="t-h3">Estado</b>${E.timeline(r.inspeccion ? 'inspeccion' : p.kind, r.step)}</div>` : ''}
         ${r.status !== 'Resuelta' && E.on('av-push') ? `<div class="m-card row between"><span class="col"><b class="t-sub">Avisarme de cada cambio</b><span class="t-sm">Por notificación en la app</span></span><button class="m-toggle ${p.notify === false ? '' : 'on'}" data-a="tdNotify" aria-label="Avisarme"></button></div>` : ''}
       </div>`;
     },
@@ -215,7 +227,7 @@
   S.consumption = {
     render(app, p) {
       const ct = E.contract(app, p.nic || '6100245');
-      const mode = p.mode || 'mensual';
+      const mode = ct.tele ? p.mode || 'mensual' : 'mensual';
       let body = '';
       if (mode === 'mensual') {
         body = `${E.usageCard(app, ct, p)}
@@ -233,7 +245,7 @@
       }
       return `${c.topTitle('Consultar consumo')}<div class="m-body">
         ${c.field({ label: 'Contrato', value: `${esc(ct.alias)} - ${ct.nic}`, a: 'cContract', lead: c.bolt(ct, true) })}
-        ${c.seg([['mensual', 'Consumo mensual'], ['tele', 'Teleconsumo']], mode, 'seg', 'mode')}${body}</div>`;
+        ${E.avisoCaso(app, ct)}${ct.tele ? c.seg([['mensual', 'Consumo mensual'], ['tele', 'Teleconsumo']], mode, 'seg', 'mode') : ''}${body}</div>`;
     },
     actions: {
       cContract(app) { E.pickContract(app, { value: app.cur.p.nic || '6100245', noAdd: true }, v => app.set({ nic: v })); },

@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
 <title>Edesur Digital 2.0 · App y Web por fases</title>
 <meta name="description" content="Prototipo funcional: la app móvil y la Oficina Virtual web, lado a lado, con las mismas funciones organizadas por fases. Datos ficticios.">
 <link rel="icon" href="web/img/app-icon.png">
@@ -13,6 +12,8 @@
 <link rel="stylesheet" href="comparativo.css">
 <!-- fases.js va en el head: así existe antes de que los iframes de la app y la web lo busquen en la página padre -->
 <script src="fases.js"></script>
+<script src="alertas.js"></script>
+<script src="alertas-casos.js"></script>
 </head>
 <body>
 <div id="sprite" aria-hidden="true"></div>
@@ -35,6 +36,7 @@
   <div class="c-seg" id="fbDev" role="group" aria-label="Prototipo"></div>
   <nav class="c-steps" id="fbPh" aria-label="Fase"></nav>
   <div id="fbWs"></div>
+  <div id="fbAlertas"></div>
   <div class="c-seg" id="fbCts" role="group" aria-label="Contratos de la cuenta"></div>
   <button class="c-btn icon" id="fbTheme" aria-label="Cambiar tema" title="Cambiar tema"></button>
   <button class="c-btn" id="fbExit" title="Volver al comparativo (Esc)"><svg class="ic"><use href="#i-minimize"/></svg><span>Salir</span></button>

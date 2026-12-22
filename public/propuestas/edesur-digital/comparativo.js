@@ -154,6 +154,28 @@
   const step = d => { const list = visible(); const i = list.findIndex(f => f.id === S.sel); const nx = list[(i + d + list.length) % list.length]; if (nx) select(nx.id); };
 
   /* ---------- herramientas: vista, mantenimiento y avisos ---------- */
+  let nicAlerta = '6100245';
+  const controles = () => {
+    const mensual = nicAlerta === '6100536' && S.cts === 'varios';
+    const grupo = S.cts === 'uno' ? '' : '<select class="c-btn sm" aria-label="Contrato de las alertas" data-al-nic><option value="6100245">Casa de campo</option><option value="6100536" ' + (mensual ? 'selected' : '') + '>Casa Alcarrizo</option></select>';
+    return grupo + Alertas.opciones.map(([v, t]) =>
+      (v === 'bajo' ? '<b>' + (mensual ? 'Próxima lectura' : 'Resultado a los 7 días') + '</b>' : '') +
+      '<button class="c-btn sm" data-alerta="' + v + '">' + esc(t) + '</button>').join('');
+  };
+  document.addEventListener('change', e => {
+    if (!e.target.matches('[data-al-nic]')) return;
+    nicAlerta = e.target.value;
+    drawTools(); if (S.big) drawBar();
+  });
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-alerta]');
+    if (!e.target.closest('#fbAlertas') || b) $('#fbAlertas details')?.removeAttribute('open');
+    if (!b) return;
+    const accion = b.dataset.alerta, fase = Alertas.fase(accion, FA);
+    if (fase !== FA.phase) { FA.setPhase(fase); drawAll(); }
+    if (S.maint !== 'open') { S.maint = 'open'; each(p => p.maint('open')); drawTools(); }
+    each(p => p.push(accion, S.cts === 'uno' ? '6100245' : nicAlerta));
+  });
   const drawTools = () => {
     const pushOk = k => k === 'invoice' || FA.on('av-push');
     const views = isSmall() ? [['app', 'App'], ['web', 'Web']] : [['both', 'App y web'], ['app', 'Solo app'], ['web', 'Solo web']];
@@ -161,7 +183,8 @@
       <div class="grp"><span>Pantalla web</span>${wsizeSel('wsizeT')}</div>
       <div class="grp"><span>Vista</span>${views.map(v => `<button class="c-btn sm ${S.view === v[0] ? 'on' : ''}" data-view="${v[0]}" aria-pressed="${S.view === v[0]}">${v[1]}</button>`).join('')}</div>
       <div class="grp"><span>Mantenimiento</span>${[['open', 'Normal'], ['notice', 'Aviso programado'], ['pagos', 'Módulo Pagos'], ['global', 'Global']].map(x => `<button class="c-btn sm ${S.maint === x[0] ? 'on' : ''}" data-maint="${x[0]}" aria-pressed="${S.maint === x[0]}">${x[1]}</button>`).join('')}</div>
-      <div class="grp"><span>Avisos</span>${[['invoice', 'Factura emitida'], ['outage', 'Avería en el sector'], ['recharge', 'Recarga acreditada'], ['maint', 'Mantenimiento en la zona']].map(x => `<button class="c-btn sm" data-push="${x[0]}" ${pushOk(x[0]) ? '' : `disabled title="Llega en la ${esc(P(FA.phaseOf('av-push')).name.toLowerCase())}"`}>${x[1]}</button>`).join('')}</div>`;
+      <div class="grp"><span>Avisos</span>${[['invoice', 'Factura emitida'], ['outage', 'Avería en el sector'], ['recharge', 'Recarga acreditada'], ['maint', 'Mantenimiento en la zona']].map(x => `<button class="c-btn sm" data-push="${x[0]}" ${pushOk(x[0]) ? '' : `disabled title="Llega en la ${esc(P(FA.phaseOf('av-push')).name.toLowerCase())}"`}>${x[1]}</button>`).join('')}</div>
+      <div class="grp"><span>Alertas de consumo</span>${controles()}</div>`;
   };
   $('#tools').addEventListener('click', e => {
     const v = e.target.closest('[data-view]'); if (v) { S.view = v.dataset.view; drawTools(); fit(); return; }
@@ -175,6 +198,7 @@
   const link = (d, n) => location.href.split(/[?#]/)[0] + `?ver=${d}&fase=${n}`;
   const setUrl = () => { try { history.replaceState(null, '', S.big ? `?ver=${S.big}&fase=${FA.phase}${S.cts === 'uno' ? '&contratos=1' : ''}${S.big === 'web' && S.wsize !== 'auto' ? '&pantalla=' + S.wsize : ''}` : location.pathname); } catch (e) { /* sin historial */ } };
   const drawBar = () => {
+    $('#fbAlertas').innerHTML = '<details><summary class="c-btn" aria-label="Alertas de consumo" title="Alertas de consumo">' + ic('bell') + '<span>Alertas</span></summary><div class="c-al-menu"><strong>Alertas de consumo</strong>' + controles() + '</div></details>';
     $('#fbDev').innerHTML = DEVS.map(d => `<button class="${S.big === d[0] ? 'on' : ''}" data-bdev="${d[0]}" aria-pressed="${S.big === d[0]}">${ic(d[1])}<span class="l">${d[2]}</span><span class="s">${d[3]}</span></button>`).join('');
     $('#fbPh').innerHTML = steps();
     $('#fbTheme').innerHTML = ic(S.theme === 'dark' ? 'sun' : 'moon');
