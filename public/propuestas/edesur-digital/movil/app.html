@@ -84,6 +84,7 @@
       const n = PUSH[kind]; if (!n) return;
       app.push({ kind: n.kind, icon: n.icon, title: n.title, body: n.body, nic: n.nic, onTap: a => a.goTab('inicio', 'notifications') });
     },
+    openAlert(nic) { const x = app.data.casos?.[nic]; if (x) app.goTab('servicios', 'alerta', { id: x.id }); },
     theme(t) { app.s.prefs.theme = t; E.onTheme(t); },
     /* Cuenta con un solo contrato o con varios (igual que la web) */
     contracts(mode) { app.el.push.innerHTML = ''; E.contractsMode = mode === 'uno' ? 'uno' : 'varios'; app.data = E.applyContracts(E.clone(window.EDS_DATA)); app.closeSheet(true); app.closeModal(); if (!app.s.logged) app.login(); app.goTab('inicio'); }

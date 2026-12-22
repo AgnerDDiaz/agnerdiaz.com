@@ -221,6 +221,7 @@
     $('#pilotCts').innerHTML = [['uno', 'Uno'], ['varios', 'Varios']].map(x => `<button class="${S.cts === x[0] ? 'on' : ''}" data-pcts="${x[0]}">${x[1]}</button>`).join('');
     const push = [['invoice', 'Factura'], ['outage', 'Avería'], ['recharge', 'Recarga'], ['maint', 'Mantenimiento']];
     $('#pilotPush').innerHTML = push.map(x => `<button data-ppush="${x[0]}" ${x[0] !== 'invoice' && !FA.on('av-push') ? 'disabled title="Disponible en la fase de avisos"' : ''}>${x[1]}</button>`).join('');
+    $('#pilotAlerts').innerHTML = '<button data-alerta="usage">1 · Me llegó un consumo alto</button><button data-alerta="tariff">1 · Me llegó cambio de tarifa</button><button data-alerta="bajo">2 · Después de 7 días: bajó</button><button data-alerta="estable">2 · Después de 7 días: se mantuvo</button><button data-alerta="aumento">2 · Después de 7 días: aumentó</button><button data-alert-open>3 · Abrir caso para reportarlo</button><button data-alerta="reset">Reiniciar flujo</button>';
     $('#pilotTheme').innerHTML = ic(S.theme === 'dark' ? 'sun' : 'moon') + `<span>${S.theme === 'dark' ? 'Modo claro' : 'Modo oscuro'}</span>`;
   };
   const openBig = (d, n, full) => {
@@ -265,9 +266,9 @@
   document.addEventListener('touchend', () => { swipeStart = null; }, { passive: true });
   const pilotDrag = { on: false, moved: false, x: 0, y: 0, left: 0, top: 0 };
   $('#pilotToggle').addEventListener('pointerdown', e => { pilotDrag.on = true; pilotDrag.moved = false; pilotDrag.x = e.clientX; pilotDrag.y = e.clientY; const r = $('#pilot').getBoundingClientRect(); pilotDrag.left = r.left; pilotDrag.top = r.top; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ } });
-  $('#pilotToggle').addEventListener('pointermove', e => { if (!pilotDrag.on) return; if (Math.abs(e.clientX - pilotDrag.x) + Math.abs(e.clientY - pilotDrag.y) > 8) pilotDrag.moved = true; if (!pilotDrag.moved) return; const x = Math.max(8, Math.min(window.innerWidth - 62, pilotDrag.left + e.clientX - pilotDrag.x)); const y = Math.max(8, Math.min(window.innerHeight - 62, pilotDrag.top + e.clientY - pilotDrag.y)); $('#pilot').style.left = x + 'px'; $('#pilot').style.top = y + 'px'; $('#pilot').style.right = 'auto'; $('#pilot').style.bottom = 'auto'; });
+  $('#pilotToggle').addEventListener('pointermove', e => { if (!pilotDrag.on) return; if (Math.abs(e.clientX - pilotDrag.x) + Math.abs(e.clientY - pilotDrag.y) > 8) pilotDrag.moved = true; if (!pilotDrag.moved) return; const x = Math.max(8, Math.min(window.innerWidth - 62, pilotDrag.left + e.clientX - pilotDrag.x)); const y = Math.max(8, Math.min(window.innerHeight - 62, pilotDrag.top + e.clientY - pilotDrag.y)); $('#pilot').style.left = x + 'px'; $('#pilot').style.top = y + 'px'; $('#pilot').style.right = 'auto'; $('#pilot').style.bottom = 'auto'; $('#pilot').classList.toggle('left', x < window.innerWidth / 2); });
   $('#pilotToggle').addEventListener('pointerup', () => { pilotDrag.on = false; });
-  $('#pilotToggle').addEventListener('click', () => { if (pilotDrag.moved) { pilotDrag.moved = false; return; } const open = $('#pilotPanel').hidden; $('#pilotPanel').hidden = !open; $('#pilotToggle').setAttribute('aria-expanded', String(open)); });
+  $('#pilotToggle').addEventListener('click', () => { if (pilotDrag.moved) { pilotDrag.moved = false; return; } const open = $('#pilotPanel').hidden; $('#pilot').classList.toggle('left', $('#pilotToggle').getBoundingClientRect().left < window.innerWidth / 2); $('#pilotPanel').hidden = !open; $('#pilotToggle').setAttribute('aria-expanded', String(open)); });
   $('#pilotClose').addEventListener('click', () => { $('#pilotPanel').hidden = true; $('#pilotToggle').setAttribute('aria-expanded', 'false'); $('#pilotToggle').focus(); });
   const closeInstall = () => { $('#installHelp').hidden = true; };
   $('#pilotInstall').addEventListener('click', () => { $('#installHelp').hidden = false; closeLauncher(true); });
@@ -279,6 +280,7 @@
     const p = e.target.closest('[data-pph]'); if (p) { setPhase(+p.dataset.pph); drawBar(); return; }
     const c = e.target.closest('[data-pcts]'); if (c) { S.cts = c.dataset.pcts; store.set('cts', S.cts); each(x => x.contracts && x.contracts(S.cts)); drawBar(); drawTools(); goto(); return; }
     const n = e.target.closest('[data-ppush]'); if (n && !n.disabled) { if (S.maint === 'global') { S.maint = 'open'; each(x => x.maint('open')); } each(x => x.push(n.dataset.ppush)); return; }
+    if (e.target.closest('[data-alert-open]')) { each(x => x.openAlert && x.openAlert(S.cts === 'uno' ? '6100245' : nicAlerta)); return; }
     if (e.target.closest('#pilotTheme')) { toggleTheme(); drawBar(); return; }
     if (e.target.closest('#pilotExit')) closeBig();
   });

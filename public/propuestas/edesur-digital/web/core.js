@@ -492,6 +492,7 @@
     contracts(mode) { W.setContracts(mode === 'uno' ? 'uno' : 'varios'); W.closeSheet(); W.p = {}; W.s.bal = {}; W.render(); },
     tele(on) { W.s.tele = !!on; W.setContracts(W.s.cts); W.p = {}; W.render(); },
     push(kind, nic) { W.pushDemo(kind, nic); },
+    openAlert(nic) { const x = W.data.casos?.[nic]; if (x) W.go('servicios/alerta', { id: x.id }); },
     theme(t) { W.s.theme = t; W.applyTheme(); W.render(); }
   };
 
