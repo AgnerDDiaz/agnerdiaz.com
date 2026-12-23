@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Oficina Virtual Edesur</title>
+<title>Edesur Digital · App móvil</title>
+<style>html{display:none}</style>
+<script>
+  const mobileURL = new URL('../', location.href);
+  mobileURL.search = location.search;
+  mobileURL.searchParams.set('ver', 'app');
+  location.replace(mobileURL.href);
+</script>
+<noscript><meta http-equiv="refresh" content="0;url=../?ver=app"></noscript>
 <meta name="description" content="Prototipo de la Oficina Virtual 2.0 de Edesur Dominicana: misma experiencia y marca que la app móvil. Datos ficticios.">
 <link rel="icon" href="img/app-icon.png">
 <link rel="apple-touch-icon" href="img/app-icon.png">

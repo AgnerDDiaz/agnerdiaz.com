@@ -5,7 +5,7 @@
   'use strict';
   const PHASES = [
     { n: 1, name: 'Fase 1', title: 'Base renovada', color: '#CA5002',
-      desc: 'Todo lo que hoy tienen la app y la Oficina Virtual, rediseñado e igual en los dos canales. Se suman el modo mantenimiento y avisos sencillos calculados en el frontend. Sin cambios de backend.',
+      desc: 'Rediseño de las funciones actuales de la app. Se suman el modo mantenimiento y avisos sencillos calculados en el frontend. Sin cambios de backend.',
       dep: 'Sin cambios de backend' },
     { n: 2, name: 'Fase 2', title: 'Seguridad', color: '#041E42',
       desc: 'Lo necesario para la aprobación del área de Seguridad: Face ID / huella, código de verificación en lugar de preguntas, dos pasos, dispositivos de confianza y protección técnica.',
@@ -23,11 +23,11 @@
     { id: 'acc-login', mod: 'acceso', phase: 1, name: 'Inicio de sesión renovado', desc: 'Usuario o correo, recordar usuario y acceso a canales sin iniciar sesión.', today: 'App y web', m: { auth: 1, scr: 'welcome' }, w: { pub: 1, route: 'acceso' } },
     { id: 'acc-info', mod: 'acceso', phase: 1, name: 'Información sin sesión', desc: 'Atención 24/7, canales de pago, WhatsApp y redes desde la bienvenida.', today: 'Hoy dentro de la sesión', m: { auth: 1, scr: 'moreInfo' }, w: { pub: 1, route: 'acceso', act: 'info' } },
     { id: 'acc-registro', mod: 'acceso', phase: 1, name: 'Registro guiado', desc: 'Valida el documento y precarga los datos; confirma el correo con un enlace y mantiene las preguntas de seguridad hasta la fase 2.', today: 'App y web', m: { auth: 1, scr: 'register' }, w: { pub: 1, route: 'registro' } },
-    { id: 'acc-contratos', mod: 'acceso', phase: 1, name: 'Contratos a tu nombre al registrarte', desc: 'Al crear la cuenta se muestran los contratos del documento para asociarlos. El servicio ya existe en la web.', today: 'Web', m: { auth: 1, scr: 'registerContracts' }, w: { pub: 1, route: 'registro', p: { step: 5 } } },
-    { id: 'acc-empresas', mod: 'acceso', phase: 1, name: 'Registro de grandes clientes', desc: 'Empresas con RNC y personas de contacto. Existe hoy en la web; se lleva a la app en la misma fase.', today: 'Web', m: { auth: 1, scr: 'register' }, w: { pub: 1, route: 'registro', q: { tipo: 'empresa' } } },
+    { id: 'acc-contratos', mod: 'acceso', phase: 1, name: 'Contratos a tu nombre al registrarte', desc: 'Al crear la cuenta se muestran los contratos del documento para asociarlos.', today: 'Web', m: { auth: 1, scr: 'registerContracts' }, w: { pub: 1, route: 'registro', p: { step: 5 } } },
+    { id: 'acc-empresas', mod: 'acceso', phase: 1, name: 'Registro de grandes clientes', desc: 'Empresas con RNC y personas de contacto.', today: 'Web', m: { auth: 1, scr: 'register' }, w: { pub: 1, route: 'registro', q: { tipo: 'empresa' } } },
     { id: 'acc-recuperar', mod: 'acceso', phase: 1, name: 'Recuperar acceso', desc: 'Con un enlace al correo o con las preguntas de seguridad, como hoy.', today: 'App y web', m: { auth: 1, scr: 'recover' }, w: { pub: 1, route: 'recuperar' } },
     // ---------- Fase 1 · Inicio ----------
-    { id: 'ini-resumen', mod: 'inicio', phase: 1, name: 'Inicio con tus contratos', desc: 'Contratos deslizables en la app y en cuadrícula en la web, con deuda, vencimiento y el rayito de energizado o no energizado; accesos rápidos.', today: 'App y web', m: { tab: 'inicio', scr: 'home' }, w: { route: 'inicio' } },
+    { id: 'ini-resumen', mod: 'inicio', phase: 1, name: 'Inicio con tus contratos', desc: 'Contratos deslizables, con deuda, vencimiento y el rayito de energizado o no energizado; accesos rápidos.', today: 'App y web', m: { tab: 'inicio', scr: 'home' }, w: { route: 'inicio' } },
     { id: 'ini-buscar', mod: 'inicio', phase: 1, name: 'Buscar entre todos los contratos', desc: 'Por NIC, alias o dirección.', today: 'Mejora de interfaz', m: { tab: 'inicio', scr: 'contracts' }, w: { route: 'contratos' } },
     { id: 'ini-detalle', mod: 'inicio', phase: 1, name: 'Detalle del contrato y consumo', desc: 'Deuda, facturas, estado del circuito del contrato elegido y gráfica de consumo en kWh o RD$.', today: 'App y web', m: { tab: 'inicio', scr: 'contract', p: { nic: '6100536' } }, w: { route: 'contratos', q: { nic: '6100536' } } },
     { id: 'ini-avisos', mod: 'inicio', phase: 1, name: 'Avisos sencillos', desc: 'Factura emitida, factura por vencer y varias facturas pendientes, calculados con los datos que ya se cargan.', today: 'Nuevo (sin backend)', m: { tab: 'inicio', scr: 'notifications' }, w: { route: 'inicio', pop: 'notif' } },
@@ -40,10 +40,10 @@
     { id: 'pag-expreso', mod: 'pagos', phase: 1, name: 'Pago expreso', desc: 'Pagar el contrato de otra persona con una tarjeta digitada.', today: 'App y web', m: { tab: 'pagos', scr: 'expressPay' }, w: { route: 'pagos/expreso' } },
     { id: 'pag-recurrentes', mod: 'pagos', phase: 1, name: 'Pagos recurrentes', desc: 'Días antes del corte, monto máximo y tarjeta.', today: 'App y web', m: { tab: 'pagos', scr: 'recurring' }, w: { route: 'pagos/recurrentes' } },
     { id: 'pag-tarjetas', mod: 'pagos', phase: 1, name: 'Tarjetas registradas', desc: 'Registrar con la cédula, validar con el cargo y eliminar; máximo 5.', today: 'App y web', m: { tab: 'pagos', scr: 'cards' }, w: { route: 'pagos/tarjetas' } },
-    { id: 'pag-historial', mod: 'pagos', phase: 1, name: 'Historial de pagos y transacciones', desc: 'Por contrato, con exportación en la web.', today: 'App y web', m: { tab: 'pagos', scr: 'paymentHistory' }, w: { route: 'pagos/historial' } },
+    { id: 'pag-historial', mod: 'pagos', phase: 1, name: 'Historial de pagos y transacciones', desc: 'Por contrato.', today: 'App y web', m: { tab: 'pagos', scr: 'paymentHistory' }, w: { route: 'pagos/historial' } },
     { id: 'pag-duplicados', mod: 'pagos', phase: 1, name: 'Duplicados de factura', desc: 'Descargar o imprimir la factura de cualquier mes.', today: 'App y web', m: { tab: 'pagos', scr: 'duplicates' }, w: { route: 'pagos/facturas', q: { nic: '6100245' } } },
     // ---------- Fase 1 · Recargas ----------
-    { id: 'rec-recargar', mod: 'recargas', phase: 1, name: 'Recargar por NIC', desc: 'Se escribe el NIC, se valida y se recarga con tarjeta registrada. Nuevo en la web.', today: 'App', m: { tab: 'recargas', scr: 'recharge' }, w: { route: 'recargas' } },
+    { id: 'rec-recargar', mod: 'recargas', phase: 1, name: 'Recargar por NIC', desc: 'Se escribe el NIC, se valida y se recarga con tarjeta registrada.', today: 'App', m: { tab: 'recargas', scr: 'recharge' }, w: { route: 'recargas' } },
     { id: 'rec-balance', mod: 'recargas', phase: 1, name: 'Consultar balance', desc: 'Un contrato a la vez, escribiendo el NIC.', today: 'App', m: { tab: 'recargas', scr: 'balance' }, w: { route: 'recargas/balance', q: { nic: '6100427' } } },
     { id: 'rec-historial', mod: 'recargas', phase: 1, name: 'Historial de recargas', desc: 'Fecha, estado, monto y reenvío de recargas pendientes.', today: 'App', m: { tab: 'recargas', scr: 'rechargeHistory' }, w: { route: 'recargas/historial', q: { nic: '6100427' } } },
     // ---------- Fase 1 · Servicios ----------
@@ -55,14 +55,14 @@
     // ---------- Fase 1 · Perfil ----------
     { id: 'per-cuenta', mod: 'perfil', phase: 1, name: 'Mi cuenta', desc: 'Datos, contraseña y eliminar cuenta.', today: 'App y web', m: { tab: 'perfil', scr: 'profile' }, w: { route: 'perfil' } },
     { id: 'per-contratos', mod: 'perfil', phase: 1, name: 'Contratos asociados', desc: 'Alias, correo de la factura, desasociar y asociar con NIC + referencia.', today: 'App y web', m: { tab: 'perfil', scr: 'contracts', p: { manage: true } }, w: { route: 'perfil/contratos' } },
-    { id: 'per-notif', mod: 'perfil', phase: 1, name: 'Preferencias de avisos', desc: 'Qué avisos recibir y por qué medio. El servicio ya existe en la web.', today: 'Web', m: { tab: 'perfil', scr: 'notifPrefs' }, w: { route: 'perfil/notificaciones' } },
+    { id: 'per-notif', mod: 'perfil', phase: 1, name: 'Preferencias de avisos', desc: 'Qué avisos recibir y por qué medio.', today: 'Web', m: { tab: 'perfil', scr: 'notifPrefs' }, w: { route: 'perfil/notificaciones' } },
     // ---------- Fase 2 · Seguridad ----------
-    { id: 'sec-biometria', mod: 'seguridad', phase: 2, name: 'Face ID / huella', desc: 'Entrar sin escribir la contraseña. En la web, recordar usuario.', today: 'Interruptor sin uso', m: { auth: 1, scr: 'welcome' }, w: { pub: 1, route: 'acceso' } },
+    { id: 'sec-biometria', mod: 'seguridad', phase: 2, name: 'Face ID / huella', desc: 'Entrar sin escribir la contraseña.', today: 'Interruptor sin uso', m: { auth: 1, scr: 'welcome' }, w: { pub: 1, route: 'acceso' } },
     { id: 'sec-otp', mod: 'seguridad', phase: 2, name: 'Código de verificación', desc: 'Código de 6 dígitos al correo en el registro y la recuperación, en lugar del enlace y las preguntas.', today: 'No existe', m: { auth: 1, scr: 'register', p: { step: 2 } }, w: { pub: 1, route: 'registro', p: { step: 3, valid: true } } },
     { id: 'sec-2pasos', mod: 'seguridad', phase: 2, name: 'Verificación en dos pasos', desc: 'Código en pagos y cambios sensibles.', today: 'No existe', m: { tab: 'perfil', scr: 'security' }, w: { route: 'perfil/seguridad' } },
     { id: 'sec-dispositivos', mod: 'seguridad', phase: 2, name: 'Dispositivos y sesiones', desc: 'Ver dónde está abierta la cuenta y cerrar las demás sesiones.', today: 'No existe', m: { tab: 'perfil', scr: 'security' }, w: { route: 'perfil/seguridad' } },
     { id: 'sec-datos', mod: 'seguridad', phase: 2, name: 'Cambios de datos con código', desc: 'Correo y teléfonos se confirman con un código.', today: 'Solo el correo (web)', m: { tab: 'perfil', scr: 'myData' }, w: { route: 'perfil/datos' } },
-    { id: 'sec-tecnica', mod: 'seguridad', phase: 2, name: 'Protección técnica', desc: 'Almacenamiento seguro, certificado fijado, detección de root y jailbreak, política de contenido en la web y prueba de penetración.', today: 'No existe', m: { tab: 'perfil', scr: 'security' }, w: { route: 'perfil/seguridad' } },
+    { id: 'sec-tecnica', mod: 'seguridad', phase: 2, name: 'Protección técnica', desc: 'Almacenamiento seguro, certificado fijado, detección de root y jailbreak y prueba de penetración.', today: 'No existe', m: { tab: 'perfil', scr: 'security' }, w: { route: 'perfil/seguridad' } },
     // ---------- Fase 3 · Contratos prepago ----------
     { id: 'pre-guardados', mod: 'recargas', phase: 3, name: 'Contratos prepago guardados', desc: 'Recargar eligiendo un contrato propio, sin escribir el NIC.', today: 'No existe', m: { tab: 'recargas', scr: 'recharge', p: { pick: true } }, w: { route: 'recargas', q: { pick: 1 } } },
     { id: 'pre-tipo', mod: 'recargas', phase: 3, name: 'Prepago o pospago en cada contrato', desc: 'La etiqueta aparece en Inicio, en los selectores y en el detalle.', today: 'No existe', m: { tab: 'inicio', scr: 'home' }, w: { route: 'inicio' } },

@@ -7,17 +7,17 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Edesur Digital">
-<title>Edesur Digital 2.0 · App y Web por fases</title>
-<meta name="description" content="Prototipo funcional: la app móvil y la Oficina Virtual web, lado a lado, con las mismas funciones organizadas por fases. Datos ficticios.">
-<link rel="icon" href="web/img/app-icon.png">
-<link rel="apple-touch-icon" href="web/img/app-icon.png">
+<title>Edesur Digital 2.0 · App móvil por fases</title>
+<meta name="description" content="Prototipo de la app móvil por fases. Datos ficticios.">
+<link rel="icon" href="movil/img/app-icon.png">
+<link rel="apple-touch-icon" href="movil/img/app-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="comparativo.css?v=mobile2">
-<!-- fases.js va en el head: así existe antes de que los iframes de la app y la web lo busquen en la página padre -->
-<script src="fases.js"></script>
+<link rel="stylesheet" href="comparativo.css?v=app3">
+<!-- fases.js va en el head: así existe antes de que el iframe de la app lo busque en la página padre -->
+<script src="fases.js?v=app3"></script>
 <script src="alertas.js"></script>
 <script src="alertas-casos.js"></script>
 </head>
@@ -25,27 +25,25 @@
 <div id="sprite" aria-hidden="true"></div>
 <header class="c-top">
   <div class="brand">
-    <img class="logo-light" src="web/img/logo-edesur.png" alt="Edesur Dominicana">
-    <img class="logo-dark" src="web/img/logo-edesur-blanco.png" alt="Edesur Dominicana">
+    <img class="logo-light" src="movil/img/logo-edesur.png" alt="Edesur Dominicana">
+    <img class="logo-dark" src="movil/img/logo-edesur-blanco.png" alt="Edesur Dominicana">
     <div><h1>Edesur Digital 2.0</h1><p>Por fases · datos ficticios</p></div>
   </div>
   <nav class="c-steps" id="phases" aria-label="Fases"></nav>
   <div class="acts">
-    <button class="c-btn" id="bigBtn" aria-haspopup="dialog" aria-label="Pantalla grande" title="Ver la app o la web en pantalla grande, desde la fase que elijas"><svg class="ic"><use href="#i-maximize"/></svg><span>Pantalla grande</span></button>
+    <button class="c-btn" id="bigBtn" aria-haspopup="dialog" aria-label="Pantalla grande" title="Ver la app en pantalla grande, desde la fase que elijas"><svg class="ic"><use href="#i-maximize"/></svg><span>Pantalla grande</span></button>
     <button class="c-btn icon" id="themeBtn" aria-label="Cambiar tema" title="Cambiar tema"><svg class="ic"><use href="#i-moon"/></svg></button>
     <button class="c-btn" id="resetBtn" aria-label="Restablecer fases" title="Volver a la propuesta original de fases"><svg class="ic"><use href="#i-refresh"/></svg><span>Restablecer</span></button>
   </div>
 </header>
 <header class="c-fbar" id="fbar" aria-label="Pantalla grande">
-  <img class="logo-light" src="web/img/logo-edesur.png" alt="Edesur Dominicana">
-  <img class="logo-dark" src="web/img/logo-edesur-blanco.png" alt="Edesur Dominicana">
-  <div class="c-seg" id="fbDev" role="group" aria-label="Prototipo"></div>
+  <img class="logo-light" src="movil/img/logo-edesur.png" alt="Edesur Dominicana">
+  <img class="logo-dark" src="movil/img/logo-edesur-blanco.png" alt="Edesur Dominicana">
   <nav class="c-steps" id="fbPh" aria-label="Fase"></nav>
-  <div id="fbWs"></div>
   <div id="fbAlertas"></div>
   <div class="c-seg" id="fbCts" role="group" aria-label="Contratos de la cuenta"></div>
   <button class="c-btn icon" id="fbTheme" aria-label="Cambiar tema" title="Cambiar tema"></button>
-  <button class="c-btn" id="fbExit" title="Volver al comparativo (Esc)"><svg class="ic"><use href="#i-minimize"/></svg><span>Salir</span></button>
+  <button class="c-btn" id="fbExit" title="Volver al catálogo (Esc)"><svg class="ic"><use href="#i-minimize"/></svg><span>Salir</span></button>
 </header>
 <aside class="c-pilot" id="pilot" aria-label="Controles de presentación" hidden>
   <button class="c-pilot-bubble" id="pilotToggle" aria-expanded="false" aria-controls="pilotPanel" aria-label="Abrir controles de presentación" title="Controles de presentación">
@@ -61,7 +59,7 @@
   </div>
 </aside>
 <div class="c-install" id="installHelp" role="dialog" aria-modal="true" aria-labelledby="installTitle" hidden>
-  <div class="c-install-box"><button class="c-install-x" id="installClose" aria-label="Cerrar">×</button><div class="c-install-icon"><img src="web/img/app-icon.png" alt=""></div><h2 id="installTitle">Añadir Edesur Digital a inicio</h2><p id="installIntro">Ábrelo desde el icono de tu pantalla principal para presentarlo como una aplicación.</p><ol><li><b>En iPhone:</b> abre este enlace en Safari.</li><li>Toca <b>Compartir</b> <span class="share-mark">↑</span> y desliza las opciones.</li><li>Elige <b>“Añadir a pantalla de inicio”</b> y confirma.</li></ol><p class="c-install-note">En Android o Chrome: abre el menú del navegador y elige <b>Instalar aplicación</b> o <b>Añadir a pantalla principal</b>.</p><button class="c-btn pri" id="installDone">Entendido</button></div>
+  <div class="c-install-box"><button class="c-install-x" id="installClose" aria-label="Cerrar">×</button><div class="c-install-icon"><img src="movil/img/app-icon.png" alt=""></div><h2 id="installTitle">Añadir Edesur Digital a inicio</h2><p id="installIntro">Ábrelo desde el icono de tu pantalla principal para presentarlo como una aplicación.</p><ol><li><b>En iPhone:</b> abre este enlace en Safari.</li><li>Toca <b>Compartir</b> <span class="share-mark">↑</span> y desliza las opciones.</li><li>Elige <b>“Añadir a pantalla de inicio”</b> y confirma.</li></ol><p class="c-install-note">En Android o Chrome: abre el menú del navegador y elige <b>Instalar aplicación</b> o <b>Añadir a pantalla principal</b>.</p><button class="c-btn pri" id="installDone">Entendido</button></div>
 </div>
 <div class="c-main">
   <aside class="c-side" aria-label="Fase y funciones">
@@ -78,26 +76,14 @@
   <section class="c-stage" id="stage">
     <div class="c-tools" id="tools"></div>
     <div class="c-devices" id="devices">
-      <figure class="c-dev" id="devMovil"><div class="c-scale" id="phoneBox"><iframe id="fMovil" title="App móvil" src="movil/app.html?v=mobile2" width="415" height="874"></iframe></div><figcaption><svg class="ic"><use href="#i-smartphone"/></svg>App móvil<button class="c-cap" data-big="app" aria-label="Ver la app en pantalla grande" title="Pantalla grande"><svg class="ic"><use href="#i-maximize"/></svg></button></figcaption></figure>
-      <figure class="c-dev" id="devWeb"><div class="c-browser"><div class="c-bar"><i></i><i></i><i></i><span class="c-url"><svg class="ic"><use href="#i-lock"/></svg><span id="url">oficinavirtual.edesur.com.do</span></span><span class="c-wsz" id="wsz" aria-live="polite"></span></div><div class="c-scale" id="webBox"><iframe id="fWeb" title="Oficina Virtual web" src="web/index.html" width="1280" height="800"></iframe></div></div><figcaption><svg class="ic"><use href="#i-monitor"/></svg>Oficina Virtual (web)<button class="c-cap" data-big="web" aria-label="Ver la web en pantalla grande" title="Pantalla grande"><svg class="ic"><use href="#i-maximize"/></svg></button></figcaption></figure>
+      <figure class="c-dev" id="devMovil"><div class="c-scale" id="phoneBox"><iframe id="fMovil" title="App móvil" src="movil/app.html?v=app3" width="415" height="874"></iframe></div><figcaption><svg class="ic"><use href="#i-smartphone"/></svg>App móvil<button class="c-cap" data-big="app" aria-label="Ver la app en pantalla grande" title="Pantalla grande"><svg class="ic"><use href="#i-maximize"/></svg></button></figcaption></figure>
     </div>
   </section>
-</div>
-<div class="c-small" id="small" role="dialog" aria-modal="true" aria-labelledby="smallT" hidden>
-  <div class="box">
-    <span class="mi"><svg class="ic"><use href="#i-monitor"/></svg></span>
-    <h2 id="smallT">Este comparativo está hecho para verse en la web</h2>
-    <p>Muestra la app y la Oficina Virtual lado a lado, así que necesita una pantalla de computadora. Para verlo apropiadamente, ábrelo en una computadora o en una ventana más ancha.</p>
-    <p class="t">En este dispositivo puedes verlo de una pantalla a la vez.</p>
-    <div class="acts2"><button class="c-btn pri" id="smallBig"><svg class="ic"><use href="#i-maximize"/></svg>Ver la app en pantalla grande</button><button class="c-btn" id="smallGo">Ver de una pantalla a la vez</button></div>
-  </div>
 </div>
 <div class="c-modal" id="big" role="dialog" aria-modal="true" aria-labelledby="bigT" hidden>
   <div class="box">
     <div class="hd"><h2 id="bigT">Ver en pantalla grande</h2><button class="c-btn icon" id="bigX" aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
-    <p class="sub">Elige el prototipo y desde qué fase quieres verlo. Ya en pantalla grande puedes cambiar los dos sin salir.</p>
-    <div class="lbl" id="bigDevL">Prototipo</div>
-    <div class="c-opts two" id="bigDev" role="group" aria-labelledby="bigDevL"></div>
+    <p class="sub">Elige la fase inicial de la app. Puedes cambiarla durante la presentación.</p>
     <div class="lbl" id="bigPhL">Desde qué fase</div>
     <div class="c-opts" id="bigPh" role="group" aria-labelledby="bigPhL"></div>
     <label class="c-chk"><input type="checkbox" id="bigFs" checked><span>Usar toda la pantalla del equipo <small>(Esc para salir)</small></span></label>
@@ -105,6 +91,6 @@
     <div class="ft"><button class="c-btn" id="bigCancel">Cancelar</button><button class="c-btn pri" id="bigGo"><svg class="ic"><use href="#i-maximize"/></svg>Abrir en pantalla grande</button></div>
   </div>
 </div>
-<script src="comparativo.js?v=mobile2"></script>
+<script src="comparativo.js?v=app3"></script>
 </body>
 </html>

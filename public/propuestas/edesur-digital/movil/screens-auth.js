@@ -35,7 +35,7 @@
         ${E.on('sec-biometria') ? `<button class="m-btn pri" data-a="faceLogin" style="height:56px;font-size:17px">${ic('scan-face')}Acceder con Face ID</button>
         <button class="m-link" data-a="pwdLogin" style="height:34px">Acceder con contraseña</button>` : `<button class="m-btn pri" data-a="pwdLogin" style="height:56px;font-size:17px">${ic('lock')}Iniciar sesión</button>`}
         <div class="row" style="gap:14px;color:var(--a-t3);font-size:14px"><span style="flex:1;height:1px;background:var(--a-border)"></span>o<span style="flex:1;height:1px;background:var(--a-border)"></span></div>
-        <p class="t-sm" style="text-align:center;color:var(--a-t3);font-weight:600">¿No tienes usuario? <span class="c-navy">Crea una cuenta</span> para utilizar los servicios de la <span class="c-navy">Oficina Virtual.</span></p>
+        <p class="t-sm" style="text-align:center;color:var(--a-t3);font-weight:600">¿No tienes usuario? <span class="c-navy">Crea una cuenta</span> para utilizar los servicios de la <span class="c-navy">app móvil.</span></p>
         <button class="m-btn ter" data-a="go" data-to="register">${ic('user-plus')}Crear cuenta</button>
         <div style="flex:1"></div>
         <button class="m-btn ter" data-a="go" data-to="moreInfo" style="margin-top:26px">${ic('info')}Más información</button>

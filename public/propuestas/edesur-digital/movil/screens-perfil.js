@@ -23,7 +23,7 @@
       pfLogout(app) { app.dialog({ title: '¿Cerrar sesión?', text: 'Tendrás que volver a ingresar tus datos o usar Face ID.', ok: 'Cerrar sesión', okKind: 'danger' }, () => app.logout()); }
     }
   };
-  E.actions.pfDelete = function (app) { app.dialog({ title: '¿Eliminar tu cuenta?', text: 'Se eliminará tu acceso a la Oficina Virtual. Tus contratos seguirán activos.', ok: 'Eliminar cuenta', okKind: 'danger' }, () => app.toast('En el prototipo esta acción está deshabilitada', 'info')); };
+  E.actions.pfDelete = function (app) { app.dialog({ title: '¿Eliminar tu cuenta?', text: 'Se eliminará tu acceso a la app móvil. Tus contratos seguirán activos.', ok: 'Eliminar cuenta', okKind: 'danger' }, () => app.toast('En el prototipo esta acción está deshabilitada', 'info')); };
 
   S.myData = {
     render(app) {
@@ -53,7 +53,7 @@
         ${E.on('sec-dispositivos') ? `<div class="sec-title" style="font-size:18px">Dispositivos de confianza</div>
         <div class="m-row">${ic('smartphone', 'c-t2')}<span class="col"><b>iPhone de ${esc(app.data.user.first)}</b><small>Este dispositivo · último acceso hoy</small></span>${c.pill('Actual', 'p-ok')}</div>` : ''}
         <div class="sec-title" style="font-size:18px">Cuenta</div>
-        ${c.menu([{ icon: 'x-circle', title: 'Eliminar cuenta', sub: 'Elimina tu cuenta de la Oficina Virtual', a: 'pfDelete', danger: true }])}
+        ${c.menu([{ icon: 'x-circle', title: 'Eliminar cuenta', sub: 'Elimina tu cuenta de la app móvil', a: 'pfDelete', danger: true }])}
       </div>`;
     },
     actions: {

@@ -51,7 +51,7 @@ window.EDS_DATA = {
   prepaidRate: 10.86,         /* RD$ por kWh usado por el simulador de recarga (ejemplo) */
   cards: [
     { id: "c1", brand: "mc", last4: "4948", bank: "Banco BHD", kind: "Crédito", exp: "11/26", def: true, registered: "9 feb 2023", channel: "App móvil", status: "ok" },
-    { id: "c2", brand: "visa", last4: "5225", bank: "Banco Popular", kind: "Crédito", exp: "06/27", def: false, registered: "15 mar 2024", channel: "Oficina Virtual", status: "ok" },
+    { id: "c2", brand: "visa", last4: "5225", bank: "Banco Popular", kind: "Crédito", exp: "06/27", def: false, registered: "15 mar 2024", channel: "app móvil", status: "ok" },
     { id: "c3", brand: "mc", last4: "6117", bank: "Banreservas", kind: "Débito", exp: "03/28", def: false, registered: "2 ago 2025", channel: "App móvil", status: "ok" },
     { id: "c4", brand: "visa", last4: "7731", bank: "Scotiabank", kind: "Crédito", exp: "09/29", def: false, registered: "13 oct 2026", channel: "App móvil", status: "pending", code: "7.43", tries: 3 }
   ],
