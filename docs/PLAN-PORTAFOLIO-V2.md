@@ -32,7 +32,6 @@ Agregar un proyecto hoy exige tocar 6 sitios: `index.html`, `projects/index.html
 |---|---|
 | "próximo a graduarme (abril 2026)" | Ingeniero de Software, INTEC 2026 (graduado) |
 | "Pasante — DGII, Nov 2025 — Presente" | DGII fue Nov 2025 – Abr 2026, como **Desarrollador de Aplicaciones** |
-| No existe | **EDESUR — Analista de Software** (Jun 2026 – Actualidad) |
 | No existe | **Top1Solutions — Flutter Developer** (Feb 2026 – Actualidad) |
 | "FinClarity: preparado para publicación" | FinClarity **publicado** en App Store y Google Play |
 | 3 certificaciones | 4 (falta *Talento Digital – Ciberseguridad, 2026*) |
@@ -208,7 +207,7 @@ Las URLs legales (`/privacy/finclarity/`) ya están publicadas en App Store y Go
 
 ### Fase 2 — Contenido real (cerrar la brecha con el CV)
 - Reescribir perfil y "Sobre mí" con el posicionamiento actual del CV: *Ingeniero de Software | Desarrollador Flutter | Analista de Software*, ya graduado.
-- **Timeline vertical** reemplazando las 3 tarjetas de experiencia: EDESUR → Top1Solutions → DGII → Banreservas → Hershey. Escala a 10 empleos sin romperse.
+- **Timeline vertical** reemplazando las 3 tarjetas de experiencia: Top1Solutions → DGII → Banreservas → Hershey. Escala a 10 empleos sin romperse.
 - **Banda de métricas** bajo el hero: `4 apps móviles` · `~1,000 usuarios en producción` · `4 publicaciones en tiendas` · `Flutter · .NET · Oracle`. Es la prueba social que hoy no existe.
 - Skills reagrupados en las 6 categorías del CV (Móvil/Frontend · Backend e Integraciones · Bases de Datos · Herramientas y Calidad · Metodologías · Adicionales) en lugar de una nube plana de 17 logos.
 - Añadir *Talento Digital – Ciberseguridad, Nivel Intermedio (2026)*.
@@ -305,4 +304,4 @@ Decisiones concretas:
 
 `Fase 0` → `Fase 1` → **`Fase 2`** → `Fase 3` → `Fase 5` → `Fase 4` → `Fase 6` → `Fase 7`
 
-La Fase 2 se adelanta porque tener EDESUR y Top1Solutions publicados tiene valor inmediato. La Fase 5 va antes que la 4 porque desbloquea publicar apps en tiendas, que es dinero; los certificados pueden esperar una semana más.
+La Fase 2 se adelanta para publicar la experiencia profesional. La Fase 5 va antes que la 4 porque desbloquea publicar apps en tiendas, que es dinero; los certificados pueden esperar una semana más.
